@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUM Intranet — Ranking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-deep': '#0B3D2E',
+        'on-emerald-deep': '#F6F0E1',
+        'emerald-glass': '#124B39',
+        'on-emerald-glass': '#F6F0E1',
+        'primary': '#10734F',
+        'on-primary': '#FFFFFF',
+        'emerald-bright': '#2BB673',
+        'on-emerald-bright': '#002113',
+        'cream': '#F6F0E1',
+        'on-cream': '#1A1A1A',
+        'cream-dark': '#E9DFC7',
+        'on-cream-dark': '#1A1A1A',
+        'gold': '#C9A45C',
+        'on-gold': '#1A1A1A',
+        'muted-light': '#49473C',
+        'muted-dark': '#BCEDD7',
+        'outline-light': '#D5C9AD',
+        'outline-dark': '#215946',
+        'white': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .math-grid-cream {
+      background-image: linear-gradient(to right, rgba(11, 61, 46, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(11, 61, 46, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="lg:hidden sticky top-0 z-40 bg-emerald-deep text-on-emerald-deep border-b border-outline-dark px-4 py-3 flex items-center justify-between">
+      <a href="../inicio/Inicio.html" class="flex items-center gap-2.5">
+        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <line x1="18" y1="6" x2="7" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+          <line x1="18" y1="6" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+          <line x1="7" y1="27" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+          <circle cx="18" cy="6" r="3.2" fill="#2BB673" stroke="#C9A45C" stroke-width="1.4"></circle>
+          <circle cx="7" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+          <circle cx="29" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+        </svg>
+        <span class="font-headline text-title-lg text-on-emerald-deep">NEXUM</span>
+      </a>
+      <button type="button" onclick="toggleSidebar()" class="p-2 rounded-sm bg-emerald-glass text-on-emerald-deep" aria-label="Abrir menú">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </header>
+
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 bg-emerald-deep/60 hidden lg:hidden"></div>
+
+    <aside id="intranet-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 shrink-0 bg-emerald-deep text-on-emerald-deep border-r border-outline-dark flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <a href="../inicio/Inicio.html" class="flex items-center gap-2.5">
+            <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <line x1="18" y1="6" x2="7" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+              <line x1="18" y1="6" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+              <line x1="7" y1="27" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+              <circle cx="18" cy="6" r="3.2" fill="#2BB673" stroke="#C9A45C" stroke-width="1.4"></circle>
+              <circle cx="7" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+              <circle cx="29" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-emerald-deep leading-none">NEXUM</span>
+              <span class="font-label text-label-sm text-gold mt-0.5">Intranet Alumno</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-sm text-muted-dark hover:text-on-emerald-deep" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="bg-emerald-glass/80 border border-outline-dark rounded-lg p-3.5 flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOGMQFYvqF7RzvJDlFZJc1tT-bnmuf5dd6XMtZFnBq_b1HTEAsAV5g3rdiGJ4-SKvIQ-y7ybt4KbRh4y0xsrP1fYvUxS1JbB3iqlt-9hv2Fe7KAJnXw_HyWLEeniASTAR2QEI6dSxRlkt33hVPP0W-wKx39HJbIONKF6IKeq_5qdiiwTkGQVaqiO6Ax0_X4wMGrcejuIt3bVL7G4wr3N7v8moOVQJwyV3psWgfGg4wD1n2RiAi" alt="Mateo Rojas" class="w-11 h-11 rounded-full object-cover border-2 border-gold shrink-0">
+          <div class="min-w-0">
+            <p class="font-title text-label-lg text-on-emerald-deep">Mateo Rojas</p>
+            <p class="font-body text-label-sm text-muted-dark">Verano 2027 · Meta UNI</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-1" aria-label="Menú principal de intranet">
+          <a href="../intranet-inicio/IntranetInicio.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">home</span><span>Inicio</span>
+          </a>
+          <a href="../intranet-inicio/IntranetInicio.html#mis-cursos" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">auto_stories</span><span>Mis cursos</span>
+          </a>
+          <a href="../intranet-clases/IntranetClases.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">play_circle</span><span>Clases grabadas</span>
+          </a>
+          <a href="../intranet-material/IntranetMaterial.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">folder_open</span><span>Material</span>
+          </a>
+          <a href="../intranet-simulacro/IntranetSimulacro.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">quiz</span><span>Banco de preguntas</span>
+          </a>
+          <a href="../intranet-resultados/IntranetResultados.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">assignment_turned_in</span><span>Simulacros</span>
+          </a>
+          <a href="../intranet-notas/IntranetNotas.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">bar_chart</span><span>Notas y progreso</span>
+          </a>
+          <a href="../intranet-asistencia/IntranetAsistencia.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">event_available</span><span>Asistencia</span>
+          </a>
+          <a href="../intranet-ranking/IntranetRanking.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">emoji_events</span><span>Ranking</span>
+          </a>
+          <a href="../intranet-pagos/IntranetPagos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">payments</span><span>Pagos</span>
+          </a>
+          <a href="../intranet-inicio/IntranetInicio.html#comunicados" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">campaign</span><span>Comunicados</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-outline-dark">
+        <a href="../intranet-login/IntranetLogin.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md">logout</span><span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 math-grid-cream px-5 py-7 lg:px-10 lg:py-9">
+      <div class="max-w-5xl mx-auto flex flex-col gap-6">
+        <div>
+          <p class="font-label text-label-md text-emerald-deep uppercase tracking-wider">Cuadro de mérito · Ciclo Verano 2027</p>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-cream mt-1">Ranking general</h1>
+        </div>
+
+        <!-- Top 3 Podium -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col items-center text-center gap-2 order-2 md:order-1">
+            <div class="w-12 h-12 rounded-full bg-gold text-on-gold flex items-center justify-center font-mono text-title-lg font-bold">2.°</div>
+            <h2 class="font-title text-title-md text-on-cream-dark">Lucía Mendoza</h2>
+            <p class="font-body text-body-sm text-muted-light">Meta: UNMSM</p>
+            <span class="font-mono text-title-lg text-emerald-deep font-bold">19.1 pts</span>
+          </div>
+
+          <div class="bg-emerald-deep text-on-emerald-deep border-2 border-gold rounded-lg p-6 flex flex-col items-center text-center gap-2.5 order-1 md:order-2">
+            <span class="material-symbols-outlined text-gold text-headline-md">workspace_premium</span>
+            <div class="w-12 h-12 rounded-full bg-gold text-on-gold flex items-center justify-center font-mono text-title-lg font-bold">1.°</div>
+            <h2 class="font-title text-title-lg text-on-emerald-deep">Sebastián Torres</h2>
+            <p class="font-body text-body-sm text-muted-dark">Meta: UNI</p>
+            <span class="font-mono text-headline-sm text-emerald-bright font-bold">19.6 pts</span>
+          </div>
+
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col items-center text-center gap-2 order-3">
+            <div class="w-12 h-12 rounded-full bg-gold text-on-gold flex items-center justify-center font-mono text-title-lg font-bold">3.°</div>
+            <h2 class="font-title text-title-md text-on-cream-dark">Andrea Paredes</h2>
+            <p class="font-body text-body-sm text-muted-light">Meta: PUCP</p>
+            <span class="font-mono text-title-lg text-emerald-deep font-bold">18.7 pts</span>
+          </div>
+        </section>
+
+        <!-- Merit Table -->
+        <section class="bg-cream-dark border border-outline-light rounded-lg p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm text-on-cream-dark">Tabla de mérito</h2>
+          <div class="overflow-x-auto bg-cream border border-outline-light rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-emerald-deep text-on-emerald-deep font-label text-label-md">
+                  <th class="px-4 py-3">Puesto</th>
+                  <th class="px-4 py-3">Alumno</th>
+                  <th class="px-4 py-3">Universidad objetivo</th>
+                  <th class="px-4 py-3">Asistencia</th>
+                  <th class="px-4 py-3">Promedio</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-light font-body text-body-sm">
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold">01</td>
+                  <td class="px-4 py-3 font-title">Sebastián Torres</td>
+                  <td class="px-4 py-3">UNI</td>
+                  <td class="px-4 py-3 font-mono">100%</td>
+                  <td class="px-4 py-3 font-mono font-bold text-emerald-deep">19.6</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold">02</td>
+                  <td class="px-4 py-3 font-title">Lucía Mendoza</td>
+                  <td class="px-4 py-3">UNMSM</td>
+                  <td class="px-4 py-3 font-mono">98%</td>
+                  <td class="px-4 py-3 font-mono font-bold text-emerald-deep">19.1</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold">03</td>
+                  <td class="px-4 py-3 font-title">Andrea Paredes</td>
+                  <td class="px-4 py-3">PUCP</td>
+                  <td class="px-4 py-3 font-mono">96%</td>
+                  <td class="px-4 py-3 font-mono font-bold text-emerald-deep">18.7</td>
+                </tr>
+                <tr class="bg-emerald-deep text-on-emerald-deep">
+                  <td class="px-4 py-3 font-mono font-bold text-gold">04</td>
+                  <td class="px-4 py-3 font-title">Mateo Rojas (Tú)</td>
+                  <td class="px-4 py-3">UNI</td>
+                  <td class="px-4 py-3 font-mono">94%</td>
+                  <td class="px-4 py-3 font-mono font-bold text-emerald-bright">18.2</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold">05</td>
+                  <td class="px-4 py-3 font-title">Gabriel Quispe</td>
+                  <td class="px-4 py-3">UNAC</td>
+                  <td class="px-4 py-3 font-mono">92%</td>
+                  <td class="px-4 py-3 font-mono font-bold text-emerald-deep">17.6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('intranet-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>

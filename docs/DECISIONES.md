@@ -1,0 +1,76 @@
+# Registro de decisiones
+
+Formato: cada decisión tiene ID, fecha, decisión, motivo y fuente.
+Estados posibles: **Confirmada** (la tomó el usuario o está en "Datos confirmados"), **Propuesta** (la plantea Claude Code; queda confirmada cuando el usuario aprueba esta documentación), **Sin respuesta** (se usa `PENDIENTE(...)`).
+
+---
+
+## 1. Datos confirmados (documento maestro, sección 1)
+
+| ID | Fecha | Decisión | Fuente |
+|---|---|---|---|
+| C-01 | 2026-12-08 | Nombre: **NEXUM** | Documento maestro |
+| C-02 | 2026-12-08 | Academia de matemáticas 100% virtual, Perú | Documento maestro |
+| C-03 | 2026-12-08 | Ciclo actual: **Verano NEXUM 2027** | Documento maestro |
+| C-04 | 2026-12-08 | Cursos: Álgebra, Aritmética, Geometría, Trigonometría | Documento maestro |
+| C-05 | 2026-12-08 | Objetivo: dar base a quienes entrarán a un ciclo preuniversitario (UNI, San Marcos, PUCP, Callao, etc.) | Documento maestro |
+| C-06 | 2026-12-08 | Público: escolares de 4.º y 5.º de secundaria, egresados, alumnos con vacíos o que quieren adelantarse (ajustable) | Documento maestro |
+| C-07 | 2026-12-08 | Se acepta cualquier medio de pago; en la web pública solo se muestra de forma informativa | Documento maestro |
+| C-08 | 2026-12-08 | **No se muestran precios** en la web pública | Documento maestro |
+| C-09 | 2026-12-08 | Logo provisional: wordmark "NEXUM" en serif + ícono de nodos conectados en triángulo | Documento maestro |
+| C-10 | 2026-12-08 | Paleta esmeralda + crema + dorado (tokens en `06_guia_de_estilo.md`) | Documento maestro |
+| C-11 | 2026-12-08 | Firebase: proyecto `academia-nexum`, ID `academia-nexum-789c1`, plan Spark | Documento maestro |
+| C-12 | 2026-12-08 | Repositorio en GitHub, privado (`TheJP1410/academia-nexum`) | Documento maestro + git remote |
+| C-13 | 2026-12-08 | Interfaz en español (Perú) | Documento maestro |
+| C-14 | 2026-12-08 | Secciones que NO van: precios, mapa/sede, descuentos o becas, clase de prueba gratis / examen diagnóstico, testimonios, botón flotante de WhatsApp, redes sociales | Documento maestro |
+| C-15 | 2026-12-08 | Stack: Vite, React, TypeScript, React Router, Tailwind, KaTeX, Recharts, React Hook Form + Zod, Firebase SDK modular, Emulator Suite, ESLint + Prettier, Vitest, `@firebase/rules-unit-testing` | Documento maestro |
+
+## 2. Decisiones de proceso
+
+| ID | Fecha | Decisión | Motivo | Estado |
+|---|---|---|---|---|
+| P-01 | 2026-12-08 | Los commits y push se hacen solo con la cuenta git del usuario, **sin** `Co-Authored-By: Claude` ni ninguna atribución a Claude | El usuario no quiere que Claude figure como colaborador en GitHub | Confirmada |
+| P-02 | 2026-12-08 | El prototipo de Stitch se guarda descomprimido en `docs/prototipo/stitch_sitio_web_academia_nexum/` | Tarea M2 del documento maestro | Confirmada |
+| P-03 | 2026-12-08 | Documentación de la Fase 0 aprobada por el usuario | Punto de parada de la Fase 0 (R7) | Confirmada |
+
+## 3. Decisiones técnicas propuestas (se confirman al aprobar esta documentación)
+
+| ID | Fecha | Decisión | Motivo | Estado |
+|---|---|---|---|---|
+| T-01 | 2026-12-08 | El ID del documento `alumnos/{id}` es el **mismo `uid`** de su cuenta de Authentication (`alumnoId == uid`) | Simplifica las reglas ("lee solo lo suyo" = `resource.data.alumnoId == request.auth.uid`) y ahorra una lectura `get()` por cada consulta | Confirmada (2026-12-08, Fase 0 aprobada) |
+| T-02 | 2026-12-08 | Se elimina la subida de archivos del prototipo ("Subir comprobante" en pagos, "Arrastra tu PDF" en material). En material se pega un enlace de Drive; en pagos el alumno ve las instrucciones y el admin valida | R5: subir archivos exige Firebase Storage (plan Blaze) | Confirmada (2026-12-08, Fase 0 aprobada) |
+| T-03 | 2026-12-08 | El simulacro tiene **un solo intento** por alumno. Se quita el botón "Nuevo intento" del prototipo | Documento maestro, sección 8 (`intentos` se crean una sola vez) | Confirmada (2026-12-08, Fase 0 aprobada) |
+| T-04 | 2026-12-08 | Se agrega la colección `solucionarios/{simulacroId}` (respuestas + soluciones). La escribe el admin al publicar resultados y solo entonces la leen los alumnos | El prototipo muestra un solucionario; la clave (`simulacrosClaves`) nunca debe llegar al alumno antes de corregir | Confirmada (2026-12-08, Fase 0 aprobada) |
+| T-05 | 2026-12-08 | Se agrega a `simulacros` el campo `resultadosPublicados` (bool) y una ventana `disponibleDesde` / `disponibleHasta` | Las reglas pueden impedir crear un intento fuera de la ventana; los resultados solo se ven después de publicarse | Confirmada (2026-12-08, Fase 0 aprobada) |
+| T-06 | 2026-12-08 | El número de la hoja de reclamación se genera como **correlativo** (`AAAA-NNNNNN`) con un documento contador y una escritura en lote validada por reglas (`getAfter`). El formato con sufijo aleatorio del documento maestro queda como alternativa | La normativa del Libro de Reclamaciones habla de numeración correlativa (**verificar con asesor legal**, ver PENDIENTES) | Confirmada (2026-12-08, Fase 0 aprobada) |
+| T-07 | 2026-12-08 | El login es con **correo y contraseña** (no "Usuario o DNI" como el prototipo) y el rol se obtiene de `users/{uid}`; se quitan las pestañas Alumno/Administrador | Firebase Auth trabaja con correo; mostrar dos pestañas no aporta seguridad | Confirmada (2026-12-08, Fase 0 aprobada) |
+| T-08 | 2026-12-08 | La ubicación propuesta de Firestore es `southamerica-west1` (Santiago) | La más cercana a Perú; no se puede cambiar después (M6) | Confirmada (2026-12-08, Fase 0 aprobada) |
+| T-09 | 2026-12-08 | Las rutas protegidas se cargan con lazy loading por zona (pública, alumno, admin) | Rendimiento y menos transferencia de Hosting | Confirmada (2026-12-08, Fase 0 aprobada) |
+| T-10 | 2026-12-08 | Las listas de universidades usan: UNI, UNMSM, PUCP, UNAC + "Otra / Aún por definir". UNALM y UNFV (que agregó el prototipo) solo se incluyen si el usuario lo confirma | R2: el documento maestro solo nombra UNI, San Marcos, PUCP y Callao ("etc.") | Confirmada (2026-12-08); UNALM/UNFV según Q-17 |
+
+## 4. Decisiones pendientes (preguntas al usuario)
+
+Mientras no haya respuesta, todo lo que dependa de ellas usa `PENDIENTE(...)` y figura en `PENDIENTES.md`.
+
+| ID | Pregunta | Respuesta | Fecha | Estado |
+|---|---|---|---|---|
+| Q-01 | Plataforma de clases en vivo (Meet, Zoom, YouTube Live, Jitsi…) | — | — | Sin respuesta |
+| Q-02 | Estructura de pagos: ¿matrícula + cuotas? número, montos, vencimientos | — | — | Sin respuesta |
+| Q-03 | Medios de pago concretos; ¿números de cuenta en la intranet?; ¿por qué canal envía el alumno su comprobante? | — | — | Sin respuesta |
+| Q-04 | Datos legales: nombre o razón social, RUC, domicilio, correo de reclamos; ¿academia formalizada? | — | — | Sin respuesta |
+| Q-05 | Fechas del ciclo: inicio, fin, fecha objetivo de la cuenta regresiva | — | — | Sin respuesta |
+| Q-06 | Turnos, horarios y qué curso se dicta cada día | — | — | Sin respuesta |
+| Q-07 | Temario / sílabo real por curso (semanas y temas) | — | — | Sin respuesta |
+| Q-08 | Docentes: nombre, curso, formación, foto y autorización de publicación | — | — | Sin respuesta |
+| Q-09 | Contacto: correo, teléfono, horario de atención | — | — | Sin respuesta |
+| Q-10 | ¿Se entrega certificado o constancia? | — | — | Sin respuesta |
+| Q-11 | Cuentas de alumnos: ¿correo del alumno o del apoderado? ¿El apoderado tiene acceso propio? | — | — | Sin respuesta |
+| Q-12 | Ranking: ¿visible a los demás? (propuesta: nombre + inicial del apellido, sin asistencia) | — | — | Sin respuesta |
+| Q-13 | Login: ¿solo correo/contraseña o también Google? | — | — | Sin respuesta |
+| Q-14 | Correos de los administradores | — | — | Sin respuesta |
+| Q-15 | Nombre final del sitio en Hosting (`.web.app`) | — | — | Sin respuesta |
+| Q-16 | Textos de marketing (misión, visión, beneficios, metodología, FAQ, "docentes de universidades top", "más de 600 problemas"): ¿aprobar, editar o pendiente? | — | — | Sin respuesta |
+| Q-17 | ¿Se incluyen UNALM y UNFV en las listas de universidades? | — | — | Sin respuesta |
+| Q-18 | ¿Cómo se envía la copia de la hoja de reclamación al correo del consumidor sin backend? (opciones en `04_reglas_de_seguridad.md` §6) | — | — | Sin respuesta |
+| Q-19 | Destinatarios de comunicados: ¿existe la opción "Solo apoderados"? (depende de Q-11) | — | — | Sin respuesta |
+| Q-20 | Conceptos de pago adicionales (el prototipo muestra "Reserva de vacante" y "Taller de reforzamiento"): ¿existen? | — | — | Sin respuesta |

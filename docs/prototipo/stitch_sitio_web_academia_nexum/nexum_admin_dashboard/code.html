@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUM Admin — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-deep': '#0B3D2E',
+        'on-emerald-deep': '#F6F0E1',
+        'emerald-glass': '#124B39',
+        'on-emerald-glass': '#F6F0E1',
+        'primary': '#10734F',
+        'on-primary': '#FFFFFF',
+        'emerald-bright': '#2BB673',
+        'on-emerald-bright': '#002113',
+        'cream': '#F6F0E1',
+        'on-cream': '#1A1A1A',
+        'cream-dark': '#E9DFC7',
+        'on-cream-dark': '#1A1A1A',
+        'gold': '#C9A45C',
+        'on-gold': '#1A1A1A',
+        'muted-light': '#49473C',
+        'muted-dark': '#BCEDD7',
+        'outline-light': '#D5C9AD',
+        'outline-dark': '#215946',
+        'white': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .math-grid-cream {
+      background-image: linear-gradient(to right, rgba(11, 61, 46, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(11, 61, 46, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-40 bg-emerald-deep text-on-emerald-deep border-b border-outline-dark px-4 py-3 flex items-center justify-between">
+      <a href="../inicio/Inicio.html" class="flex items-center gap-2.5">
+        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <line x1="18" y1="6" x2="7" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+          <line x1="18" y1="6" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+          <line x1="7" y1="27" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+          <circle cx="18" cy="6" r="3.2" fill="#2BB673" stroke="#C9A45C" stroke-width="1.4"></circle>
+          <circle cx="7" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+          <circle cx="29" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+        </svg>
+        <span class="font-headline text-title-lg text-on-emerald-deep">NEXUM Admin</span>
+      </a>
+      <button type="button" onclick="toggleSidebar()" class="p-2 rounded-sm bg-emerald-glass text-on-emerald-deep" aria-label="Abrir menú">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </header>
+
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 bg-emerald-deep/60 hidden lg:hidden"></div>
+
+    <!-- Admin Sidebar -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 shrink-0 bg-emerald-deep text-on-emerald-deep border-r border-outline-dark flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <a href="../inicio/Inicio.html" class="flex items-center gap-2.5">
+            <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <line x1="18" y1="6" x2="7" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+              <line x1="18" y1="6" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+              <line x1="7" y1="27" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+              <circle cx="18" cy="6" r="3.2" fill="#2BB673" stroke="#C9A45C" stroke-width="1.4"></circle>
+              <circle cx="7" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+              <circle cx="29" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-emerald-deep leading-none">NEXUM</span>
+              <span class="font-label text-label-sm text-gold mt-0.5">Panel Administrador</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-sm text-muted-dark hover:text-on-emerald-deep" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1" aria-label="Menú administrador">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">dashboard</span><span>Dashboard</span>
+          </a>
+          <a href="../admin-matriculas/AdminMatriculas.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">how_to_reg</span><span>Matrículas</span>
+          </a>
+          <a href="../admin-matriculas/AdminMatriculas.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">groups</span><span>Alumnos</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">school</span><span>Docentes</span>
+          </a>
+          <a href="../silabo/Silabo.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">auto_stories</span><span>Cursos y sílabos</span>
+          </a>
+          <a href="../admin-material-notas/AdminMaterialNotas.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">upload_file</span><span>Material</span>
+          </a>
+          <a href="../intranet-clases/IntranetClases.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">video_library</span><span>Clases grabadas</span>
+          </a>
+          <a href="../admin-material-notas/AdminMaterialNotas.html#notas" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">grading</span><span>Notas</span>
+          </a>
+          <a href="../admin-reportes/AdminReportes.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">fact_check</span><span>Asistencia</span>
+          </a>
+          <a href="../admin-pagos/AdminPagos.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">payments</span><span>Pagos</span>
+          </a>
+          <a href="../admin-comunicados/AdminComunicados.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">campaign</span><span>Comunicados</span>
+          </a>
+          <a href="../libro-reclamaciones/LibroReclamaciones.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">menu_book</span><span>Reclamaciones</span>
+          </a>
+          <a href="../admin-reportes/AdminReportes.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">analytics</span><span>Reportes</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">settings</span><span>Configuración</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-outline-dark">
+        <a href="../intranet-login/IntranetLogin.html" class="flex items-center gap-3 px-3.5 py-2 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md">logout</span><span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 math-grid-cream px-5 py-7 lg:px-10 lg:py-9">
+      <div class="max-w-6xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="font-label text-label-md text-emerald-deep uppercase tracking-wider">Coordinación Académica · Verano 2027</p>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-cream mt-1">Dashboard general</h1>
+          </div>
+          <a href="../admin-matriculas/AdminMatriculas.html" class="inline-flex items-center gap-2 bg-primary hover:bg-emerald-deep text-on-primary font-label text-label-md px-5 py-2.5 rounded-md transition-colors duration-state-change self-start sm:self-auto">
+            <span class="material-symbols-outlined text-title-md">how_to_reg</span>
+            <span>Revisar matrículas</span>
+          </a>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted-light">Alumnos activos</span>
+              <span class="material-symbols-outlined text-emerald-deep">groups</span>
+            </div>
+            <p class="font-mono text-mono-lg text-emerald-deep">128</p>
+            <span class="font-body text-label-sm text-emerald-deep">+14 esta semana</span>
+          </div>
+
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted-light">Matrículas pendientes</span>
+              <span class="material-symbols-outlined text-emerald-deep">pending_actions</span>
+            </div>
+            <p class="font-mono text-mono-lg text-emerald-deep">11</p>
+            <span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-gold text-on-gold font-label text-label-sm">Por aprobar</span>
+          </div>
+
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted-light">Pagos pendientes</span>
+              <span class="material-symbols-outlined text-emerald-deep">payments</span>
+            </div>
+            <p class="font-mono text-mono-lg text-emerald-deep">19</p>
+            <span class="font-body text-label-sm text-muted-light">7 comprobantes por validar</span>
+          </div>
+
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted-light">Asistencia promedio</span>
+              <span class="material-symbols-outlined text-emerald-deep">event_available</span>
+            </div>
+            <p class="font-mono text-mono-lg text-emerald-deep">92.4%</p>
+            <span class="font-body text-label-sm text-muted-light">Turnos Mañana y Tarde</span>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Weekly Enrollments Bar Chart -->
+          <section class="lg:col-span-2 bg-cream-dark border border-outline-light rounded-lg p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-cream-dark">Matrículas por semana</h2>
+              <span class="font-mono text-label-sm text-emerald-deep bg-cream px-3 py-1 rounded-full border border-outline-light">Dic 2026 – Ene 2027</span>
+            </div>
+            <div class="bg-cream border border-outline-light rounded-md p-4">
+              <svg viewBox="0 0 520 200" class="w-full h-auto" role="img" aria-label="Gráfico de matrículas por semana">
+                <line x1="40" y1="30" x2="495" y2="30" stroke="#D5C9AD" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="80" x2="495" y2="80" stroke="#D5C9AD" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="130" x2="495" y2="130" stroke="#D5C9AD" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="165" x2="495" y2="165" stroke="#D5C9AD"></line>
+
+                <rect x="65" y="110" width="48" height="55" rx="6" fill="#0B3D2E"></rect>
+                <text x="80" y="102" fill="#0B3D2E" font-size="11" font-weight="700" font-family="JetBrains Mono">18</text>
+                <text x="68" y="185" fill="#49473C" font-size="11" font-family="Plus Jakarta Sans">Sem 1</text>
+
+                <rect x="155" y="88" width="48" height="77" rx="6" fill="#10734F"></rect>
+                <text x="170" y="80" fill="#0B3D2E" font-size="11" font-weight="700" font-family="JetBrains Mono">24</text>
+                <text x="158" y="185" fill="#49473C" font-size="11" font-family="Plus Jakarta Sans">Sem 2</text>
+
+                <rect x="245" y="62" width="48" height="103" rx="6" fill="#10734F"></rect>
+                <text x="260" y="54" fill="#0B3D2E" font-size="11" font-weight="700" font-family="JetBrains Mono">32</text>
+                <text x="248" y="185" fill="#49473C" font-size="11" font-family="Plus Jakarta Sans">Sem 3</text>
+
+                <rect x="335" y="42" width="48" height="123" rx="6" fill="#2BB673"></rect>
+                <text x="350" y="34" fill="#0B3D2E" font-size="11" font-weight="700" font-family="JetBrains Mono">39</text>
+                <text x="338" y="185" fill="#49473C" font-size="11" font-family="Plus Jakarta Sans">Sem 4</text>
+
+                <rect x="425" y="95" width="48" height="70" rx="6" fill="#C9A45C"></rect>
+                <text x="440" y="87" fill="#0B3D2E" font-size="11" font-weight="700" font-family="JetBrains Mono">15</text>
+                <text x="428" y="185" fill="#49473C" font-size="11" font-family="Plus Jakarta Sans">Sem 5</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Donut Chart: Target University -->
+          <section class="bg-cream-dark border border-outline-light rounded-lg p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-title-md text-on-cream-dark">Por universidad objetivo</h2>
+            <div class="bg-cream border border-outline-light rounded-md p-4 flex flex-col items-center gap-4">
+              <svg viewBox="0 0 180 180" class="w-40 h-40" role="img" aria-label="Distribución por universidad objetivo">
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#E9DFC7" stroke-width="24"></circle>
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#0B3D2E" stroke-width="24" stroke-dasharray="160 242" transform="rotate(-90 90 90)"></circle>
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#10734F" stroke-width="24" stroke-dasharray="110 292" stroke-dashoffset="-160" transform="rotate(-90 90 90)"></circle>
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#2BB673" stroke-width="24" stroke-dasharray="72 330" stroke-dashoffset="-270" transform="rotate(-90 90 90)"></circle>
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#C9A45C" stroke-width="24" stroke-dasharray="60 342" stroke-dashoffset="-342" transform="rotate(-90 90 90)"></circle>
+                <text x="90" y="86" text-anchor="middle" fill="#0B3D2E" font-size="22" font-weight="700" font-family="JetBrains Mono">128</text>
+                <text x="90" y="104" text-anchor="middle" fill="#49473C" font-size="11" font-family="Plus Jakarta Sans">Alumnos</text>
+              </svg>
+              <div class="w-full grid grid-cols-2 gap-2 font-label text-label-sm">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-deep"></span> UNI (40%)</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span> UNMSM (27%)</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-bright"></span> PUCP (18%)</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold"></span> Otras (15%)</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Latest Requests & Alerts -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <section class="lg:col-span-2 bg-cream-dark border border-outline-light rounded-lg p-5 sm:p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-cream-dark">Últimas solicitudes de matrícula</h2>
+            <div class="bg-cream border border-outline-light rounded-md overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-emerald-deep text-on-emerald-deep font-label text-label-sm sm:text-label-md">
+                    <th class="px-2.5 sm:px-4 py-3">Postulante</th>
+                    <th class="px-2.5 sm:px-4 py-3">Meta</th>
+                    <th class="px-2.5 sm:px-4 py-3">Turno</th>
+                    <th class="px-2.5 sm:px-4 py-3">Estado</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-light font-body text-label-sm sm:text-body-sm">
+                  <tr>
+                    <td class="px-2.5 sm:px-4 py-3 font-title">Sofía Ramírez</td>
+                    <td class="px-2.5 sm:px-4 py-3">UNI</td>
+                    <td class="px-2.5 sm:px-4 py-3">Mañana</td>
+                    <td class="px-2.5 sm:px-4 py-3"><span class="px-2 sm:px-2.5 py-0.5 rounded-full bg-gold text-on-gold font-label text-label-sm">Pendiente</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-2.5 sm:px-4 py-3 font-title">Diego Alarcón</td>
+                    <td class="px-2.5 sm:px-4 py-3">UNMSM</td>
+                    <td class="px-2.5 sm:px-4 py-3">Tarde</td>
+                    <td class="px-2.5 sm:px-4 py-3"><span class="px-2 sm:px-2.5 py-0.5 rounded-full bg-gold text-on-gold font-label text-label-sm">Pendiente</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-2.5 sm:px-4 py-3 font-title">Camila Vega</td>
+                    <td class="px-2.5 sm:px-4 py-3">PUCP</td>
+                    <td class="px-2.5 sm:px-4 py-3">Mañana</td>
+                    <td class="px-2.5 sm:px-4 py-3"><span class="px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-deep text-on-emerald-deep font-label text-label-sm">Aprobada</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="bg-cream-dark border border-outline-light rounded-lg p-6 flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-on-cream-dark">Alertas operativas</h2>
+            <div class="bg-cream border-l-4 border-gold rounded-md p-3.5">
+              <p class="font-title text-label-md text-on-cream">7 comprobantes sin validar</p>
+              <p class="font-body text-label-sm text-muted-light mt-0.5">Pagos enviados vía Yape y BCP esperan revisión.</p>
+            </div>
+            <div class="bg-cream border-l-4 border-error rounded-md p-3.5">
+              <p class="font-title text-label-md text-on-cream">1 hoja de reclamación nueva</p>
+              <p class="font-body text-label-sm text-muted-light mt-0.5">Hoja N.° 2026-000148 registrada hoy.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('admin-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>

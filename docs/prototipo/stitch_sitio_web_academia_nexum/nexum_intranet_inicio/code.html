@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUM Intranet — Inicio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-deep': '#0B3D2E',
+        'on-emerald-deep': '#F6F0E1',
+        'emerald-glass': '#124B39',
+        'on-emerald-glass': '#F6F0E1',
+        'primary': '#10734F',
+        'on-primary': '#FFFFFF',
+        'emerald-bright': '#2BB673',
+        'on-emerald-bright': '#002113',
+        'cream': '#F6F0E1',
+        'on-cream': '#1A1A1A',
+        'cream-dark': '#E9DFC7',
+        'on-cream-dark': '#1A1A1A',
+        'gold': '#C9A45C',
+        'on-gold': '#1A1A1A',
+        'muted-light': '#49473C',
+        'muted-dark': '#BCEDD7',
+        'outline-light': '#D5C9AD',
+        'outline-dark': '#215946',
+        'white': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .math-grid-cream {
+      background-image: linear-gradient(to right, rgba(11, 61, 46, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(11, 61, 46, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-40 bg-emerald-deep text-on-emerald-deep border-b border-outline-dark px-4 py-3 flex items-center justify-between">
+      <a href="../inicio/Inicio.html" class="flex items-center gap-2.5">
+        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <line x1="18" y1="6" x2="7" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+          <line x1="18" y1="6" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+          <line x1="7" y1="27" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+          <circle cx="18" cy="6" r="3.2" fill="#2BB673" stroke="#C9A45C" stroke-width="1.4"></circle>
+          <circle cx="7" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+          <circle cx="29" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+        </svg>
+        <span class="font-headline text-title-lg text-on-emerald-deep tracking-tight">NEXUM</span>
+      </a>
+      <button type="button" onclick="toggleSidebar()" class="p-2 rounded-sm bg-emerald-glass text-on-emerald-deep" aria-label="Abrir menú">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </header>
+
+    <!-- Backdrop for mobile drawer -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 bg-emerald-deep/60 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="intranet-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 shrink-0 bg-emerald-deep text-on-emerald-deep border-r border-outline-dark flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-5">
+        <!-- Brand + Close -->
+        <div class="flex items-center justify-between">
+          <a href="../inicio/Inicio.html" class="flex items-center gap-2.5">
+            <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <line x1="18" y1="6" x2="7" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+              <line x1="18" y1="6" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+              <line x1="7" y1="27" x2="29" y2="27" stroke="#C9A45C" stroke-width="1.8"></line>
+              <circle cx="18" cy="6" r="3.2" fill="#2BB673" stroke="#C9A45C" stroke-width="1.4"></circle>
+              <circle cx="7" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+              <circle cx="29" cy="27" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.4"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-emerald-deep leading-none">NEXUM</span>
+              <span class="font-label text-label-sm text-gold mt-0.5">Intranet Alumno</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-sm text-muted-dark hover:text-on-emerald-deep" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <!-- Student Profile Card -->
+        <div class="bg-emerald-glass/80 border border-outline-dark rounded-lg p-3.5 flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOGMQFYvqF7RzvJDlFZJc1tT-bnmuf5dd6XMtZFnBq_b1HTEAsAV5g3rdiGJ4-SKvIQ-y7ybt4KbRh4y0xsrP1fYvUxS1JbB3iqlt-9hv2Fe7KAJnXw_HyWLEeniASTAR2QEI6dSxRlkt33hVPP0W-wKx39HJbIONKF6IKeq_5qdiiwTkGQVaqiO6Ax0_X4wMGrcejuIt3bVL7G4wr3N7v8moOVQJwyV3psWgfGg4wD1n2RiAi" alt="Mateo Rojas" class="w-11 h-11 rounded-full object-cover border-2 border-gold shrink-0">
+          <div class="min-w-0">
+            <p class="font-title text-label-lg text-on-emerald-deep">Mateo Rojas</p>
+            <p class="font-body text-label-sm text-muted-dark">Verano 2027 · Meta UNI</p>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex flex-col gap-1" aria-label="Menú principal de intranet">
+          <a href="../intranet-inicio/IntranetInicio.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">home</span>
+            <span>Inicio</span>
+          </a>
+          <a href="#mis-cursos" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">auto_stories</span>
+            <span>Mis cursos</span>
+          </a>
+          <a href="../intranet-clases/IntranetClases.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">play_circle</span>
+            <span>Clases grabadas</span>
+          </a>
+          <a href="../intranet-material/IntranetMaterial.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">folder_open</span>
+            <span>Material</span>
+          </a>
+          <a href="../intranet-simulacro/IntranetSimulacro.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">quiz</span>
+            <span>Banco de preguntas</span>
+          </a>
+          <a href="../intranet-resultados/IntranetResultados.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">assignment_turned_in</span>
+            <span>Simulacros</span>
+          </a>
+          <a href="../intranet-notas/IntranetNotas.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">bar_chart</span>
+            <span>Notas y progreso</span>
+          </a>
+          <a href="../intranet-asistencia/IntranetAsistencia.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">event_available</span>
+            <span>Asistencia</span>
+          </a>
+          <a href="../intranet-ranking/IntranetRanking.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">emoji_events</span>
+            <span>Ranking</span>
+          </a>
+          <a href="../intranet-pagos/IntranetPagos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">payments</span>
+            <span>Pagos</span>
+          </a>
+          <a href="#comunicados" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md">campaign</span>
+            <span>Comunicados</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-outline-dark">
+        <a href="../intranet-login/IntranetLogin.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-muted-dark hover:bg-emerald-glass hover:text-on-emerald-deep transition-colors duration-state-change font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md">logout</span>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 math-grid-cream px-5 py-7 lg:px-10 lg:py-9">
+      <div class="max-w-5xl mx-auto flex flex-col gap-7">
+        <!-- Greeting Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="font-label text-label-md text-emerald-deep uppercase tracking-wider">Ciclo Verano 2027 · Semana 3</p>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-cream mt-1">¡Hola, Mateo!</h1>
+          </div>
+          <div class="inline-flex items-center gap-2 bg-cream-dark border border-outline-light rounded-full px-4 py-2 self-start sm:self-auto">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-bright"></span>
+            <span class="font-label text-label-md text-on-cream-dark">Turno Mañana · En línea</span>
+          </div>
+        </div>
+
+        <!-- Next Live Class Banner -->
+        <section class="bg-emerald-deep text-on-emerald-deep rounded-lg p-6 lg:p-7 border border-outline-dark shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div class="flex flex-col gap-2">
+            <div class="inline-flex items-center gap-2 self-start bg-emerald-glass border border-gold/40 rounded-full px-3 py-1">
+              <span class="material-symbols-outlined text-emerald-bright text-label-md">videocam</span>
+              <span class="font-label text-label-sm text-on-emerald-glass">Próxima clase en vivo · Hoy 09:00 a. m.</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-emerald-deep mt-1">Álgebra: Productos notables y factorización</h2>
+            <p class="font-body text-body-sm text-muted-dark">Docente: Carlos Paredes (UNI) · Sala Zoom 01 · Separata S3 disponible</p>
+          </div>
+          <a href="#" onclick="alert(&#39;Conectando a la sala Zoom de Álgebra...&#39;); return false;" class="inline-flex items-center justify-center gap-2 bg-emerald-bright hover:bg-primary text-on-emerald-bright hover:text-on-primary font-label text-label-lg px-6 py-3.5 rounded-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md">login</span>
+            <span>Unirse</span>
+          </a>
+        </section>
+
+        <!-- 4 Summary Metric Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted-light">Promedio general</span>
+              <span class="material-symbols-outlined text-emerald-deep">insights</span>
+            </div>
+            <p class="font-mono text-mono-lg text-emerald-deep">17.4</p>
+            <span class="font-body text-label-sm text-emerald-deep">+1.2 pts vs. semana anterior</span>
+          </div>
+
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted-light">% Asistencia</span>
+              <span class="material-symbols-outlined text-emerald-deep">event_available</span>
+            </div>
+            <p class="font-mono text-mono-lg text-emerald-deep">94%</p>
+            <span class="font-body text-label-sm text-muted-light">15 de 16 sesiones asistidas</span>
+          </div>
+
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted-light">Puesto en el ranking</span>
+              <span class="material-symbols-outlined text-emerald-deep">emoji_events</span>
+            </div>
+            <p class="font-mono text-mono-lg text-emerald-deep">4.°</p>
+            <span class="font-body text-label-sm text-muted-light">De 128 alumnos · Top 5%</span>
+          </div>
+
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-muted-light">Cuota pendiente</span>
+              <span class="material-symbols-outlined text-emerald-deep">payments</span>
+            </div>
+            <p class="font-mono text-mono-lg text-emerald-deep">Cuota 2</p>
+            <span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-gold text-on-gold font-label text-label-sm">Vence 15 feb</span>
+          </div>
+        </section>
+
+        <!-- Line Chart + Announcements -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Line Chart: Progreso en simulacros -->
+          <section class="lg:col-span-2 bg-cream-dark border border-outline-light rounded-lg p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-cream-dark">Progreso en simulacros</h2>
+                <p class="font-body text-body-sm text-muted-light">Evolución de puntaje sobre 20 en evaluaciones semanales</p>
+              </div>
+              <span class="font-mono text-mono-sm text-emerald-deep bg-cream px-3 py-1 rounded-full border border-outline-light">Sim 1 → Sim 4</span>
+            </div>
+
+            <div class="bg-cream rounded-lg border border-outline-light p-4">
+              <svg viewBox="0 0 560 210" class="w-full h-auto" role="img" aria-label="Gráfico de líneas del progreso en simulacros">
+                <!-- Horizontal grid lines -->
+                <line x1="45" y1="30" x2="535" y2="30" stroke="#D5C9AD" stroke-dasharray="4 4"></line>
+                <line x1="45" y1="75" x2="535" y2="75" stroke="#D5C9AD" stroke-dasharray="4 4"></line>
+                <line x1="45" y1="120" x2="535" y2="120" stroke="#D5C9AD" stroke-dasharray="4 4"></line>
+                <line x1="45" y1="165" x2="535" y2="165" stroke="#D5C9AD" stroke-width="1.2"></line>
+
+                <!-- Y-axis labels -->
+                <text x="12" y="34" fill="#49473C" font-size="11" font-family="JetBrains Mono, monospace">20</text>
+                <text x="12" y="79" fill="#49473C" font-size="11" font-family="JetBrains Mono, monospace">16</text>
+                <text x="12" y="124" fill="#49473C" font-size="11" font-family="JetBrains Mono, monospace">12</text>
+                <text x="12" y="169" fill="#49473C" font-size="11" font-family="JetBrains Mono, monospace">08</text>
+
+                <!-- Area fill -->
+                <polygon points="85,120 225,92 365,68 505,46 505,165 85,165" fill="#2BB673" fill-opacity="0.14"></polygon>
+
+                <!-- Connecting line -->
+                <polyline points="85,120 225,92 365,68 505,46" fill="none" stroke="#10734F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                <!-- Data points & labels -->
+                <circle cx="85" cy="120" r="6" fill="#0B3D2E" stroke="#C9A45C" stroke-width="2"></circle>
+                <text x="75" y="108" fill="#0B3D2E" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">12.4</text>
+                <text x="65" y="190" fill="#49473C" font-size="12" font-family="Plus Jakarta Sans, sans-serif">Sim 1</text>
+
+                <circle cx="225" cy="92" r="6" fill="#0B3D2E" stroke="#C9A45C" stroke-width="2"></circle>
+                <text x="215" y="80" fill="#0B3D2E" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">14.8</text>
+                <text x="205" y="190" fill="#49473C" font-size="12" font-family="Plus Jakarta Sans, sans-serif">Sim 2</text>
+
+                <circle cx="365" cy="68" r="6" fill="#0B3D2E" stroke="#C9A45C" stroke-width="2"></circle>
+                <text x="355" y="56" fill="#0B3D2E" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">16.6</text>
+                <text x="345" y="190" fill="#49473C" font-size="12" font-family="Plus Jakarta Sans, sans-serif">Sim 3</text>
+
+                <circle cx="505" cy="46" r="6.5" fill="#2BB673" stroke="#0B3D2E" stroke-width="2"></circle>
+                <text x="492" y="34" fill="#0B3D2E" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">18.2</text>
+                <text x="485" y="190" fill="#49473C" font-size="12" font-family="Plus Jakarta Sans, sans-serif">Sim 4</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Últimos comunicados -->
+          <section id="comunicados" class="bg-cream-dark border border-outline-light rounded-lg p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-cream-dark">Últimos comunicados</h2>
+            <div class="flex flex-col gap-3">
+              <article class="bg-cream border border-outline-light rounded-md p-4 flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-emerald-deep">08 Dic 2026</span>
+                <h3 class="font-title text-label-md text-on-cream">Simulacro N.° 5 este sábado</h3>
+                <p class="font-body text-body-sm text-muted-light">Habilitado de 9:00 a. m. a 12:00 p. m. desde la pestaña Simulacros.</p>
+              </article>
+              <article class="bg-cream border border-outline-light rounded-md p-4 flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-emerald-deep">05 Dic 2026</span>
+                <h3 class="font-title text-label-md text-on-cream">Asesoría extra de Geometría</h3>
+                <p class="font-body text-body-sm text-muted-light">Viernes 4:00 p. m. repasaremos congruencia y triángulos notables.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Quick Access to 4 Courses -->
+        <section id="mis-cursos" class="flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm text-on-cream">Accesos rápidos a tus 4 cursos</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="../intranet-material/IntranetMaterial.html" class="bg-cream-dark hover:bg-cream border border-outline-light rounded-lg p-5 flex flex-col gap-3 transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-emerald-deep text-gold flex items-center justify-center font-headline text-title-lg">x²</div>
+              <div>
+                <h3 class="font-title text-title-md text-on-cream-dark">Álgebra</h3>
+                <p class="font-body text-body-sm text-muted-light">Prof. Carlos Paredes</p>
+              </div>
+              <span class="font-label text-label-md text-emerald-deep inline-flex items-center gap-1 mt-auto">Ir al curso <span class="material-symbols-outlined text-label-lg">arrow_forward</span></span>
+            </a>
+
+            <a href="../intranet-material/IntranetMaterial.html" class="bg-cream-dark hover:bg-cream border border-outline-light rounded-lg p-5 flex flex-col gap-3 transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-emerald-deep text-gold flex items-center justify-center font-headline text-title-lg">∑</div>
+              <div>
+                <h3 class="font-title text-title-md text-on-cream-dark">Aritmética</h3>
+                <p class="font-body text-body-sm text-muted-light">Prof. Valeria Salazar</p>
+              </div>
+              <span class="font-label text-label-md text-emerald-deep inline-flex items-center gap-1 mt-auto">Ir al curso <span class="material-symbols-outlined text-label-lg">arrow_forward</span></span>
+            </a>
+
+            <a href="../intranet-material/IntranetMaterial.html" class="bg-cream-dark hover:bg-cream border border-outline-light rounded-lg p-5 flex flex-col gap-3 transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-emerald-deep text-gold flex items-center justify-center font-headline text-title-lg">△</div>
+              <div>
+                <h3 class="font-title text-title-md text-on-cream-dark">Geometría</h3>
+                <p class="font-body text-body-sm text-muted-light">Prof. Diego Huamán</p>
+              </div>
+              <span class="font-label text-label-md text-emerald-deep inline-flex items-center gap-1 mt-auto">Ir al curso <span class="material-symbols-outlined text-label-lg">arrow_forward</span></span>
+            </a>
+
+            <a href="../intranet-material/IntranetMaterial.html" class="bg-cream-dark hover:bg-cream border border-outline-light rounded-lg p-5 flex flex-col gap-3 transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-emerald-deep text-gold flex items-center justify-center font-headline text-title-lg">θ</div>
+              <div>
+                <h3 class="font-title text-title-md text-on-cream-dark">Trigonometría</h3>
+                <p class="font-body text-body-sm text-muted-light">Prof. Camila Quispe</p>
+              </div>
+              <span class="font-label text-label-md text-emerald-deep inline-flex items-center gap-1 mt-auto">Ir al curso <span class="material-symbols-outlined text-label-lg">arrow_forward</span></span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sb = document.getElementById('intranet-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      sb.classList.toggle('-translate-x-full');
+      bd.classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>

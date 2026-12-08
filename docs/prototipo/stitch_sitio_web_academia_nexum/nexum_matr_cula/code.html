@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUM — Matrícula Verano 2027</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-deep': '#0B3D2E',
+        'on-emerald-deep': '#F6F0E1',
+        'emerald-glass': '#124B39',
+        'on-emerald-glass': '#F6F0E1',
+        'primary': '#10734F',
+        'on-primary': '#FFFFFF',
+        'emerald-bright': '#2BB673',
+        'on-emerald-bright': '#002113',
+        'cream': '#F6F0E1',
+        'on-cream': '#1A1A1A',
+        'cream-dark': '#E9DFC7',
+        'on-cream-dark': '#1A1A1A',
+        'gold': '#C9A45C',
+        'on-gold': '#1A1A1A',
+        'muted-light': '#49473C',
+        'muted-dark': '#BCEDD7',
+        'outline-light': '#D5C9AD',
+        'outline-dark': '#215946',
+        'white': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .bg-math-grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(201, 164, 92, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(201, 164, 92, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .bg-math-grid-light {
+      background-image:
+        linear-gradient(to right, rgba(11, 61, 46, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 61, 46, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased selection:bg-gold selection:text-on-gold">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER FIJO -->
+    <header class="sticky top-0 z-50 bg-emerald-deep/95 backdrop-blur-md border-b border-outline-dark">
+      <div class="max-w-[1240px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../inicio/Inicio.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <line x1="16" y1="5" x2="6" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+            <line x1="16" y1="5" x2="26" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+            <line x1="6" y1="25" x2="26" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+            <circle cx="16" cy="5" r="3.2" fill="#2BB673" stroke="#C9A45C" stroke-width="1.5"></circle>
+            <circle cx="6" cy="25" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.5"></circle>
+            <circle cx="26" cy="25" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.5"></circle>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-emerald-deep tracking-tight">NEXUM</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-5">
+          <a href="../inicio/Inicio.html#inicio" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold transition-colors duration-state-change whitespace-nowrap">Inicio</a>
+          <a href="../inicio/Inicio.html#nosotros" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold transition-colors duration-state-change whitespace-nowrap">Nosotros</a>
+          <a href="../silabo/Silabo.html" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold transition-colors duration-state-change whitespace-nowrap">Cursos</a>
+          <a href="../cronograma/Cronograma.html" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold transition-colors duration-state-change whitespace-nowrap">Cronograma</a>
+          <a href="../inicio/Inicio.html#material" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold transition-colors duration-state-change whitespace-nowrap">Material</a>
+          <a href="../inicio/Inicio.html#docentes" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold transition-colors duration-state-change whitespace-nowrap">Docentes</a>
+          <a href="../inicio/Inicio.html#preguntas" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold transition-colors duration-state-change whitespace-nowrap">Preguntas frecuentes</a>
+          <a href="../inicio/Inicio.html#contacto" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold transition-colors duration-state-change whitespace-nowrap">Contacto</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+          <a href="../intranet-login/IntranetLogin.html" data-component-id="button-nav-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-emerald-glass text-on-emerald-glass border border-gold hover:bg-gold hover:text-on-gold font-label rounded-lg px-4 py-2 transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-md" class="text-label-md">Intranet</span>
+          </a>
+          <a href="#matricula-form" data-component-id="button-nav-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-emerald-bright hover:text-on-emerald-bright font-label rounded-lg px-5 py-2 transition-colors duration-state-change shadow-sm whitespace-nowrap">
+            <span data-design-text-token="label-md" class="text-label-md">Matricúlate</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" class="xl:hidden inline-flex items-center justify-center bg-emerald-glass text-on-emerald-glass border border-outline-dark hover:border-gold rounded-full p-2.5 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden xl:hidden bg-emerald-deep border-t border-outline-dark px-6 py-5">
+        <nav class="flex flex-col gap-gutter-md" aria-label="Navegación móvil">
+          <a href="../inicio/Inicio.html" class="font-label text-label-lg text-on-emerald-deep">Inicio</a>
+          <a href="../silabo/Silabo.html" class="font-label text-label-lg text-muted-dark">Cursos</a>
+          <a href="../cronograma/Cronograma.html" class="font-label text-label-lg text-muted-dark">Cronograma</a>
+          <a href="../intranet-login/IntranetLogin.html" class="font-label text-label-lg text-muted-dark">Intranet</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- ENCABEZADO DE PÁGINA -->
+      <section class="bg-emerald-deep text-on-emerald-deep bg-math-grid-dark py-section-sm border-b border-outline-dark">
+        <div class="max-w-[960px] mx-auto px-6 lg:px-10 flex flex-col gap-gutter-sm">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm bg-emerald-glass text-on-emerald-glass border border-gold rounded-full px-4 py-1.5 self-start">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ciclo Verano NEXUM 2027 · Inscripción en línea</span>
+          </span>
+          <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-on-emerald-deep">
+            Ficha de matrícula
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted-dark max-w-prose">
+            Completa los tres pasos para reservar tu vacante. Nuestro equipo académico te contactará para validar tu turno y darte acceso a la intranet.
+          </p>
+        </div>
+      </section>
+
+      <!-- FORMULARIO POR PASOS -->
+      <section id="matricula-form" class="bg-cream text-on-cream bg-math-grid-light py-section-sm lg:py-section-lg">
+        <div class="max-w-[960px] mx-auto px-6 lg:px-10 flex flex-col gap-gutter-xl">
+
+          <!-- Barra de progreso -->
+          <div class="bg-cream-dark border border-outline-light rounded-lg p-5 sm:p-6 flex flex-col gap-gutter-md" aria-label="Progreso de matrícula">
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" onclick="goStep(1)" id="step-tab-1" class="flex items-center gap-gutter-sm text-left font-label text-label-md text-emerald-deep">
+                <span id="step-dot-1" class="w-7 h-7 rounded-full bg-emerald-deep text-on-emerald-deep flex items-center justify-center text-label-sm shrink-0">1</span>
+                <span class="truncate">Datos del alumno</span>
+              </button>
+              <button type="button" onclick="goStep(2)" id="step-tab-2" class="flex items-center gap-gutter-sm text-left font-label text-label-md text-muted-light">
+                <span id="step-dot-2" class="w-7 h-7 rounded-full bg-cream border border-outline-light text-muted-light flex items-center justify-center text-label-sm shrink-0">2</span>
+                <span class="truncate">Datos del apoderado</span>
+              </button>
+              <button type="button" onclick="goStep(3)" id="step-tab-3" class="flex items-center gap-gutter-sm text-left font-label text-label-md text-muted-light">
+                <span id="step-dot-3" class="w-7 h-7 rounded-full bg-cream border border-outline-light text-muted-light flex items-center justify-center text-label-sm shrink-0">3</span>
+                <span class="truncate">Turno y confirmación</span>
+              </button>
+            </div>
+            <div class="w-full h-2 bg-cream rounded-full overflow-hidden border border-outline-light">
+              <div id="progress-bar" class="h-full bg-primary transition-all duration-surface-enter" style="width: 33.33%;"></div>
+            </div>
+          </div>
+
+          <!-- Contenedor del formulario -->
+          <form id="enrollment-form" class="bg-cream-dark border border-outline-light rounded-lg p-7 sm:p-10 shadow-sm" onsubmit="submitEnrollment(event)">
+            <!-- PASO 1: DATOS DEL ALUMNO -->
+            <div id="step-1" class="flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-b border-outline-light pb-4">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-cream-dark">Paso 1: Datos del alumno</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-light">Información académica y personal del estudiante que llevará el ciclo.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Nombres</span>
+                  <input type="text" required placeholder="Ej. Mateo Sebastián" class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Apellidos</span>
+                  <input type="text" required placeholder="Ej. Rojas Chávez" class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">DNI</span>
+                  <input type="text" inputmode="numeric" maxlength="8" required placeholder="8 dígitos" class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Fecha de nacimiento</span>
+                  <input type="date" required class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Colegio</span>
+                  <input type="text" required placeholder="Nombre de tu institución educativa" class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Grado o condición</span>
+                  <select required class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                    <option value>Selecciona una opción</option>
+                    <option value="4to">4.º de secundaria</option>
+                    <option value="5to">5.º de secundaria</option>
+                    <option value="egresado">Egresado</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Universidad a la que postula</span>
+                <select required class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                  <option value>Selecciona tu universidad objetivo</option>
+                  <option value="UNI">UNI — Universidad Nacional de Ingeniería</option>
+                  <option value="UNMSM">UNMSM — Universidad Nacional Mayor de San Marcos</option>
+                  <option value="PUCP">PUCP — Pontificia Universidad Católica del Perú</option>
+                  <option value="UNAC">UNAC — Universidad Nacional del Callao</option>
+                  <option value="UNALM">UNALM — Universidad Nacional Agraria La Molina</option>
+                  <option value="UNFV">UNFV — Universidad Nacional Federico Villarreal</option>
+                  <option value="Otra">Otra universidad / Aún por definir</option>
+                </select>
+              </label>
+
+              <div class="pt-4 flex justify-end">
+                <button type="button" onclick="goStep(2)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary hover:bg-emerald-bright hover:text-on-emerald-bright font-label rounded-lg px-7 py-3.5 transition-colors duration-state-change shadow-sm">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Continuar al paso 2</span>
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- PASO 2: DATOS DEL APODERADO -->
+            <div id="step-2" class="hidden flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-b border-outline-light pb-4">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-cream-dark">Paso 2: Datos del apoderado</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-light">Persona responsable para la coordinación académica y reportes de avance.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs md:col-span-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Nombre completo del apoderado</span>
+                  <input type="text" required placeholder="Ej. Carmen Chávez Paredes" class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Parentesco</span>
+                  <select required class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                    <option value>Selecciona parentesco</option>
+                    <option value="Madre">Madre</option>
+                    <option value="Padre">Padre</option>
+                    <option value="Hermano/a">Hermano/a mayor</option>
+                    <option value="Tutor">Tutor legal / Otro</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">DNI del apoderado</span>
+                  <input type="text" inputmode="numeric" maxlength="8" required placeholder="8 dígitos" class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Celular</span>
+                  <input type="tel" inputmode="numeric" required placeholder="999 888 777" class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Correo electrónico</span>
+                  <input type="email" inputmode="email" required placeholder="apoderado@correo.pe" class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+
+              <div class="pt-4 flex flex-wrap items-center justify-between gap-gutter-md">
+                <button type="button" onclick="goStep(1)" class="inline-flex items-center gap-gutter-xs bg-cream text-on-cream border border-outline-light hover:border-gold font-label rounded-lg px-6 py-3.5 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Anterior</span>
+                </button>
+                <button type="button" onclick="goStep(3)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary hover:bg-emerald-bright hover:text-on-emerald-bright font-label rounded-lg px-7 py-3.5 transition-colors duration-state-change shadow-sm">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Continuar al paso 3</span>
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- PASO 3: TURNO Y CONFIRMACIÓN -->
+            <div id="step-3" class="hidden flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-b border-outline-light pb-4">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-cream-dark">Paso 3: Turno y confirmación</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-light">Elige tu horario de clases en vivo y confirma tu solicitud.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">Turno de preferencia</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-1">
+                  <label class="bg-cream border border-outline-light rounded-lg p-5 flex items-start gap-gutter-sm cursor-pointer has-[:checked]:border-emerald-deep has-[:checked]:ring-2 has-[:checked]:ring-emerald-deep">
+                    <input type="radio" name="turno" value="manana" checked class="mt-1 text-primary focus:ring-primary">
+                    <div>
+                      <p class="font-title text-title-md text-on-cream">Turno Mañana</p>
+                      <p class="font-body text-body-sm text-muted-light">Lunes a sábado · 8:30 a. m. – 12:30 p. m.</p>
+                    </div>
+                  </label>
+                  <label class="bg-cream border border-outline-light rounded-lg p-5 flex items-start gap-gutter-sm cursor-pointer has-[:checked]:border-emerald-deep has-[:checked]:ring-2 has-[:checked]:ring-emerald-deep">
+                    <input type="radio" name="turno" value="tarde" class="mt-1 text-primary focus:ring-primary">
+                    <div>
+                      <p class="font-title text-title-md text-on-cream">Turno Tarde</p>
+                      <p class="font-body text-body-sm text-muted-light">Lunes a sábado · 3:30 p. m. – 7:30 p. m.</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-cream-dark">¿Cómo te enteraste de NEXUM?</span>
+                <select required class="w-full bg-white text-on-cream border border-outline-light rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                  <option value>Selecciona una opción</option>
+                  <option value="Instagram / TikTok">Instagram o TikTok</option>
+                  <option value="Recomendación">Recomendación de un amigo o familiar</option>
+                  <option value="Colegio">Charla o difusión en mi colegio</option>
+                  <option value="Google">Búsqueda en Google</option>
+                </select>
+              </label>
+
+              <label class="flex items-start gap-gutter-sm bg-cream border border-outline-light rounded-lg p-4 cursor-pointer">
+                <input type="checkbox" required class="mt-1 rounded text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-cream">
+                  Acepto la <a href="../privacidad/Privacidad.html" class="underline font-label text-emerald-deep">política de privacidad</a> y el tratamiento de datos personales para fines de matrícula y contacto académico.
+                </span>
+              </label>
+
+              <div class="pt-4 flex flex-wrap items-center justify-between gap-gutter-md">
+                <button type="button" onclick="goStep(2)" class="inline-flex items-center gap-gutter-xs bg-cream text-on-cream border border-outline-light hover:border-gold font-label rounded-lg px-6 py-3.5 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Anterior</span>
+                </button>
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary hover:bg-emerald-bright hover:text-on-emerald-bright font-label rounded-lg px-7 py-3.5 transition-colors duration-state-change shadow-sm">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Enviar solicitud</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- PANTALLA DE ÉXITO -->
+          <div id="step-success" class="hidden bg-emerald-deep text-on-emerald-deep border border-gold rounded-lg p-8 sm:p-12 text-center flex flex-col items-center gap-gutter-md">
+            <div class="w-16 h-16 rounded-full bg-emerald-glass border border-gold flex items-center justify-center text-emerald-bright">
+              <span class="material-symbols-outlined text-[34px]" aria-hidden="true">check_circle</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-emerald-deep">
+              ¡Solicitud recibida! Te contactaremos para completar tu matrícula
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-dark max-w-prose">
+              Hemos registrado tu preinscripción para el Ciclo Verano NEXUM 2027. En las próximas horas un asesor se comunicará contigo y con tu apoderado por WhatsApp y correo.
+            </p>
+            <a href="../inicio/Inicio.html" class="mt-2 inline-flex items-center justify-center bg-primary text-on-primary hover:bg-emerald-bright hover:text-on-emerald-bright font-label rounded-lg px-7 py-3.5 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Volver al inicio</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-deep text-on-emerald-deep border-t border-outline-dark py-section-sm">
+      <div class="max-w-[1240px] mx-auto px-6 lg:px-10 flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <a href="../inicio/Inicio.html" class="inline-flex items-center gap-gutter-sm">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <line x1="16" y1="5" x2="6" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+                <line x1="16" y1="5" x2="26" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+                <line x1="6" y1="25" x2="26" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+                <circle cx="16" cy="5" r="3" fill="#2BB673" stroke="#C9A45C" stroke-width="1.5"></circle>
+                <circle cx="6" cy="25" r="3" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.5"></circle>
+                <circle cx="26" cy="25" r="3" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.5"></circle>
+              </svg>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-emerald-deep">NEXUM</span>
+            </a>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-dark max-w-sm">
+              Academia virtual de matemáticas en Perú. Construimos tu base antes del ciclo preuniversitario.
+            </p>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-gold uppercase tracking-wider">Enlaces rápidos</h3>
+            <ul class="flex flex-col gap-gutter-xs text-body-sm text-muted-dark">
+              <li><a href="../inicio/Inicio.html#nosotros" class="hover:text-gold">Nosotros</a></li>
+              <li><a href="../silabo/Silabo.html" class="hover:text-gold">Cursos</a></li>
+              <li><a href="../cronograma/Cronograma.html" class="hover:text-gold">Cronograma</a></li>
+              <li><a href="../inicio/Inicio.html#docentes" class="hover:text-gold">Docentes</a></li>
+              <li><a href="../inicio/Inicio.html#preguntas" class="hover:text-gold">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-gold uppercase tracking-wider">Legal y respaldo</h3>
+            <ul class="flex flex-col gap-gutter-sm text-body-sm text-muted-dark">
+              <li>
+                <a href="../libro-reclamaciones/LibroReclamaciones.html" class="inline-flex items-center gap-gutter-sm bg-emerald-glass border border-gold/60 hover:border-gold rounded-lg px-4 py-2 text-on-emerald-glass transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">menu_book</span>
+                  <span>Libro de Reclamaciones</span>
+                </a>
+              </li>
+              <li><a href="../privacidad/Privacidad.html" class="hover:text-gold">Política de privacidad</a></li>
+              <li><a href="../privacidad/Privacidad.html" class="hover:text-gold">Términos y condiciones</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-outline-dark flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-muted-dark">
+          <span>© 2027 NEXUM. Todos los derechos reservados.</span>
+          <span>Perú · Educación Matemática Virtual</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    function goStep(step) {
+      [1, 2, 3].forEach((n) => {
+        const el = document.getElementById('step-' + n);
+        const tab = document.getElementById('step-tab-' + n);
+        const dot = document.getElementById('step-dot-' + n);
+        if (el) el.classList.toggle('hidden', n !== step);
+        if (el) el.classList.toggle('flex', n === step);
+        if (tab && dot) {
+          if (n <= step) {
+            tab.classList.remove('text-muted-light');
+            tab.classList.add('text-emerald-deep');
+            dot.classList.remove('bg-cream', 'border', 'border-outline-light', 'text-muted-light');
+            dot.classList.add('bg-emerald-deep', 'text-on-emerald-deep');
+          } else {
+            tab.classList.add('text-muted-light');
+            tab.classList.remove('text-emerald-deep');
+            dot.classList.add('bg-cream', 'border', 'border-outline-light', 'text-muted-light');
+            dot.classList.remove('bg-emerald-deep', 'text-on-emerald-deep');
+          }
+        }
+      });
+      const bar = document.getElementById('progress-bar');
+      if (bar) bar.style.width = (step * 33.33) + '%';
+    }
+
+    function submitEnrollment(e) {
+      e.preventDefault();
+      document.getElementById('enrollment-form').classList.add('hidden');
+      const success = document.getElementById('step-success');
+      success.classList.remove('hidden');
+      success.classList.add('flex');
+      document.getElementById('progress-bar').style.width = '100%';
+    }
+  </script>
+
+
+</body></html>

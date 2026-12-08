@@ -1,0 +1,91 @@
+# 07 · Plan de pruebas
+
+## 1. Tipos de prueba
+
+| Tipo | Herramienta | Dónde |
+|---|---|---|
+| Unitarias (utilidades, esquemas Zod, cálculo de puntajes y ranking, `PENDIENTE`) | Vitest | `src/**/*.test.ts` |
+| Reglas de Firestore | Vitest + `@firebase/rules-unit-testing` + emulador | `tests/rules/` |
+| Componentes (interacción, accesibilidad básica) | Vitest + Testing Library | `src/components/**/*.test.tsx` |
+| Flujos manuales en emulador | Checklist de esta guía | Navegador |
+| Responsive | Navegador a 390, 768 y 1440 px | Checklist |
+| Rendimiento y accesibilidad | Lighthouse | Landing y login |
+| Veracidad de datos | `npm run check:pendientes` | Antes de desplegar |
+
+Comando común en todas las fases: `npm run lint && npm run test && npm run build`.
+
+## 2. Pruebas por fase
+
+### Fase 1 · Setup
+- [ ] `npm run dev` muestra todas las rutas de `05_pantallas_y_rutas.md` (páginas vacías con título).
+- [ ] Una ruta inexistente muestra la 404.
+- [ ] Fuentes y colores NEXUM aplicados.
+- [ ] `npm run build`, `npm run lint` pasan.
+- [ ] `npm run emulators` levanta Auth, Firestore y Hosting.
+- [ ] `firestore.rules` inicial deniega todo (test).
+- [ ] `check:pendientes` detecta un `PENDIENTE(...)` de prueba y falla; sin marcadores, pasa (unitario).
+
+### Fase 2 · Componentes y layouts
+- [ ] `/dev/componentes` muestra todos los componentes y no existe en el build de producción.
+- [ ] Sidebar y menú móvil funcionan a 390 px (abrir, cerrar, Esc, foco).
+- [ ] Todo es operable con teclado; foco visible.
+- [ ] `MathText` renderiza LaTeX válido y muestra un error legible con LaTeX inválido.
+- [ ] `PendienteTag` se distingue visualmente.
+
+### Fase 3 · Sitio público
+- [ ] Ningún enlace roto (revisión de todos los `href` y rutas).
+- [ ] "Matricúlate" → `/matricula`; "Intranet" → `/login`.
+- [ ] Todo dato no confirmado aparece como `[Pendiente: …]`.
+- [ ] No aparece ninguna sección prohibida (C-14) ni imágenes de `lh3.googleusercontent.com`.
+- [ ] `/cursos/xyz` → 404.
+- [ ] Cuenta regresiva: con fecha pasada no muestra números negativos.
+- [ ] `<title>`, meta description y Open Graph por página; `robots.txt` y `sitemap.xml` existen.
+- [ ] Responsive 390 / 768 / 1440.
+
+### Fase 4 · Formularios públicos
+- [ ] Unitarios de esquemas Zod: DNI 8 dígitos, celular 9 dígitos empezando en 9, correo, fecha de nacimiento válida (no futura), privacidad obligatoria.
+- [ ] Reglas: S-01 a S-04, S-15, S-16, S-19 (ver `04_reglas_de_seguridad.md` §5) y equivalentes para `mensajesContacto`.
+- [ ] Los 3 formularios guardan en el emulador; un envío alterado desde la consola del navegador es rechazado.
+- [ ] La constancia de reclamación muestra el código y se puede imprimir.
+- [ ] Estado de envío (deshabilitar botón), mensaje de éxito y de error.
+
+### Fase 5 · Autenticación y roles
+- [ ] Login correcto redirige según rol; alumno inactivo no entra.
+- [ ] Sin sesión, `/intranet/*` y `/admin/*` redirigen a `/login`.
+- [ ] Alumno no entra a `/admin`.
+- [ ] Recuperar contraseña muestra mensaje neutro.
+- [ ] Reglas: S-07, S-14, lectura de `users` ajenos.
+- [ ] `npm run seed` solo funciona contra el emulador (falla si no hay `FIRESTORE_EMULATOR_HOST`).
+
+### Fase 6 · Intranet del alumno
+- [ ] Cada pantalla con estados de carga, vacío y error.
+- [ ] Reglas: S-05, S-06, S-08 a S-13.
+- [ ] Simulacro: temporizador, recuperación del progreso tras recargar, envío único, bloqueo fuera de la ventana.
+- [ ] Unitarios: extracción de `youtubeId`, cálculo de promedios.
+- [ ] Alumno A nunca ve datos de B (prueba con dos sesiones del seed).
+
+### Fase 7 · Admin
+- [ ] Flujo completo en emulador: solicitud → aprobación (cuenta + docs + correo de reset en el emulador de Auth) → login del alumno → rinde simulacro → admin corrige y publica → alumno ve nota, solucionario y ranking.
+- [ ] Unitarios: corrección de simulacro, ranking, parser CSV/Excel con filas inválidas.
+- [ ] Reglas: S-17, S-20 y escrituras de admin en todas las colecciones.
+- [ ] Exportación CSV abre bien en Excel (UTF-8 con BOM, separador `,`).
+
+### Fase 8 · Seguridad y calidad
+- [ ] Suite completa de reglas S-01 a S-20 en verde.
+- [ ] Revisión línea por línea de `firestore.rules` contra la matriz de `04_reglas_de_seguridad.md`.
+- [ ] Índices en `firestore.indexes.json` (ninguna consulta pide índice en el emulador).
+- [ ] Lighthouse ≥ 90 (rendimiento, accesibilidad, buenas prácticas, SEO) en la landing.
+- [ ] Contraste revisado (tabla de `06_guia_de_estilo.md` §1).
+- [ ] Estimación de lecturas/escrituras por día vs. límites Spark.
+
+### Fase 9 · Despliegue
+- [ ] `npm run check:pendientes` pasa (si no, no se despliega).
+- [ ] En la URL `.web.app`: navegación, 3 formularios, login de admin y de un alumno de prueba real.
+- [ ] App Check muestra tráfico verificado antes de activar enforcement.
+- [ ] Cabeceras de seguridad presentes (`curl -I`).
+
+## 3. Datos de prueba (seed)
+
+- Solo en el emulador. Nombres claramente ficticios ("Alumno Demo Uno"), DNIs inválidos a propósito con prefijo `00` y correos `@ejemplo.test`.
+- 1 admin, 3 alumnos (uno inactivo), 1 ciclo, 4 cursos, 2 simulacros (uno publicado y corregido), notas, asistencias y pagos para cada alumno.
+- No se reutilizan los nombres del prototipo (Mateo Rojas, Sofía Ramírez, etc.) para no confundirlos con personas reales.

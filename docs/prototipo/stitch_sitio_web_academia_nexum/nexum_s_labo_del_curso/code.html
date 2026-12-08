@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUM — Sílabo del curso</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-deep': '#0B3D2E',
+        'on-emerald-deep': '#F6F0E1',
+        'emerald-glass': '#124B39',
+        'on-emerald-glass': '#F6F0E1',
+        'primary': '#10734F',
+        'on-primary': '#FFFFFF',
+        'emerald-bright': '#2BB673',
+        'on-emerald-bright': '#002113',
+        'cream': '#F6F0E1',
+        'on-cream': '#1A1A1A',
+        'cream-dark': '#E9DFC7',
+        'on-cream-dark': '#1A1A1A',
+        'gold': '#C9A45C',
+        'on-gold': '#1A1A1A',
+        'muted-light': '#49473C',
+        'muted-dark': '#BCEDD7',
+        'outline-light': '#D5C9AD',
+        'outline-dark': '#215946',
+        'white': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .bg-math-grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(201, 164, 92, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(201, 164, 92, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased selection:bg-gold selection:text-on-gold">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-emerald-deep/95 backdrop-blur-md border-b border-outline-dark">
+      <div class="max-w-[1240px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../inicio/Inicio.html" class="inline-flex items-center gap-gutter-sm shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <line x1="16" y1="5" x2="6" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+            <line x1="16" y1="5" x2="26" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+            <line x1="6" y1="25" x2="26" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+            <circle cx="16" cy="5" r="3.2" fill="#2BB673" stroke="#C9A45C" stroke-width="1.5"></circle>
+            <circle cx="6" cy="25" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.5"></circle>
+            <circle cx="26" cy="25" r="3.2" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.5"></circle>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-emerald-deep tracking-tight">NEXUM</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-5">
+          <a href="../inicio/Inicio.html#inicio" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold whitespace-nowrap">Inicio</a>
+          <a href="../inicio/Inicio.html#nosotros" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold whitespace-nowrap">Nosotros</a>
+          <a href="../silabo/Silabo.html" data-design-text-token="label-md" class="font-label text-label-md text-on-emerald-deep hover:text-gold whitespace-nowrap">Cursos</a>
+          <a href="../cronograma/Cronograma.html" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold whitespace-nowrap">Cronograma</a>
+          <a href="../inicio/Inicio.html#material" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold whitespace-nowrap">Material</a>
+          <a href="../inicio/Inicio.html#docentes" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold whitespace-nowrap">Docentes</a>
+          <a href="../inicio/Inicio.html#preguntas" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold whitespace-nowrap">Preguntas frecuentes</a>
+          <a href="../inicio/Inicio.html#contacto" data-design-text-token="label-md" class="font-label text-label-md text-muted-dark hover:text-gold whitespace-nowrap">Contacto</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+          <a href="../intranet-login/IntranetLogin.html" data-component-id="button-nav-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-emerald-glass text-on-emerald-glass border border-gold hover:bg-gold hover:text-on-gold font-label rounded-lg px-4 py-2 transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-md" class="text-label-md">Intranet</span>
+          </a>
+          <a href="../matricula/Matricula.html" data-component-id="button-nav-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-emerald-bright hover:text-on-emerald-bright font-label rounded-lg px-5 py-2 transition-colors duration-state-change shadow-sm whitespace-nowrap">
+            <span data-design-text-token="label-md" class="text-label-md">Matricúlate</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="xl:hidden inline-flex items-center justify-center bg-emerald-glass text-on-emerald-glass border border-outline-dark rounded-full p-2.5">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- ENCABEZADO DEL CURSO -->
+      <section class="bg-emerald-deep text-on-emerald-deep bg-math-grid-dark py-section-sm border-b border-outline-dark">
+        <div class="max-w-[1140px] mx-auto px-6 lg:px-10 flex flex-col gap-gutter-lg">
+          <!-- Pestañas de cursos -->
+          <div class="flex flex-wrap gap-gutter-sm" role="tablist" aria-label="Seleccionar curso">
+            <button type="button" role="tab" aria-selected="true" onclick="selectCourse(&#39;algebra&#39;)" id="tab-algebra" class="bg-gold text-on-gold font-label text-label-md rounded-full px-5 py-2 transition-colors duration-state-change">Álgebra</button>
+            <button type="button" role="tab" aria-selected="false" onclick="selectCourse(&#39;aritmetica&#39;)" id="tab-aritmetica" class="bg-emerald-glass text-on-emerald-glass border border-outline-dark hover:border-gold font-label text-label-md rounded-full px-5 py-2 transition-colors duration-state-change">Aritmética</button>
+            <button type="button" role="tab" aria-selected="false" onclick="selectCourse(&#39;geometria&#39;)" id="tab-geometria" class="bg-emerald-glass text-on-emerald-glass border border-outline-dark hover:border-gold font-label text-label-md rounded-full px-5 py-2 transition-colors duration-state-change">Geometría</button>
+            <button type="button" role="tab" aria-selected="false" onclick="selectCourse(&#39;trigonometria&#39;)" id="tab-trigonometria" class="bg-emerald-glass text-on-emerald-glass border border-outline-dark hover:border-gold font-label text-label-md rounded-full px-5 py-2 transition-colors duration-state-change">Trigonometría</button>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md max-w-2xl">
+              <div id="course-icon" class="w-16 h-16 rounded-lg bg-emerald-glass border border-gold text-gold flex items-center justify-center font-headline text-headline-lg shrink-0" aria-hidden="true">x²</div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h1 id="course-title" data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-on-emerald-deep">Álgebra</h1>
+                <p id="course-desc" data-design-text-token="body-md" class="font-body text-body-md text-muted-dark">
+                  Construye dominio operativo y razonamiento simbólico desde las leyes básicas hasta el planteo de ecuaciones e inecuaciones preuniversitarias.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-start lg:items-end gap-gutter-xs shrink-0">
+              <button type="button" onclick="document.getElementById(&#39;pdf-toast&#39;).classList.remove(&#39;hidden&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary hover:bg-emerald-bright hover:text-on-emerald-bright font-label rounded-lg px-7 py-3.5 transition-colors duration-state-change shadow-sm">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Descargar sílabo en PDF</span>
+              </button>
+              <span id="pdf-toast" class="hidden font-label text-label-sm text-emerald-bright">Sílabo preparado para descarga en la intranet estudiantil.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OBJETIVOS Y SEMANAS -->
+      <section class="bg-cream text-on-cream py-section-sm lg:py-section-lg">
+        <div class="max-w-[1140px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Objetivos -->
+          <aside class="lg:col-span-4 bg-cream-dark border border-outline-light rounded-lg p-7 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-cream-dark">Objetivos del curso</h2>
+            <ul id="course-objectives" class="flex flex-col gap-gutter-sm text-body-sm text-muted-light">
+              <li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-emerald-deep text-[18px] mt-0.5" aria-hidden="true">check_circle</span><span>Operar con seguridad potencias, radicales y expresiones algebraicas.</span></li>
+              <li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-emerald-deep text-[18px] mt-0.5" aria-hidden="true">check_circle</span><span>Factorizar polinomios aplicando identidades y criterios de aspa.</span></li>
+              <li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-emerald-deep text-[18px] mt-0.5" aria-hidden="true">check_circle</span><span>Resolver ecuaciones, sistemas e inecuaciones de primer y segundo grado.</span></li>
+            </ul>
+          </aside>
+
+          <!-- Semanas en acordeón -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-cream">Temario por semanas</h2>
+            <div id="weeks-container" class="flex flex-col gap-gutter-md"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-deep text-on-emerald-deep border-t border-outline-dark py-section-sm">
+      <div class="max-w-[1240px] mx-auto px-6 lg:px-10 flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <a href="../inicio/Inicio.html" class="inline-flex items-center gap-gutter-sm">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <line x1="16" y1="5" x2="6" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+                <line x1="16" y1="5" x2="26" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+                <line x1="6" y1="25" x2="26" y2="25" stroke="#C9A45C" stroke-width="1.75"></line>
+                <circle cx="16" cy="5" r="3" fill="#2BB673" stroke="#C9A45C" stroke-width="1.5"></circle>
+                <circle cx="6" cy="25" r="3" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.5"></circle>
+                <circle cx="26" cy="25" r="3" fill="#0B3D2E" stroke="#C9A45C" stroke-width="1.5"></circle>
+              </svg>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-emerald-deep">NEXUM</span>
+            </a>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-dark max-w-sm">Academia virtual de matemáticas en Perú. Construimos tu base antes del ciclo preuniversitario.</p>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-gold uppercase tracking-wider">Enlaces rápidos</h3>
+            <ul class="flex flex-col gap-gutter-xs text-body-sm text-muted-dark">
+              <li><a href="../inicio/Inicio.html#nosotros" class="hover:text-gold">Nosotros</a></li>
+              <li><a href="../silabo/Silabo.html" class="hover:text-gold">Cursos</a></li>
+              <li><a href="../cronograma/Cronograma.html" class="hover:text-gold">Cronograma</a></li>
+              <li><a href="../inicio/Inicio.html#docentes" class="hover:text-gold">Docentes</a></li>
+              <li><a href="../inicio/Inicio.html#preguntas" class="hover:text-gold">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-gold uppercase tracking-wider">Legal y respaldo</h3>
+            <ul class="flex flex-col gap-gutter-sm text-body-sm text-muted-dark">
+              <li>
+                <a href="../libro-reclamaciones/LibroReclamaciones.html" class="inline-flex items-center gap-gutter-sm bg-emerald-glass border border-gold/60 hover:border-gold rounded-lg px-4 py-2 text-on-emerald-glass">
+                  <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">menu_book</span>
+                  <span>Libro de Reclamaciones</span>
+                </a>
+              </li>
+              <li><a href="../privacidad/Privacidad.html" class="hover:text-gold">Política de privacidad</a></li>
+              <li><a href="../privacidad/Privacidad.html" class="hover:text-gold">Términos y condiciones</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-outline-dark flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-muted-dark">
+          <span>© 2027 NEXUM. Todos los derechos reservados.</span>
+          <span>Perú · Educación Matemática Virtual</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const courses = {
+      algebra: {
+        icon: 'x²',
+        title: 'Álgebra',
+        desc: 'Construye dominio operativo y razonamiento simbólico desde las leyes básicas hasta el planteo de ecuaciones e inecuaciones preuniversitarias.',
+        objectives: [
+          'Operar con seguridad potencias, radicales y expresiones algebraicas.',
+          'Factorizar polinomios aplicando identidades y criterios de aspa.',
+          'Resolver ecuaciones, sistemas e inecuaciones de primer y segundo grado.'
+        ],
+        weeks: [
+          { w: 'Semana 1', t: 'Leyes de exponentes y radicales', d: 'Potenciación, radicación en R, ecuaciones exponenciales básicas y ejercicios tipo admisión.' },
+          { w: 'Semana 2', t: 'Polinomios y grados', d: 'Valor numérico, cambio de variable, grado relativo y absoluto, polinomios especiales.' },
+          { w: 'Semana 3', t: 'Productos notables', d: 'Binomio al cuadrado, diferencia de cuadrados, identidad de Legendre y suma/diferencia de cubos.' },
+          { w: 'Semana 4', t: 'División algebraica', d: 'Método de Horner, regla de Ruffini y teorema del resto.' },
+          { w: 'Semana 5', t: 'Factorización en Q', d: 'Factor común, agrupación, identidades, aspa simple y aspa doble.' },
+          { w: 'Semana 6', t: 'Ecuaciones e inecuaciones', d: 'Ecuaciones lineales y cuadráticas, discriminante, intervalos e inecuaciones con puntos críticos.' }
+        ]
+      },
+      aritmetica: {
+        icon: '∑',
+        title: 'Aritmética',
+        desc: 'Domina el razonamiento numérico, la teoría de números y la proporcionalidad aplicada a problemas cotidianos y de examen.',
+        objectives: [
+          'Modelar conjuntos y sistemas de numeración con claridad.',
+          'Aplicar criterios de divisibilidad, MCD y MCM en problemas contextualizados.',
+          'Resolver situaciones de proporcionalidad, regla de tres y porcentajes.'
+        ],
+        weeks: [
+          { w: 'Semana 1', t: 'Lógica y teoría de conjuntos', d: 'Conectivos lógicos, determinación de conjuntos, operaciones y diagramas de Venn.' },
+          { w: 'Semana 2', t: 'Sistemas de numeración', d: 'Cambio de base, descomposición polinómica y conteo de cifras.' },
+          { w: 'Semana 3', t: 'Divisibilidad y números primos', d: 'Criterios de divisibilidad, descomposición canónica y cantidad de divisores.' },
+          { w: 'Semana 4', t: 'MCD y MCM', d: 'Algoritmo de Euclides, propiedades fundamentales y problemas de aplicación.' },
+          { w: 'Semana 5', t: 'Razones, proporciones y promedios', d: 'Razón aritmética y geométrica, serie de razones iguales, media aritmética y geométrica.' },
+          { w: 'Semana 6', t: 'Regla de tres y tanto por ciento', d: 'Magnitudes directa e inversamente proporcionales, descuentos y aumentos sucesivos.' }
+        ]
+      },
+      geometria: {
+        icon: '△',
+        title: 'Geometría',
+        desc: 'Desarrolla visión espacial y capacidad de demostración mediante trazos auxiliares, congruencia, semejanza y cálculo de áreas.',
+        objectives: [
+          'Identificar propiedades angulares y líneas notables en el triángulo.',
+          'Aplicar criterios de congruencia y semejanza en figuras planas.',
+          'Calcular áreas de regiones poligonales y circulares con precisión.'
+        ],
+        weeks: [
+          { w: 'Semana 1', t: 'Segmentos y ángulos', d: 'Operaciones con segmentos, ángulos entre rectas paralelas y secantes.' },
+          { w: 'Semana 2', t: 'Triángulos y líneas notables', d: 'Teoremas fundamentales, bisectriz, altura, mediana y mediatriz.' },
+          { w: 'Semana 3', t: 'Congruencia de triángulos', d: 'Criterios LAL, ALA y LLL, teorema de la base media y mediana relativa a la hipotenusa.' },
+          { w: 'Semana 4', t: 'Cuadriláteros y circunferencia', d: 'Trapecios, paralelogramos, ángulos en la circunferencia y teoremas de Poncelet y Pitot.' },
+          { w: 'Semana 5', t: 'Proporcionalidad y semejanza', d: 'Teorema de Thales, semejanza de triángulos y relaciones métricas en el triángulo rectángulo.' },
+          { w: 'Semana 6', t: 'Áreas de regiones planas', d: 'Áreas triangulares, cuadrangulares, circulares y relación de áreas.' }
+        ]
+      },
+      trigonometria: {
+        icon: 'θ',
+        title: 'Trigonometría',
+        desc: 'Comprende las relaciones angulares y circulares desde cero para resolver identidades, triángulos y funciones trigonométricas.',
+        objectives: [
+          'Convertir medidas angulares y calcular longitudes de arco y sectores.',
+          'Dominar razones trigonométricas de ángulos agudos y notables.',
+          'Simplificar expresiones usando identidades trigonométricas fundamentales.'
+        ],
+        weeks: [
+          { w: 'Semana 1', t: 'Sistemas de medición angular', d: 'Sistema sexagesimal, centesimal y radial; fórmula general de conversión.' },
+          { w: 'Semana 2', t: 'Sector circular', d: 'Longitud de arco, área de sector circular y número de vueltas.' },
+          { w: 'Semana 3', t: 'Razones trigonométricas de ángulos agudos', d: 'Triángulos rectángulos notables, propiedades recíprocas y complementarias.' },
+          { w: 'Semana 4', t: 'Resolución de triángulos y ángulos verticales', d: 'Ángulos de elevación y depresión, cálculo de lados desconocidos.' },
+          { w: 'Semana 5', t: 'Ángulos en posición normal', d: 'Plano cartesiano, signos por cuadrante y reducción al primer cuadrante.' },
+          { w: 'Semana 6', t: 'Identidades trigonométricas', d: 'Identidades pitagóricas, por cociente, auxiliares y ángulos compuestos básicos.' }
+        ]
+      }
+    };
+
+    function selectCourse(key) {
+      const c = courses[key];
+      if (!c) return;
+      document.getElementById('course-icon').textContent = c.icon;
+      document.getElementById('course-title').textContent = c.title;
+      document.getElementById('course-desc').textContent = c.desc;
+      document.getElementById('course-objectives').innerHTML = c.objectives.map(o =>
+        '<li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-emerald-deep text-[18px] mt-0.5" aria-hidden="true">check_circle</span><span>' + o + '</span></li>'
+      ).join('');
+      document.getElementById('weeks-container').innerHTML = c.weeks.map((item, idx) =>
+        '<details ' + (idx === 0 ? 'open' : '') + ' class="group bg-cream-dark text-on-cream-dark border border-outline-light rounded-lg p-5 open:border-gold">' +
+          '<summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">' +
+            '<div class="flex items-center gap-gutter-sm">' +
+              '<span class="font-mono text-mono-sm bg-emerald-deep text-on-emerald-deep rounded-full px-3 py-0.5">' + item.w + '</span>' +
+              '<span class="font-title text-title-md text-on-cream-dark">' + item.t + '</span>' +
+            '</div>' +
+            '<span class="material-symbols-outlined text-emerald-deep transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>' +
+          '</summary>' +
+          '<div class="pt-3 border-t border-outline-light mt-3"><p class="font-body text-body-md text-muted-light">' + item.d + '</p></div>' +
+        '</details>'
+      ).join('');
+
+      ['algebra', 'aritmetica', 'geometria', 'trigonometria'].forEach(k => {
+        const btn = document.getElementById('tab-' + k);
+        if (!btn) return;
+        const active = k === key;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'bg-gold text-on-gold font-label text-label-md rounded-full px-5 py-2 transition-colors duration-state-change'
+          : 'bg-emerald-glass text-on-emerald-glass border border-outline-dark hover:border-gold font-label text-label-md rounded-full px-5 py-2 transition-colors duration-state-change';
+      });
+    }
+
+    selectCourse('algebra');
+  </script>
+
+
+</body></html>
