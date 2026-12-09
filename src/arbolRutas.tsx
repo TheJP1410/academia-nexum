@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { createBrowserRouter, ScrollRestoration, Outlet } from 'react-router';
+import { ScrollRestoration, Outlet, type RouteObject } from 'react-router';
 import { AuthProvider } from './auth/AuthProvider';
 
 // Lazy loading por zona (decisión T-09): cada zona es un chunk aparte.
@@ -37,7 +37,8 @@ function Raiz() {
   );
 }
 
-export const router = createBrowserRouter([
+/** Árbol de rutas de la app. Lo usan main.tsx (navegador) y prerender.tsx (HTML de la landing al compilar). */
+export const arbolRutas: RouteObject[] = [
   {
     element: <Raiz />,
     children: [
@@ -73,4 +74,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+];

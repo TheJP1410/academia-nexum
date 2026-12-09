@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { esPendiente, type Dato } from '../content/pendiente';
 import { fechaLarga, tiempoRestante } from '../utils/cuentaRegresiva';
 import { PendienteTag } from './ui/PendienteTag';
@@ -10,17 +10,20 @@ const UNIDADES = [
   ['segundos', 'Segundos'],
 ] as const;
 
+/** Reloj compartido que avanza cada segundo (el valor cambia solo una vez por segundo). */
+function suscribirReloj(avisar: () => void) {
+  const id = window.setInterval(avisar, 1000);
+  return () => window.clearInterval(id);
+}
+const horaActual = () => Math.floor(Date.now() / 1000) * 1000;
+
 /** Cuenta regresiva al inicio del ciclo. Con la fecha pendiente muestra el marcador; con fecha pasada, ceros. */
 export function CuentaRegresiva({ fecha, ciclo }: { fecha: Dato<string>; ciclo: string }) {
-  const [ahora, setAhora] = useState(() => Date.now());
+  // En el HTML prerenderizado de la landing (PD-22) no hay hora: se muestran guiones y, al hidratar,
+  // React pasa a la hora real sin error de diferencia (getServerSnapshot devuelve null).
+  const ahora = useSyncExternalStore(suscribirReloj, horaActual, () => null);
   const pendiente = esPendiente(fecha);
-  const t = pendiente ? null : tiempoRestante(fecha, ahora);
-
-  useEffect(() => {
-    if (pendiente || t?.terminado) return;
-    const id = window.setInterval(() => setAhora(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, [pendiente, t?.terminado]);
+  const t = pendiente || ahora === null ? null : tiempoRestante(fecha, ahora);
 
   return (
     <div className="flex flex-col items-center justify-between gap-gutter-xl lg:flex-row">

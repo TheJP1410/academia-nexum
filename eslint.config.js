@@ -31,7 +31,7 @@ export default defineConfig([
   },
   {
     // El router mezcla componentes y configuración; no necesita fast refresh.
-    files: ['src/routes.tsx'],
+    files: ['src/arbolRutas.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   prettier,

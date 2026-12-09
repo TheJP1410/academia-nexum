@@ -132,7 +132,8 @@ function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-outline-dark pt-6 text-body-sm text-muted-dark">
+        {/* El año del HTML prerenderizado (PD-22) puede ser el de la compilación: se acepta la diferencia. */}
+        <div className="border-t border-outline-dark pt-6 text-body-sm text-muted-dark" suppressHydrationWarning>
           © {anio} NEXUM. Todos los derechos reservados.
         </div>
       </div>

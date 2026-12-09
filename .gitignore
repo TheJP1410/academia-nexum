@@ -173,3 +173,4 @@ service-account*.json
 !.vscode/extensions.json
 .idea
 .DS_Store
+dist-prerender
