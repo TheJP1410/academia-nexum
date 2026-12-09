@@ -1,6 +1,5 @@
 import { useParams } from 'react-router';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
-import { MapaDeRutas } from './MapaDeRutas';
 
 interface Props {
   titulo: string;
@@ -8,7 +7,7 @@ interface Props {
 }
 
 /**
- * Página vacía de la Fase 1: solo muestra su título.
+ * Pantalla aún no implementada: solo muestra su título.
  * Cada pantalla real la reemplaza en la fase indicada.
  */
 export function PaginaEnConstruccion({ titulo, fase }: Props) {
@@ -25,7 +24,6 @@ export function PaginaEnConstruccion({ titulo, fase }: Props) {
           {parametros.map(([clave, valor]) => `${clave} = ${valor}`).join(' · ')}
         </p>
       )}
-      <MapaDeRutas />
     </div>
   );
 }
