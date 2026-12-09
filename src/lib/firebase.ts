@@ -1,5 +1,5 @@
 import { initializeApp, type FirebaseOptions } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, type AppCheck } from 'firebase/app-check';
 import { connectAuthEmulator, getAuth } from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 
@@ -38,18 +38,22 @@ if (usaEmuladores) {
 }
 
 /**
- * App Check con reCAPTCHA v3 (M8, docs/04_reglas_de_seguridad.md §4): reduce el spam en los
+ * App Check con Fraud Defense / reCAPTCHA Enterprise (M8, T-27; docs/04_reglas_de_seguridad.md §4): reduce el spam en los
  * formularios públicos. No se usa con los emuladores. En desarrollo usa un token de depuración:
  * la consola del navegador lo muestra la primera vez y hay que registrarlo en
  * App Check → Apps → Administrar tokens de depuración (no se commitea).
  */
 const claveRecaptcha = env.VITE_RECAPTCHA_SITE_KEY;
+export let appCheck: AppCheck | null = null;
 if (!usaEmuladores && claveRecaptcha) {
   if (env.DEV) {
     (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
       env.VITE_APPCHECK_DEBUG_TOKEN || true;
   }
-  initializeAppCheck(app, { provider: new ReCaptchaV3Provider(claveRecaptcha), isTokenAutoRefreshEnabled: true });
+  appCheck = initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(claveRecaptcha),
+    isTokenAutoRefreshEnabled: true,
+  });
 } else if (!usaEmuladores && env.PROD) {
   console.warn('App Check no está activo: falta VITE_RECAPTCHA_SITE_KEY (tarea manual M8).');
 }
