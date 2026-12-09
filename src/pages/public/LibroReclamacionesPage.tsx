@@ -29,12 +29,14 @@ function Ancho({ children }: { children: ReactNode }) {
 
 function DatosProveedor() {
   return (
-    <dl className="grid grid-cols-1 gap-gutter-sm text-body-sm md:grid-cols-3">
+    <dl className="grid grid-cols-1 gap-gutter-sm text-body-sm sm:grid-cols-2 lg:grid-cols-3">
       {(
         [
-          ['Razón social', datosLegales.razonSocial],
-          ['RUC', datosLegales.ruc],
+          ['Proveedor', datosLegales.nombreComercial],
+          ['Responsable', datosLegales.responsable],
+          ['RUC', datosLegales.ruc ?? 'No tiene (persona natural)'],
           ['Domicilio', datosLegales.domicilio],
+          ['Correo', datosLegales.correoReclamos],
         ] as const
       ).map(([etiqueta, valor]) => (
         <div key={etiqueta}>

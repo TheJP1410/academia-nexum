@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { CuentaRegresiva } from '../../components/CuentaRegresiva';
+import { HorarioSemanal } from '../../components/HorarioSemanal';
 import { FondoFormulas, RedDeNodos } from '../../components/decor/Fondos';
 import { ButtonLink } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -195,10 +196,19 @@ export default function LandingPage() {
             <h3 className="mb-gutter-sm font-headline text-headline-sm">Nuestra visión</h3>
             <Texto valor={nosotros.vision} />
           </Card>
-          <Card className="md:col-span-2">
-            <h3 className="mb-gutter-sm font-headline text-headline-sm">¿Por qué NEXUM?</h3>
-            <Texto valor={nosotros.porQue} />
-          </Card>
+          <div className="flex flex-col gap-gutter-md md:col-span-2">
+            <h3 className="font-headline text-headline-sm">¿Por qué NEXUM?</h3>
+            <ul className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-3">
+              {nosotros.porQue.map((b) => (
+                <li key={b.titulo}>
+                  <Card className="h-full">
+                    <h4 className="font-title text-title-md">{b.titulo}</h4>
+                    <p className="mt-1 text-body-sm text-muted-light">{b.texto}</p>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Seccion>
 
@@ -212,9 +222,11 @@ export default function LandingPage() {
                 <p className="text-body-sm text-muted-light">
                   <Texto valor={c.descripcion} />
                 </p>
-                <p className="text-label-md">
-                  Temas: <Texto valor={c.numeroTemas} />
-                </p>
+                {c.numeroTemas !== null && (
+                  <p className="text-label-md">
+                    Temas: <Texto valor={c.numeroTemas} />
+                  </p>
+                )}
                 <ButtonLink to={`/cursos/${c.slug}`} variante="outline" iconoFinal="arrow_forward" className="mt-auto">
                   Ver sílabo<span className="sr-only"> de {c.nombre}</span>
                 </ButtonLink>
@@ -225,9 +237,17 @@ export default function LandingPage() {
       </Seccion>
 
       <Seccion id="metodologia" titulo="Metodología" fondo="oscuro">
-        <Card variante="glass">
-          <Texto valor={metodologia} />
-        </Card>
+        <ol className="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+          {metodologia.map((m) => (
+            <li key={m.titulo}>
+              <Card variante="glass" className="h-full">
+                <p className="font-label text-label-md tracking-wider text-muted-dark uppercase">{m.paso}</p>
+                <h3 className="mt-1 font-headline text-headline-sm">{m.titulo}</h3>
+                <p className="mt-gutter-sm text-body-sm text-muted-dark">{m.texto}</p>
+              </Card>
+            </li>
+          ))}
+        </ol>
       </Seccion>
 
       <Seccion id="horarios" titulo="Modalidad y horarios">
@@ -241,7 +261,7 @@ export default function LandingPage() {
             <IconoCaja nombre="schedule" />
             <h3 className="mt-gutter-md font-title text-title-md">Turnos y horarios</h3>
             <p className="text-body-md">{horarios.turnos}</p>
-            <Texto valor={horarios.cursosPorDia} />
+            <HorarioSemanal dias={horarios.cursosPorDia} className="mt-gutter-sm" />
           </Card>
           <Card variante="cream">
             <IconoCaja nombre="videocam" />

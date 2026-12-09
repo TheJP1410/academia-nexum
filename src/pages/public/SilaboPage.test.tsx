@@ -9,11 +9,11 @@ function renderEn(url: string) {
 }
 
 describe('SilaboPage', () => {
-  it('muestra el curso, marca el activo y el temario pendiente', () => {
+  it('muestra el curso, marca el activo y el temario próximamente', () => {
     renderEn('/cursos/geometria');
     expect(screen.getByRole('heading', { level: 1, name: /Geometría/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Geometría' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByText(/\[Pendiente: temario semana por semana de Geometría/)).toBeInTheDocument();
+    expect(screen.getByText(/Próximamente publicaremos el temario semana por semana de Geometría/)).toBeInTheDocument();
     expect(document.title).toBe('Sílabo de Geometría | NEXUM');
   });
 

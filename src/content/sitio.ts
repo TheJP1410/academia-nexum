@@ -1,4 +1,4 @@
-import { PENDIENTE, type Dato } from './pendiente';
+import type { Dato } from './pendiente';
 
 /**
  * Datos generales del sitio. Fuente: docs/NEXUM_PROYECTO.md §1 (datos confirmados)
@@ -18,38 +18,50 @@ export const sitio = {
 };
 
 /**
- * Fechas del ciclo (Q-05). Formato ISO con zona horaria de Lima.
- * Inicio: lunes 4 de enero de 2027 a las 8:00 a. m. (inicio del turno mañana, Q-06); puede cambiar.
- * Fin: se estima una duración de 7 semanas, sin fecha exacta todavía.
+ * Fechas del ciclo (Q-05, respondida el 2026-12-09). Formato ISO con zona horaria de Lima.
+ * 8 semanas: del lunes 4 de enero al sábado 20 de febrero de 2027 (7 semanas de clases + el 2.º simulacro, final).
  */
 export const fechasCiclo: { inicio: Dato<string>; fin: Dato<string> } = {
   inicio: '2027-01-04T08:00:00-05:00',
-  fin: PENDIENTE('fecha exacta de fin del ciclo; se estiman 7 semanas (Q-05)'),
+  fin: '2027-02-20',
 };
 
 /** Contacto (Q-09). */
 export const contacto: { correo: Dato<string>; telefono: Dato<string>; horario: Dato<string> } = {
-  correo: PENDIENTE('correo de contacto (Q-09)'),
+  correo: 'nexum.academia.10@gmail.com',
   telefono: '999 286 799 / 995 850 422 (también WhatsApp)',
   horario: 'Lunes a sábado, de 8:00 a. m. a 8:00 p. m.',
 };
 
-/** Datos legales del proveedor (Q-04). Necesarios para el Libro de Reclamaciones y los textos legales. */
+/**
+ * Datos legales del proveedor (Q-04, respondida el 2026-12-09). La academia no tiene RUC ni es empresa:
+ * el responsable es una persona natural. Es 100% virtual, sin local de atención. Revisión legal: M14.
+ */
 export const datosLegales: {
-  razonSocial: Dato<string>;
-  ruc: Dato<string>;
+  nombreComercial: string;
+  responsable: Dato<string>;
+  /** null: no tiene RUC. */
+  ruc: Dato<string> | null;
   domicilio: Dato<string>;
   correoReclamos: Dato<string>;
 } = {
-  razonSocial: PENDIENTE('nombre o razón social (Q-04)'),
-  ruc: PENDIENTE('RUC (Q-04)'),
-  domicilio: PENDIENTE('domicilio legal (Q-04)'),
-  correoReclamos: PENDIENTE('correo para reclamos y derechos ARCO (Q-04)'),
+  nombreComercial: 'NEXUM',
+  responsable: 'Jean Paul Tomas Beltran Mendoza (persona natural)',
+  ruc: null,
+  domicilio: 'Atención 100% virtual (sin local de atención al público)',
+  correoReclamos: 'nexum.academia.10@gmail.com',
 };
 
-/**
- * Eventos del cronograma (Q-05, Q-06). En la Fase 7 vienen de Firestore (`eventosCronograma`).
- * Fechas en ISO ("2027-01-11").
- */
-export const eventosCronograma: Dato<{ fecha: string; titulo: string; tipo: 'clase' | 'simulacro' | 'otro' }[]> =
-  PENDIENTE('fechas de clases, simulacros y cierre del ciclo (Q-05, Q-06)');
+export type TipoEvento = 'clase' | 'practica' | 'examen' | 'simulacro' | 'otro';
+
+/** Eventos del cronograma (Q-05, Q-06). Fechas en ISO ("2027-01-09"). Los sábados son de examen o simulacro. */
+export const eventosCronograma: Dato<{ fecha: string; titulo: string; tipo: TipoEvento }[]> = [
+  { fecha: '2027-01-04', titulo: 'Inicio de clases', tipo: 'clase' },
+  { fecha: '2027-01-09', titulo: '1.er examen semanal', tipo: 'examen' },
+  { fecha: '2027-01-16', titulo: '2.º examen semanal', tipo: 'examen' },
+  { fecha: '2027-01-23', titulo: '3.er examen semanal', tipo: 'examen' },
+  { fecha: '2027-01-30', titulo: '1.er simulacro', tipo: 'simulacro' },
+  { fecha: '2027-02-06', titulo: '4.º examen semanal', tipo: 'examen' },
+  { fecha: '2027-02-13', titulo: '5.º examen semanal', tipo: 'examen' },
+  { fecha: '2027-02-20', titulo: '2.º simulacro (final) y cierre del ciclo', tipo: 'simulacro' },
+];

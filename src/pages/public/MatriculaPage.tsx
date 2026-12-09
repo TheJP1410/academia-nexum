@@ -1,3 +1,4 @@
+import { HorarioSemanal } from '../../components/HorarioSemanal';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm, type FieldPath } from 'react-hook-form';
@@ -7,7 +8,6 @@ import { Card } from '../../components/ui/Card';
 import { Checkbox } from '../../components/ui/Checkbox';
 import { Icon } from '../../components/ui/Icon';
 import { Input } from '../../components/ui/Input';
-import { Texto } from '../../components/ui/PendienteTag';
 import { Select } from '../../components/ui/Select';
 import { Stepper } from '../../components/ui/Stepper';
 import { opcionesGrado, opcionesParentesco, opcionesUniversidad, TURNO_MATRICULA } from '../../content/formularios';
@@ -179,7 +179,7 @@ export default function MatriculaPage() {
             <div>
               <p className="font-label text-label-md">Turno</p>
               <p className="text-body-md">{horarios.turnos}</p>
-              <Texto valor={horarios.cursosPorDia} />
+              <HorarioSemanal dias={horarios.cursosPorDia} className="mt-gutter-sm" />
               <input type="hidden" {...register('confirmacion.turno')} />
             </div>
             <Select

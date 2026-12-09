@@ -58,7 +58,11 @@ function Silabo({ curso }: { curso: Curso }) {
           <h2 className="mb-gutter-sm font-headline text-headline-sm">Objetivo</h2>
           <Texto valor={silabo.objetivo} />
           <h2 className="mt-gutter-lg mb-gutter-sm font-headline text-headline-sm">Número de temas</h2>
-          <Texto valor={curso.numeroTemas} />
+          {curso.numeroTemas === null ? (
+            <p className="text-body-md">Próximamente</p>
+          ) : (
+            <Texto valor={curso.numeroTemas} />
+          )}
           {silabo.pdf && !esPendiente(silabo.pdf) && (
             <a
               href={silabo.pdf}
@@ -73,7 +77,11 @@ function Silabo({ curso }: { curso: Curso }) {
 
         <Card className="lg:col-span-2">
           <h2 className="mb-gutter-md font-headline text-headline-sm">Temario por semana</h2>
-          {esPendiente(silabo.semanas) ? (
+          {silabo.semanas === null ? (
+            <p className="text-body-md text-muted-light">
+              Próximamente publicaremos el temario semana por semana de {curso.nombre}.
+            </p>
+          ) : esPendiente(silabo.semanas) ? (
             <PendienteTag pendiente={silabo.semanas} />
           ) : (
             <ol className="flex flex-col divide-y divide-outline-light">

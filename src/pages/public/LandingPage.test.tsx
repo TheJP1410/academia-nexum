@@ -43,18 +43,19 @@ describe('LandingPage', () => {
     ]);
   });
 
-  it('los datos no confirmados se ven como [Pendiente: …]', () => {
-    renderLanding();
-    expect(screen.getByText(/\[Pendiente: correo de contacto/)).toBeInTheDocument();
-    expect(screen.getByText(/\[Pendiente: qué curso se dicta cada día/)).toBeInTheDocument();
-    expect(screen.getByText(/\[Pendiente: docentes/)).toBeInTheDocument();
+  it('ya no quedan datos pendientes y muestra los confirmados (Q-04 a Q-09)', () => {
+    const { container } = renderLanding();
+    expect(container.querySelector('[data-pendiente]')).toBeNull();
+    expect(screen.getByText('nexum.academia.10@gmail.com')).toBeInTheDocument();
+    expect(screen.getByText('Trigonometría', { selector: 'dd' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Percy Saul Mendoza Oscanoa' })).toBeInTheDocument();
   });
 
   it('muestra los datos confirmados de contacto, horario y clases (Q-01, Q-06, Q-09)', () => {
     renderLanding();
     expect(screen.getByText('999 286 799 / 995 850 422 (también WhatsApp)')).toBeInTheDocument();
     expect(screen.getByText(/Turno mañana: de 8:00 a\. m\. a 2:00 p\. m\./)).toBeInTheDocument();
-    expect(screen.getByText(/Google Meet/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Google Meet/).length).toBeGreaterThan(0);
     expect(screen.getByRole('heading', { name: /4 de enero de 2027/ })).toBeInTheDocument();
   });
 
