@@ -50,12 +50,13 @@ Comando común en todas las fases: `npm run lint && npm run test && npm run buil
 - [ ] Estado de envío (deshabilitar botón), mensaje de éxito y de error.
 
 ### Fase 5 · Autenticación y roles
-- [ ] Login correcto redirige según rol; alumno inactivo no entra.
-- [ ] Sin sesión, `/intranet/*` y `/admin/*` redirigen a `/login`.
-- [ ] Alumno no entra a `/admin`.
-- [ ] Recuperar contraseña muestra mensaje neutro.
-- [ ] Reglas: S-07, S-14, lectura de `users` ajenos.
-- [ ] `npm run seed` solo funciona contra el emulador (falla si no hay `FIRESTORE_EMULATOR_HOST`).
+- [x] Login correcto redirige según rol; alumno inactivo no entra.
+- [x] Sin sesión, `/intranet/*` y `/admin/*` redirigen a `/login`.
+- [x] Alumno no entra a `/admin`.
+- [x] Recuperar contraseña muestra mensaje neutro.
+- [x] Reglas: S-07, S-14, lectura de `users` ajenos.
+- [x] `npm run seed` solo funciona contra el emulador (falla si no hay `FIRESTORE_EMULATOR_HOST`).
+- [x] Login real del primer admin en el proyecto (2026-12-09, `npm run dev:real`).
 
 ### Fase 6 · Intranet del alumno
 - [ ] Cada pantalla con estados de carga, vacío y error.
