@@ -78,9 +78,8 @@ Convenciones:
 |---|---|---|
 | `alumno` | map `{nombres, apellidos, dni, fechaNacimiento, colegio, grado, correo?}` | `correo` del alumno según Q-11 |
 | `apoderado` | map `{nombre, parentesco, dni, celular, correo}` | |
-| `turno` | string | |
+| `turno` | string | `'por-definir'` mientras no se decida Q-06 (T-24) |
 | `universidadObjetivo` | string | |
-| `comoSeEntero` | string (código) ? | |
 | `aceptaPrivacidad` | `true` | Obligatorio |
 | `versionPrivacidad` | string | Versión del texto aceptado (trazabilidad del consentimiento) |
 | `estado` | `'pendiente' \| 'aprobada' \| 'rechazada'` | Al crear: `'pendiente'` |
@@ -191,7 +190,7 @@ Convenciones:
 > Los campos exactos que exige la normativa se confirman en la revisión legal (M14, PENDIENTES §5).
 
 ### `contadores/reclamaciones`
-`ultimo` int. Solo puede incrementarse en 1 y solo junto con la creación de la reclamación con ese número.
+`ultimo` int y `ultimoCodigo` string (id de la última hoja). Solo puede incrementarse en 1 y solo junto con la creación de la reclamación con ese número. Lectura pública (T-23).
 
 ### `mensajesContacto/{id}`
 `nombre` ≤ 120, `correo` ≤ 254, `telefono`? `^9\d{8}$`, `mensaje` ≤ 2000, `creadoEn`, `atendido` (`false` al crear).

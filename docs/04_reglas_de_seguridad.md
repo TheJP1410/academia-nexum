@@ -45,7 +45,7 @@ Leyenda: ✅ permitido · ❌ denegado · ⚠️ permitido con condiciones (ver 
 | `notas`, `asistencias`, `pagos` | ❌ | ❌ | ⚠️ `alumnoId == uid` | ❌ | ✅ | ✅ |
 | `comunicados` | ❌ | ❌ | ⚠️ destinatario y `visibleDesde <= now` | ❌ | ✅ | ✅ |
 | `reclamaciones` | ❌ | ⚠️ create validado | ❌ | ⚠️ create validado | ✅ | ✅ |
-| `contadores/reclamaciones` | ❌ | ⚠️ +1 junto a la reclamación | ❌ | ⚠️ ídem | ✅ | ✅ |
+| `contadores/reclamaciones` | ✅ get (T-23) | ⚠️ +1 junto a la reclamación | ✅ get | ⚠️ ídem | ✅ | ✅ |
 | `mensajesContacto` | ❌ | ⚠️ create validado | ❌ | ⚠️ create validado | ✅ | ✅ |
 | Cualquier otra | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 

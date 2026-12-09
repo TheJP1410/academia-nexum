@@ -93,6 +93,8 @@ Teléfono `+51 984 312 650`; correo `informes@nexum.edu.pe`; horario "Lunes a s�
 
 Claude Code **no** da asesoría legal; estos puntos se listan para que el usuario los consulte con un abogado o contador antes del lanzamiento:
 
+- (Fase 4) Textos del Libro de Reclamaciones: definiciones de reclamo y queja, plazo de respuesta ("quince días hábiles") y la leyenda sobre INDECOPI. Confirmar que estén vigentes y si basta la constancia en pantalla (T-25, Q-18).
+
 1. **Formalización:** si la academia no tiene RUC, cómo operar el Libro de Reclamaciones y la política de privacidad (Q-04).
 2. **Libro de Reclamaciones virtual:** campos obligatorios, numeración correlativa, envío de copia al correo del consumidor (Q-18) y plazo de respuesta vigente.
 3. **Ley 29733 y su reglamento vigente:** reglas de consentimiento para menores de edad según su edad, si corresponde inscribir el banco de datos personales ante la autoridad de protección de datos, y cómo informar que los datos se almacenan en servidores de Google fuera del Perú (flujo transfronterizo).

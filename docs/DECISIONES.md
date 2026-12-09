@@ -59,6 +59,10 @@ Estados posibles: **Confirmada** (la tomó el usuario o está en "Datos confirma
 | T-20 | 2026-12-08 | Libro de Reclamaciones y login: en la Fase 3 son solo interfaz; al enviar muestran el aviso "todavía no está habilitado". Se conectan en las Fases 4 y 5 | Alcance de la Fase 3 | Confirmada (2026-12-08, Fase 3 aprobada) |
 | T-21 | 2026-12-08 | `sitemap.xml`, `robots.txt` y `og:url` usan la URL por defecto `https://academia-nexum-789c1.web.app` (dato confirmado) hasta que se decida Q-15 | Las URLs del sitemap deben ser absolutas | Confirmada (2026-12-08, Fase 3 aprobada) |
 | T-22 | 2026-12-08 | Los textos legales describen datos recopilados y almacenamiento (Firestore en southamerica-west1, Santiago de Chile) según el modelo de datos; finalidades, menores y plazos quedan `PENDIENTE` hasta M14. Se muestra un aviso de borrador | No redactar contenido legal sin revisión | Confirmada (2026-12-08, Fase 3 aprobada) |
+| T-23 | 2026-12-08 | `contadores/reclamaciones` se puede leer sin sesión (solo `get`) y guarda también `ultimoCodigo`; así el formulario calcula el siguiente número y las reglas verifican que la hoja exista sin armar el código con ceros | El cliente necesita leer el contador dentro de la transacción; el documento solo revela cuántas hojas hay | Propuesta (Fase 4) |
+| T-24 | 2026-12-08 | La solicitud de matrícula no incluye `comoSeEntero` (no hay opciones definidas) y guarda `turno: 'por-definir'` hasta que se responda Q-06 | No inventar opciones (R2) | Propuesta (Fase 4) |
+| T-25 | 2026-12-08 | Mientras se decide Q-18, la copia de la hoja de reclamación es la constancia en pantalla (imprimir o guardar en PDF), opción (a) de `04_reglas_de_seguridad.md` §6 | Spark no envía correos arbitrarios | Propuesta (Fase 4) |
+| T-26 | 2026-12-08 | Los formularios (React Hook Form + Zod) y Firebase se cargan solo al usarse; App Check se activa solo con `VITE_RECAPTCHA_SITE_KEY` y nunca con los emuladores | Landing liviana; desarrollo local sin reCAPTCHA | Propuesta (Fase 4) |
 
 ## 4. Decisiones pendientes (preguntas al usuario)
 
