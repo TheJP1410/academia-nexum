@@ -14,7 +14,7 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M8 | Crear la clave reCAPTCHA v3 y registrar App Check para la app web | 4 | ✅ | Hecha el 2026-12-08: app registrada con Fraud Defense (reCAPTCHA Enterprise), TTL 1 día, sin facturación; token de depuración de la PC registrado. Enforcement aún desactivado |
 | M9 | Crear el primer admin: usuario en Authentication + documento `users/{uid}` con `rol: "admin"` | 5 | ✅ | Hecha el 2026-12-08 por el usuario (users/{uid} con rol admin) |
 | M10 | Crear la carpeta de material en Google Drive con permiso "cualquiera con el enlace puede ver" | 6 | ✅ | Hecha el 2026-12-09 por el usuario. Los enlaces se pegan en el panel admin (Fase 7) |
-| M11 | Crear el canal de YouTube para clases (videos "No listados") | 6 | ✅ | Creado y verificado el 2026-12-09. Claude Code explicará cómo publicar cada clase al terminar el panel admin (Fase 7) |
+| M11 | Crear el canal de YouTube para clases (videos "No listados") | 6 | ✅ | Creado y verificado el 2026-12-09. Pasos para publicar cada clase: sección "M11 · Publicar una clase" abajo. El usuario empezará al iniciar las clases |
 | M12 | Responder las decisiones pendientes (Q-01 a Q-20 en `DECISIONES.md`) | 0 | ⏳ | Se pueden responder por partes |
 | M13 | Entregar contenidos reales: docentes + fotos + autorización, temarios, fechas, horarios, contacto, textos | 3 | ⏳ | |
 | M14 | Revisar los textos legales (privacidad, términos, Libro de Reclamaciones) con datos legales reales y, de preferencia, con un abogado o contador | 9 | ⏳ | Incluye los puntos legales de `PENDIENTES.md` §5 |
@@ -22,6 +22,7 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M16 | Aprobar la documentación de la Fase 0 | 0 | ✅ | Aprobada el 2026-12-08 |
 | M17 | Agregar `academianexum.web.app` y `academianexum.firebaseapp.com` a los dominios de la clave reCAPTCHA (google.com/recaptcha/admin → NEXUM web → Configuración) | 9 | ⏳ | Sin esto App Check fallará en el sitio publicado. Claude Code avisará y dará los pasos al inicio de la Fase 9, antes del despliegue |
 | M18 | Cargar las cuentas de pago en Firestore (`configuracion/privada`) | 6 | ⏳ | Más fácil desde el panel: **Admin → Configuración → Datos de pago** (una vez desplegada la Fase 7). También desde la consola (pasos abajo). Los números no se guardan en el código ni en el repositorio (T-33) |
+| M19 | Abrir en Excel un CSV generado por el panel y confirmar que se ve bien (columnas separadas, tildes y ñ correctas) | 7 | ⏳ | Archivo de prueba en el Escritorio: `nexum-prueba-excel.csv` (datos inventados). Pasos abajo |
 
 ## Pasos detallados
 
@@ -53,6 +54,22 @@ Parte B: registrar App Check
 5. Tráeme **solo la clave de sitio**. La clave secreta no se pega en el chat ni va al repositorio: solo vive en la consola.
 
 Parte C (la haremos juntos cuando la app esté conectada): registrar el token de depuración de tu navegador en **App Check → Apps → ⋮ → Administrar tokens de depuración**.
+
+### M11 · Publicar una clase (cuando empiecen las clases)
+1. En YouTube Studio: **Crear → Subir videos** y elige el archivo.
+2. En **Detalles**: título y **"No, no es contenido creado para niños"**.
+3. En **Visibilidad**: **No listado**. Guarda.
+4. En **Contenido** → el video → **Mostrar más**: deja marcado **Permitir inserción**.
+5. Copia el enlace (`https://youtu.be/…`).
+6. Panel admin → **Clases → Grabadas → Agregar clase grabada**: curso, semana, título, fecha, pega el enlace y guarda.
+
+### M19 · Probar un CSV en Excel
+1. En el Escritorio, haz doble clic en `nexum-prueba-excel.csv` (o en Excel: **Archivo → Abrir** y elige el archivo).
+2. Revisa que haya **6 columnas** (Alumno, DNI, Curso, Evaluación, Nota, Fecha) y no todo en una sola columna.
+3. Revisa que se lean bien **Peña, Muñoz, Ángel, Ñahui, Ríos, Álgebra, Trigonometría, Evaluación, Práctica**.
+4. La fila 3 debe mostrar `Simulacro "demo", 2` en una sola celda.
+5. La fila 4 debe mostrar el texto `'=1+1 (prueba de fórmula)` y **no** el número 2 (protección contra fórmulas).
+6. Dime qué ves. Si todo cae en una sola columna, cambio el separador a punto y coma.
 
 ### M18 · Cuentas de pago en Firestore
 1. Entra a https://console.firebase.google.com → proyecto **academia-nexum** → **Firestore Database** → pestaña **Datos**.
