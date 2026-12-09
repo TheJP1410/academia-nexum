@@ -46,7 +46,7 @@ Estados posibles: **Confirmada** (la tomó el usuario o está en "Datos confirma
 | T-07 | 2026-12-08 | El login es con **correo y contraseña** (no "Usuario o DNI" como el prototipo) y el rol se obtiene de `users/{uid}`; se quitan las pestañas Alumno/Administrador | Firebase Auth trabaja con correo; mostrar dos pestañas no aporta seguridad | Confirmada (2026-12-08, Fase 0 aprobada) |
 | T-08 | 2026-12-08 | La ubicación propuesta de Firestore es `southamerica-west1` (Santiago) | La más cercana a Perú; no se puede cambiar después (M6) | Confirmada (2026-12-08, Fase 0 aprobada) |
 | T-09 | 2026-12-08 | Las rutas protegidas se cargan con lazy loading por zona (pública, alumno, admin) | Rendimiento y menos transferencia de Hosting | Confirmada (2026-12-08, Fase 0 aprobada) |
-| T-10 | 2026-12-08 | Las listas de universidades usan: UNI, UNMSM, PUCP, UNAC + "Otra / Aún por definir". UNALM y UNFV (que agregó el prototipo) solo se incluyen si el usuario lo confirma | R2: el documento maestro solo nombra UNI, San Marcos, PUCP y Callao ("etc.") | Confirmada (2026-12-08); UNALM/UNFV según Q-17 |
+| T-10 | 2026-12-08 | Las listas de universidades usan: UNI, UNMSM, PUCP, UNAC + "Otra / Aún por definir". UNALM y UNFV (que agregó el prototipo) solo se incluyen si el usuario lo confirma | R2: el documento maestro solo nombra UNI, San Marcos, PUCP y Callao ("etc.") | Reemplazada por Q-17 (2026-12-08): se agregan UNALM y UNFV |
 | T-11 | 2026-12-08 | **No se usa Google Analytics** aunque la consola lo generó (`measurementId`). No se llama a `getAnalytics` | Recoge datos de navegación y usa cookies; el sitio trata datos de menores y Analytics no está entre los servicios permitidos (R5/R6). Si se quiere medir visitas, se decidirá aparte | Confirmada (2026-12-08, Fase 1 y 2 aprobadas) |
 | T-12 | 2026-12-08 | Versiones base: Vite 8, React 19, React Router 8, Tailwind 4 (con `tailwind.config.ts` cargado por `@config`), TypeScript 6, Firebase SDK 13, Vitest 5, ESLint 10 | Últimas estables al crear el proyecto. TypeScript queda en 6 porque `typescript-eslint` aún no soporta la 7 | Confirmada (2026-12-08, Fase 1 y 2 aprobadas) |
 | T-13 | 2026-12-08 | El code splitting por zona se hace con `React.lazy` + `<Routes>` dentro de cada zona (`/intranet/*`, `/admin/*`, `/*`) | Cada zona es un chunk independiente y la 404 funciona dentro de cada zona | Confirmada (2026-12-08, Fase 1 y 2 aprobadas) |
@@ -60,8 +60,8 @@ Estados posibles: **Confirmada** (la tomó el usuario o está en "Datos confirma
 | T-21 | 2026-12-08 | `sitemap.xml`, `robots.txt` y `og:url` usan la URL por defecto `https://academia-nexum-789c1.web.app` (dato confirmado) hasta que se decida Q-15 | Las URLs del sitemap deben ser absolutas | Confirmada (2026-12-08, Fase 3 aprobada) |
 | T-22 | 2026-12-08 | Los textos legales describen datos recopilados y almacenamiento (Firestore en southamerica-west1, Santiago de Chile) según el modelo de datos; finalidades, menores y plazos quedan `PENDIENTE` hasta M14. Se muestra un aviso de borrador | No redactar contenido legal sin revisión | Confirmada (2026-12-08, Fase 3 aprobada) |
 | T-23 | 2026-12-08 | `contadores/reclamaciones` se puede leer sin sesión (solo `get`) y guarda también `ultimoCodigo`; así el formulario calcula el siguiente número y las reglas verifican que la hoja exista sin armar el código con ceros | El cliente necesita leer el contador dentro de la transacción; el documento solo revela cuántas hojas hay | Propuesta (Fase 4) |
-| T-24 | 2026-12-08 | La solicitud de matrícula no incluye `comoSeEntero` (no hay opciones definidas) y guarda `turno: 'por-definir'` hasta que se responda Q-06 | No inventar opciones (R2) | Propuesta (Fase 4) |
-| T-25 | 2026-12-08 | Mientras se decide Q-18, la copia de la hoja de reclamación es la constancia en pantalla (imprimir o guardar en PDF), opción (a) de `04_reglas_de_seguridad.md` §6 | Spark no envía correos arbitrarios | Propuesta (Fase 4) |
+| T-24 | 2026-12-08 | La solicitud de matrícula no incluye `comoSeEntero` (no hay opciones definidas). Como hay un solo turno (Q-06), guarda `turno: 'manana'` sin preguntarlo | No inventar opciones (R2) | Propuesta (Fase 4; turno ajustado con Q-06) |
+| T-25 | 2026-12-08 | Mientras se decide Q-18, la copia de la hoja de reclamación es la constancia en pantalla (imprimir o guardar en PDF), opción (a) de `04_reglas_de_seguridad.md` §6 | Spark no envía correos arbitrarios | Confirmada (2026-12-08, Q-18: sin copia por correo) |
 | T-26 | 2026-12-08 | Los formularios (React Hook Form + Zod) y Firebase se cargan solo al usarse; App Check se activa solo con `VITE_RECAPTCHA_SITE_KEY` y nunca con los emuladores | Landing liviana; desarrollo local sin reCAPTCHA | Propuesta (Fase 4) |
 | T-27 | 2026-12-08 | App Check usa **Fraud Defense (reCAPTCHA Enterprise)** con `ReCaptchaEnterpriseProvider` y TTL de 1 día. La consola ya no permite registrar apps nuevas con reCAPTCHA v3 clásico. El registro no pidió facturación; el nivel gratuito es de 10 000 verificaciones al mes | Única vía disponible; TTL de 1 día para gastar pocas verificaciones (R5) | Confirmada (2026-12-08, registrada por el usuario sin facturación) |
 
@@ -71,23 +71,23 @@ Mientras no haya respuesta, todo lo que dependa de ellas usa `PENDIENTE(...)` y 
 
 | ID | Pregunta | Respuesta | Fecha | Estado |
 |---|---|---|---|---|
-| Q-01 | Plataforma de clases en vivo (Meet, Zoom, YouTube Live, Jitsi…) | — | — | Sin respuesta |
+| Q-01 | Plataforma de clases en vivo (Meet, Zoom, YouTube Live, Jitsi…) | **Google Meet.** El enlace se crea para cada clase y se comparte en la intranet | 2026-12-08 | Respondida |
 | Q-02 | Estructura de pagos: ¿matrícula + cuotas? número, montos, vencimientos | — | — | Sin respuesta |
-| Q-03 | Medios de pago concretos; ¿números de cuenta en la intranet?; ¿por qué canal envía el alumno su comprobante? | — | — | Sin respuesta |
+| Q-03 | Medios de pago concretos; ¿números de cuenta en la intranet?; ¿por qué canal envía el alumno su comprobante? | **Transferencia bancaria, Yape y Plin.** Tarjetas y PagoEfectivo: sin decidir. Faltan números de cuenta y canal para enviar el comprobante | 2026-12-08 | Parcial |
 | Q-04 | Datos legales: nombre o razón social, RUC, domicilio, correo de reclamos; ¿academia formalizada? | — | — | Sin respuesta |
-| Q-05 | Fechas del ciclo: inicio, fin, fecha objetivo de la cuenta regresiva | — | — | Sin respuesta |
-| Q-06 | Turnos, horarios y qué curso se dicta cada día | — | — | Sin respuesta |
-| Q-07 | Temario / sílabo real por curso (semanas y temas) | — | — | Sin respuesta |
-| Q-08 | Docentes: nombre, curso, formación, foto y autorización de publicación | — | — | Sin respuesta |
-| Q-09 | Contacto: correo, teléfono, horario de atención | — | — | Sin respuesta |
-| Q-10 | ¿Se entrega certificado o constancia? | — | — | Sin respuesta |
+| Q-05 | Fechas del ciclo: inicio, fin, fecha objetivo de la cuenta regresiva | **Inicio: lunes 4 de enero de 2027** (puede cambiar). Duración estimada: 7 semanas; fecha exacta de fin sin definir | 2026-12-08 | Parcial |
+| Q-06 | Turnos, horarios y qué curso se dicta cada día | **Un turno mañana de 8:00 a. m. a 2:00 p. m., con un descanso.** Varios salones; se dictan los 4 cursos con 4 docentes. Falta qué curso va cada día | 2026-12-08 | Parcial |
+| Q-07 | Temario / sílabo real por curso (semanas y temas) | Pendiente (el usuario lo enviará) | 2026-12-08 | Sin respuesta |
+| Q-08 | Docentes: nombre, curso, formación, foto y autorización de publicación | Pendiente (el usuario lo enviará) | 2026-12-08 | Sin respuesta |
+| Q-09 | Contacto: correo, teléfono, horario de atención | **Teléfonos: 999 286 799 y 995 850 422. Atención de 8:00 a. m. a 8:00 p. m.** Falta el correo y los días de atención | 2026-12-08 | Parcial |
+| Q-10 | ¿Se entrega certificado o constancia? | **No se entrega certificado ni constancia** (son clases de reforzamiento) | 2026-12-08 | Respondida |
 | Q-11 | Cuentas de alumnos: ¿correo del alumno o del apoderado? ¿El apoderado tiene acceso propio? | — | — | Sin respuesta |
 | Q-12 | Ranking: ¿visible a los demás? (propuesta: nombre + inicial del apellido, sin asistencia) | — | — | Sin respuesta |
 | Q-13 | Login: ¿solo correo/contraseña o también Google? | **Solo correo y contraseña.** Las cuentas las crea el admin al aprobar la matrícula (más simple; muchos alumnos menores no tienen cuenta de Google propia) | 2026-12-08 | Respondida |
 | Q-14 | Correos de los administradores | — | — | Sin respuesta |
-| Q-15 | Nombre final del sitio en Hosting (`.web.app`) | — | — | Sin respuesta |
+| Q-15 | Nombre final del sitio en Hosting (`.web.app`) | **`academia-nexum.web.app`**, si el nombre está libre en Hosting (por verificar) | 2026-12-08 | Respondida |
 | Q-16 | Textos de marketing (misión, visión, beneficios, metodología, FAQ, "docentes de universidades top", "más de 600 problemas"): ¿aprobar, editar o pendiente? | — | — | Sin respuesta |
-| Q-17 | ¿Se incluyen UNALM y UNFV en las listas de universidades? | — | — | Sin respuesta |
-| Q-18 | ¿Cómo se envía la copia de la hoja de reclamación al correo del consumidor sin backend? (opciones en `04_reglas_de_seguridad.md` §6) | — | — | Sin respuesta |
+| Q-17 | ¿Se incluyen UNALM y UNFV en las listas de universidades? | **Se listan UNI, UNMSM, UNALM, UNFV y UNAC** (más PUCP del documento maestro y "Otra"). El usuario dijo "etc.": se le propone ampliar la lista | 2026-12-08 | Parcial |
+| Q-18 | ¿Cómo se envía la copia de la hoja de reclamación al correo del consumidor sin backend? (opciones en `04_reglas_de_seguridad.md` §6) | **No se envía copia por correo.** La copia es la constancia en pantalla, imprimible o guardable en PDF (T-25) | 2026-12-08 | Respondida |
 | Q-19 | Destinatarios de comunicados: ¿existe la opción "Solo apoderados"? (depende de Q-11) | — | — | Sin respuesta |
 | Q-20 | Conceptos de pago adicionales (el prototipo muestra "Reserva de vacante" y "Taller de reforzamiento"): ¿existen? | — | — | Sin respuesta |

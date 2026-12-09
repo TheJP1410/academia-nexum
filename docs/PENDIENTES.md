@@ -7,23 +7,23 @@ Al resolver uno: anotar la respuesta en `DECISIONES.md`, reemplazar el marcador 
 
 | ID | Dato faltante | Decisión | Dónde se usa | Estado |
 |---|---|---|---|---|
-| PD-01 | Plataforma y enlaces de clases en vivo | Q-01 | Dashboard alumno, `clasesEnVivo`, FAQ | ⏳ |
+| PD-01 | Plataforma y enlaces de clases en vivo | Q-01 | Dashboard alumno, `clasesEnVivo`, FAQ | ✅ Google Meet, enlace por clase (Q-01) |
 | PD-02 | Estructura de pagos (matrícula, cuotas, montos, vencimientos) | Q-02, Q-20 | `/intranet/pagos`, `/admin/pagos` | ⏳ |
-| PD-03 | Medios de pago concretos, instrucciones y canal para enviar comprobantes | Q-03 | Landing `#pagos`, `/intranet/pagos` | ⏳ |
+| PD-03 | Medios de pago concretos, instrucciones y canal para enviar comprobantes | Q-03 | Landing `#pagos`, `/intranet/pagos` | 🔶 Parcial: transferencia, Yape, Plin. Faltan cuentas, canal del comprobante y decidir tarjetas/PagoEfectivo |
 | PD-04 | Nombre o razón social, RUC, domicilio, correo de reclamos | Q-04 | Libro de Reclamaciones, privacidad, términos, footer | ⏳ |
-| PD-05 | Fecha de inicio, fin y fecha de la cuenta regresiva | Q-05 | Hero, cronograma, `ciclos` | ⏳ |
-| PD-06 | Turnos, horarios y distribución de cursos por día | Q-06 | `#horarios`, matrícula (paso 3), cronograma | ⏳ |
+| PD-05 | Fecha de inicio, fin y fecha de la cuenta regresiva | Q-05 | Hero, cronograma, `ciclos` | 🔶 Parcial: inicio 4 de enero de 2027 (8:00 a. m.). Falta fin exacto (~7 semanas) |
+| PD-06 | Turnos, horarios y distribución de cursos por día | Q-06 | `#horarios`, matrícula (paso 3), cronograma | 🔶 Parcial: turno mañana 8:00 a. m. a 2:00 p. m. Falta curso por día |
 | PD-07 | Sílabo real: objetivos, semanas y temas de cada curso; número de temas | Q-07 | `/cursos/:slug`, tarjetas de cursos | ⏳ |
 | PD-08 | Docentes: nombre, curso, formación, foto, autorización | Q-08 | `#docentes`, intranet, `docentes` | ⏳ |
-| PD-09 | Correo, teléfono y horario de atención | Q-09 | `#contacto`, footer, privacidad, matrícula (éxito) | ⏳ |
-| PD-10 | ¿Certificado o constancia? | Q-10 | FAQ, cronograma (clausura) | ⏳ |
+| PD-09 | Correo, teléfono y horario de atención | Q-09 | `#contacto`, footer, privacidad, matrícula (éxito) | 🔶 Parcial: teléfonos y horario listos. Faltan correo y días de atención |
+| PD-10 | ¿Certificado o constancia? | Q-10 | FAQ, cronograma (clausura) | ✅ No hay certificado (Q-10) |
 | PD-11 | Correo de la cuenta del alumno; acceso del apoderado | Q-11, Q-19 | Matrícula, alta de alumno, comunicados | ⏳ |
 | PD-12 | Visibilidad del ranking | Q-12 | `/intranet/ranking`, dashboard | ⏳ |
 | PD-13 | Login con Google sí/no | Q-13 | `/login` | ✅ No (solo correo y contraseña) |
 | PD-14 | Correos de administradores | Q-14 | M9 | ⏳ |
-| PD-15 | Nombre del sitio en Hosting | Q-15 | Deploy, Open Graph, sitemap | ⏳ |
-| PD-16 | Universidades a listar (¿UNALM, UNFV?) | Q-17 | Hero, matrícula | ⏳ |
-| PD-17 | Copia de la reclamación al correo del consumidor | Q-18 | Libro de Reclamaciones | ⏳ |
+| PD-15 | Nombre del sitio en Hosting | Q-15 | Deploy, Open Graph, sitemap | 🔶 `academia-nexum.web.app`, falta verificar que el nombre esté libre (M15) |
+| PD-16 | Universidades a listar (¿UNALM, UNFV?) | Q-17 | Hero, matrícula | 🔶 UNI, UNMSM, UNALM, UNFV, UNAC, PUCP. Falta confirmar si se amplía |
+| PD-17 | Copia de la reclamación al correo del consumidor | Q-18 | Libro de Reclamaciones | ✅ No: constancia en pantalla (Q-18, T-25) |
 | PD-18 | Número esperado de alumnos (para el presupuesto de lecturas) | — | `03_modelo_de_datos.md` | ⏳ |
 | PD-19 | Logo definitivo (hoy se usa el provisional) | — | Header, favicon, Open Graph | ⏳ (no bloquea) |
 | PD-20 | Imágenes reales (hero, docentes) | — | Landing | ⏳ (no bloquea: placeholders locales) |
