@@ -327,14 +327,14 @@ export default function LandingPage() {
                   ['schedule', 'Horario de atención', contacto.horario],
                 ] as const
               ).map(([icono, etiqueta, valor]) => (
-                <div key={etiqueta} className="flex items-start gap-gutter-sm">
-                  <Icon nombre={icono} className="mt-0.5 text-gold" />
-                  <div>
-                    <dt className="font-label text-label-md text-muted-dark">{etiqueta}</dt>
-                    <dd>
-                      <Texto valor={valor} />
-                    </dd>
-                  </div>
+                <div key={etiqueta}>
+                  <dt className="flex items-center gap-gutter-sm font-label text-label-md text-muted-dark">
+                    <Icon nombre={icono} className="text-gold" />
+                    {etiqueta}
+                  </dt>
+                  <dd className="pl-8">
+                    <Texto valor={valor} />
+                  </dd>
                 </div>
               ))}
             </dl>

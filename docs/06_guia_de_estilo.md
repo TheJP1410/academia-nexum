@@ -12,7 +12,7 @@ Fuente: `docs/prototipo/stitch_sitio_web_academia_nexum/nexum_sistema_de_dise_o.
 | `on-emerald-deep` | `#F6F0E1` | Texto sobre `emerald-deep` |
 | `emerald-glass` | `#124B39` | Tarjetas sobre fondo oscuro (usar `/70` + `backdrop-blur-md`) |
 | `on-emerald-glass` | `#F6F0E1` | Texto sobre `emerald-glass` |
-| `primary` | `#10734F` | Botones primarios, enlaces sobre crema |
+| `primary` | `#0E6B49` | Botones primarios, enlaces sobre crema y crema oscuro (antes `#10734F`; se oscureció en la Fase 8 por contraste, T-38) |
 | `on-primary` | `#FFFFFF` | Texto en botón primario |
 | `emerald-bright` | `#2BB673` | Hover, acentos, estados "ok" sobre oscuro |
 | `on-emerald-bright` | `#002113` | Texto sobre `emerald-bright` |
@@ -39,8 +39,9 @@ Fuente: `docs/prototipo/stitch_sitio_web_academia_nexum/nexum_sistema_de_dise_o.
 | `cream` / `emerald-deep` | 10.7 | Todo texto |
 | `muted-dark` / `emerald-deep` | 9.4 | Todo texto |
 | `muted-dark` / `emerald-glass` | 7.8 | Todo texto |
-| `white` / `primary` | 5.9 | Todo texto |
-| `primary` / `cream` | 5.2 | Todo texto (enlaces) |
+| `white` / `primary` | 6.5 | Todo texto |
+| `primary` / `cream` | 5.7 | Todo texto (enlaces) |
+| `primary` / `cream-dark` | 4.9 | Todo texto (enlaces dentro de tarjetas) |
 | `error` / `cream` | 5.7 | Todo texto |
 | `gold` / `emerald-deep` | 5.2 | Todo texto |
 | `emerald-bright` / `emerald-deep` | 4.7 | Todo texto (justo sobre 4.5) |

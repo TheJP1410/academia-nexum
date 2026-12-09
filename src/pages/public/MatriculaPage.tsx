@@ -194,7 +194,11 @@ export default function MatriculaPage() {
               etiqueta={
                 <>
                   He leído y acepto la{' '}
-                  <Link to="/politica-de-privacidad" target="_blank" className="text-primary underline">
+                  <Link
+                    to="/politica-de-privacidad"
+                    target="_blank"
+                    className="font-semibold text-emerald-deep underline"
+                  >
                     política de privacidad
                   </Link>
                   .

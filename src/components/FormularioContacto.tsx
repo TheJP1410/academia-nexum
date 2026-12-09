@@ -72,7 +72,7 @@ export function FormularioContacto() {
         etiqueta={
           <>
             He leído y acepto la{' '}
-            <Link to="/politica-de-privacidad" className="text-primary underline">
+            <Link to="/politica-de-privacidad" className="font-semibold text-emerald-deep underline">
               política de privacidad
             </Link>
             .

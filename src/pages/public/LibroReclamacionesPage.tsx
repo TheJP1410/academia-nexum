@@ -260,14 +260,17 @@ export default function LibroReclamacionesPage() {
               />
             </Ancho>
             <dl className="text-body-sm text-muted-light md:col-span-2">
-              <dt className="inline font-label">Reclamo: </dt>
-              <dd className="inline">disconformidad relacionada con los productos o servicios.</dd>
-              <br />
-              <dt className="inline font-label">Queja: </dt>
-              <dd className="inline">
-                disconformidad no relacionada con los productos o servicios, o malestar respecto a la atención al
-                público.
-              </dd>
+              <div>
+                <dt className="inline font-label">Reclamo: </dt>
+                <dd className="inline">disconformidad relacionada con los productos o servicios.</dd>
+              </div>
+              <div>
+                <dt className="inline font-label">Queja: </dt>
+                <dd className="inline">
+                  disconformidad no relacionada con los productos o servicios, o malestar respecto a la atención al
+                  público.
+                </dd>
+              </div>
             </dl>
             <Ancho>
               <Textarea

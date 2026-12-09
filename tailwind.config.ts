@@ -15,7 +15,7 @@ export default {
         'on-emerald-deep': '#F6F0E1',
         'emerald-glass': '#124B39',
         'on-emerald-glass': '#F6F0E1',
-        primary: '#10734F',
+        primary: '#0E6B49',
         'on-primary': '#FFFFFF',
         'emerald-bright': '#2BB673',
         'on-emerald-bright': '#002113',
