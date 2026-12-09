@@ -59,11 +59,12 @@ Comando común en todas las fases: `npm run lint && npm run test && npm run buil
 - [x] Login real del primer admin en el proyecto (2026-12-09, `npm run dev:real`).
 
 ### Fase 6 · Intranet del alumno
-- [ ] Cada pantalla con estados de carga, vacío y error.
-- [ ] Reglas: S-05, S-06, S-08 a S-13.
-- [ ] Simulacro: temporizador, recuperación del progreso tras recargar, envío único, bloqueo fuera de la ventana.
-- [ ] Unitarios: extracción de `youtubeId`, cálculo de promedios.
-- [ ] Alumno A nunca ve datos de B (prueba con dos sesiones del seed).
+- [x] Cada pantalla con estados de carga, vacío y error (`ConDatos`; probado con Reintentar en `intranet-pantallas.test.tsx`).
+- [x] Reglas: S-05, S-06, S-08 a S-13 (`tests/rules/intranet.test.ts`).
+- [x] Simulacro: envío único y bloqueo fuera de la ventana (reglas y navegador); temporizador (unitario).
+- [ ] Simulacro: recuperación del progreso tras recargar la página (implementado con `localStorage`; falta probarlo a mano).
+- [x] Unitarios: cálculo de promedios, asistencia, cuotas vencidas, estado del simulacro. La extracción de `youtubeId` pasa a la Fase 7 (la hace el admin al pegar el enlace).
+- [x] Alumno A nunca ve datos de B (reglas S-05/S-06 y dos sesiones del seed en el navegador, 2026-12-09).
 
 ### Fase 7 · Admin
 - [ ] Flujo completo en emulador: solicitud → aprobación (cuenta + docs + correo de reset en el emulador de Auth) → login del alumno → rinde simulacro → admin corrige y publica → alumno ve nota, solucionario y ranking.

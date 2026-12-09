@@ -78,7 +78,8 @@ Leyenda: ✅ permitido · ❌ denegado · ⚠️ permitido con condiciones (ver 
   - `respuestas is list && respuestas.size() <= 100`
   - el simulacro existe, está `publicado` y `request.time` está entre `disponibleDesde` y `disponibleHasta` (un `get()`).
   - Como el id es determinista, un segundo `create` sobre el mismo id es un `update` → denegado.
-- `get`: `resource.data.alumnoId == request.auth.uid || isAdmin()`.
+- `get`: `isAdmin()` o alumno activo con `resource == null` (aún no rindió) o `resource.data.alumnoId == request.auth.uid`.
+- El número de respuestas debe ser igual al de preguntas del simulacro y `iniciadoEn <= request.time`.
 - `list`: `isAdmin()` (el alumno solo hace `get` de su id).
 - `update, delete`: `isAdmin()`.
 
@@ -88,7 +89,9 @@ Leyenda: ✅ permitido · ❌ denegado · ⚠️ permitido con condiciones (ver 
 - `write`: `isAdmin()`; `notas.nota` entre 0 y 20.
 
 ### `comunicados`
-- `read`: `isAdmin() || (isAlumno() && resource.data.visibleDesde <= request.time && resource.data.destinatarios in ['todos', alumnoTurno])` donde `alumnoTurno` se lee de `alumnos/{uid}` (un `get()` extra). Alternativa más barata: guardar `turno` también en `users/{uid}`.
+- `read`: `isAdmin() || (isAlumno() && resource.data.visibleDesde <= request.time)` (T-29: hay un solo turno, Q-06, y no hay comunicados solo para apoderados, Q-19).
+- La consulta del alumno filtra `visibleDesde <= ahora − 10 min` para que un reloj del navegador adelantado no haga rechazar la consulta.
+- Si más adelante hay varios turnos, se vuelve a la condición por destinatario (guardando `turno` en `users/{uid}` para no sumar un `get()`).
 
 ### `reclamaciones` + `contadores/reclamaciones` (T-06)
 - `create` de `reclamaciones/{id}`: campos validados como en matrícula, `estado == 'pendiente'`, sin campos de respuesta, y
