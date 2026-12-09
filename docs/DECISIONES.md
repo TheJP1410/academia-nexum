@@ -64,6 +64,7 @@ Estados posibles: **Confirmada** (la tomó el usuario o está en "Datos confirma
 | T-25 | 2026-12-08 | Mientras se decide Q-18, la copia de la hoja de reclamación es la constancia en pantalla (imprimir o guardar en PDF), opción (a) de `04_reglas_de_seguridad.md` §6 | Spark no envía correos arbitrarios | Confirmada (2026-12-08, Q-18: sin copia por correo) |
 | T-26 | 2026-12-08 | Los formularios (React Hook Form + Zod) y Firebase se cargan solo al usarse; App Check se activa solo con `VITE_RECAPTCHA_SITE_KEY` y nunca con los emuladores | Landing liviana; desarrollo local sin reCAPTCHA | Propuesta (Fase 4) |
 | T-27 | 2026-12-08 | App Check usa **Fraud Defense (reCAPTCHA Enterprise)** con `ReCaptchaEnterpriseProvider` y TTL de 1 día. La consola ya no permite registrar apps nuevas con reCAPTCHA v3 clásico. El registro no pidió facturación; el nivel gratuito es de 10 000 verificaciones al mes | Única vía disponible; TTL de 1 día para gastar pocas verificaciones (R5) | Confirmada (2026-12-08, registrada por el usuario sin facturación) |
+| T-28 | 2026-12-09 | Logo oficial: el diseño entregado por el usuario (libro abierto, π y Σ con órbita, cinta "NEXUM") recoloreado con la paleta del sitio, variante C. Se recorta según el tamaño: emblema completo en login, portada e imagen al compartir; π, Σ y órbita en el menú; solo π en el favicon de 16 y 32 px | El usuario pidió respetar su diseño y que al achicarse no se vea apretado | Confirmada (2026-12-09) |
 
 ## 4. Decisiones pendientes (preguntas al usuario)
 

@@ -25,7 +25,7 @@ Al resolver uno: anotar la respuesta en `DECISIONES.md`, reemplazar el marcador 
 | PD-16 | Universidades a listar (¿UNALM, UNFV?) | Q-17 | Hero, matrícula | 🔶 UNI, UNMSM, UNALM, UNFV, UNAC, PUCP. Falta confirmar si se amplía |
 | PD-17 | Copia de la reclamación al correo del consumidor | Q-18 | Libro de Reclamaciones | ✅ No: constancia en pantalla (Q-18, T-25) |
 | PD-18 | Número esperado de alumnos (para el presupuesto de lecturas) | — | `03_modelo_de_datos.md` | ✅ Máximo unos 60 alumnos (muy por debajo del plan gratuito) |
-| PD-19 | Logo definitivo (hoy se usa el provisional) | — | Header, favicon, Open Graph | 🔶 Claude Code propondrá opciones de logo |
+| PD-19 | Logo definitivo (hoy se usa el provisional) | — | Header, favicon, Open Graph | ✅ Logo del usuario recoloreado, variante C (T-28, `docs/logo/`) |
 | PD-20 | Imágenes reales (hero, docentes) | — | Landing | ⏳ (no bloquea: placeholders locales) |
 
 ## 2. Textos a validar por el usuario (Q-16)

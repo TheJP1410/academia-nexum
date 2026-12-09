@@ -96,7 +96,7 @@ Letter-spacing de cada token según el `tailwind.config` del prototipo.
 | `Table` | Responsive (scroll horizontal o tarjetas en móvil), cabecera fija opcional |
 | `Tabs` | `role="tablist"`, flechas del teclado |
 | `EmptyState`, `Spinner`, `Toast` | Estados de carga/vacío/error |
-| `Logo` | Provisional: wordmark "NEXUM" en Fraunces + ícono de 3 nodos dorados en triángulo (SVG) |
+| `Logo` / `Emblema` | Logo oficial (T-28): π, Σ y órbita + wordmark "NEXUM" en Fraunces; `Emblema` muestra el dibujo completo. Recortes en `docs/logo/README.md` |
 | `MathText` | Renderiza LaTeX con KaTeX (inline y bloque) |
 | `PendienteTag` | Muestra `[Pendiente: …]` con borde dorado discontinuo y fondo rayado; imposible de confundir con un dato real |
 
