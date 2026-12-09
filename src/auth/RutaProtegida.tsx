@@ -25,6 +25,7 @@ export function RutaProtegida({ rol, children }: { rol: Rol; children: ReactNode
   }
 
   if (sesion.estado === 'anonimo') {
+    if (sesion.porSalida) return <Navigate to="/login" replace state={{ sesionCerrada: true }} />;
     const redirigir = encodeURIComponent(pathname + search);
     return <Navigate to={`/login?redirigir=${redirigir}`} replace />;
   }

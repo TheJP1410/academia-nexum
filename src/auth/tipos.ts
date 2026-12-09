@@ -11,7 +11,8 @@ export interface Perfil {
 
 export type Sesion =
   | { estado: 'cargando' }
-  | { estado: 'anonimo' }
+  /** Sin sesión. porSalida = la cerró el propio usuario con "Cerrar sesión". */
+  | { estado: 'anonimo'; porSalida?: boolean }
   /** Hay sesión de Firebase pero no existe users/{uid}. */
   | { estado: 'sin-perfil'; uid: string }
   /** No se pudo leer el perfil (sin conexión, etc.). */

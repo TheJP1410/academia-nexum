@@ -41,6 +41,11 @@ describe('RutaProtegida', () => {
     expect(screen.getByText('en /login?redirigir=%2Fadmin')).toBeInTheDocument();
   });
 
+  it('tras "Cerrar sesión" va a /login sin guardar la ruta', () => {
+    renderCon({ estado: 'anonimo', porSalida: true }, '/intranet/notas');
+    expect(screen.getByText('en /login')).toBeInTheDocument();
+  });
+
   it('mientras carga muestra un indicador y no el contenido', () => {
     renderCon({ estado: 'cargando' }, '/admin');
     expect(screen.getByRole('status')).toHaveTextContent('Verificando tu sesión');

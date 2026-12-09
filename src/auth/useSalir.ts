@@ -1,12 +1,6 @@
-import { useNavigate } from 'react-router';
 import { useAuth } from './contexto';
 
-/** Cierra la sesión y vuelve al login. */
+/** Cierra la sesión; la ruta protegida lleva al login con el aviso "Cerraste sesión". */
 export function useSalir() {
-  const { cerrarSesion } = useAuth();
-  const navigate = useNavigate();
-  return async () => {
-    await cerrarSesion();
-    navigate('/login', { replace: true, state: { sesionCerrada: true } });
-  };
+  return useAuth().cerrarSesion;
 }
