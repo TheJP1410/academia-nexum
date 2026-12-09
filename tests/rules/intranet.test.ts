@@ -186,6 +186,11 @@ describe('simulacros', () => {
     await assertFails(setDoc(doc(db, 'intentos/abierto_a'), { ...intento('abierto'), respuestas: [1] }));
   });
 
+  it('el alumno comprueba que aún no rindió (intento inexistente)', async () => {
+    await assertSucceeds(getDoc(doc(como('a'), 'intentos/abierto_a')));
+    await assertFails(getDoc(doc(como('inactivo'), 'intentos/abierto_inactivo')));
+  });
+
   it('el alumno no lee el intento de otro', async () => {
     await assertSucceeds(setDoc(doc(como('b'), 'intentos/abierto_b'), intento('abierto', 'b')));
     await assertFails(getDoc(doc(como('a'), 'intentos/abierto_b')));

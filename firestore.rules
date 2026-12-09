@@ -134,7 +134,9 @@ service cloud.firestore {
 
     match /intentos/{intentoId} {
       allow create: if isAlumno() && intentoValido(request.resource.data, intentoId);
-      allow get: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin();
+      // Si aún no existe (resource == null) el alumno puede comprobarlo: así sabe que no rindió el simulacro.
+      allow get: if isAdmin()
+        || (isAlumno() && (resource == null || resource.data.alumnoId == request.auth.uid));
       allow list: if isAdmin();
     }
 
