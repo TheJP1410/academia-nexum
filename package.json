@@ -15,7 +15,7 @@
     "test:rules": "firebase emulators:exec --only firestore \"vitest run --config vitest.rules.config.ts\"",
     "check:pendientes": "node scripts/check-pendientes.mjs",
     "emulators": "firebase emulators:start",
-    "seed": "node scripts/seed.mjs"
+    "seed": "node --env-file=scripts/emulador.env scripts/seed.mjs"
   },
   "dependencies": {
     "@fontsource-variable/material-symbols-outlined": "^5.3.12",
