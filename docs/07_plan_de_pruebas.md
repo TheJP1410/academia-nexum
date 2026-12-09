@@ -70,7 +70,7 @@ Comando común en todas las fases: `npm run lint && npm run test && npm run buil
 - [x] Flujo completo en emulador: solicitud → aprobación (cuenta + docs + correo de reset en el emulador de Auth) → login del alumno → rinde simulacro → admin corrige y publica → alumno ve nota, solucionario y ranking (2026-12-09, navegador).
 - [x] Unitarios: corrección de simulacro, ranking con empates, parser CSV/Excel, YouTube, notas, temario (`src/admin/*.test.ts`). Filas inválidas de la importación verificadas en el navegador.
 - [x] Reglas: S-17, S-20 y escrituras de admin en todas las colecciones (`tests/rules/admin.test.ts`).
-- [ ] Exportación CSV abre bien en Excel (UTF-8 con BOM, separador `,`): falta abrirlo en Excel real (lo hace el usuario).
+- [ ] Exportación CSV abre bien en Excel (UTF-8 con BOM, separador `;`): falta abrirlo en Excel real (lo hace el usuario).
 
 ### Fase 8 · Seguridad y calidad
 - [ ] Suite completa de reglas S-01 a S-20 en verde.

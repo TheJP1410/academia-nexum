@@ -99,7 +99,10 @@ export function leerTabla(texto: string): string[][] {
   return filas.filter((f) => f.some((x) => x !== ''));
 }
 
-/** CSV que Excel abre bien: UTF-8 con BOM, separador coma y comillas cuando hace falta. */
+/**
+ * CSV que Excel en español abre bien: UTF-8 con BOM, separador punto y coma (con coma todo cae
+ * en una sola columna, M19) y comillas cuando hace falta.
+ */
 export function aCsv(filas: (string | number | null | undefined)[][]): string {
   const celda = (v: string | number | null | undefined) => {
     const s = v === null || v === undefined ? '' : String(v);
@@ -107,7 +110,7 @@ export function aCsv(filas: (string | number | null | undefined)[][]): string {
     const seguro = /^[=+\-@\t\r]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s) ? `'${s}` : s;
     return /[",\n;]/.test(seguro) ? `"${seguro.replace(/"/g, '""')}"` : seguro;
   };
-  return '\uFEFF' + filas.map((f) => f.map(celda).join(',')).join('\r\n');
+  return '\uFEFF' + filas.map((f) => f.map(celda).join(';')).join('\r\n');
 }
 
 export function descargarCsv(nombre: string, filas: (string | number | null | undefined)[][]) {

@@ -22,7 +22,7 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M16 | Aprobar la documentación de la Fase 0 | 0 | ✅ | Aprobada el 2026-12-08 |
 | M17 | Agregar `academianexum.web.app` y `academianexum.firebaseapp.com` a los dominios de la clave reCAPTCHA (google.com/recaptcha/admin → NEXUM web → Configuración) | 9 | ⏳ | Sin esto App Check fallará en el sitio publicado. Claude Code avisará y dará los pasos al inicio de la Fase 9, antes del despliegue |
 | M18 | Cargar las cuentas de pago en Firestore (`configuracion/privada`) | 6 | ⏳ | Más fácil desde el panel: **Admin → Configuración → Datos de pago** (una vez desplegada la Fase 7). También desde la consola (pasos abajo). Los números no se guardan en el código ni en el repositorio (T-33) |
-| M19 | Abrir en Excel un CSV generado por el panel y confirmar que se ve bien (columnas separadas, tildes y ñ correctas) | 7 | ⏳ | Archivo de prueba en el Escritorio: `nexum-prueba-excel.csv` (datos inventados). Pasos abajo |
+| M19 | Abrir en Excel un CSV generado por el panel y confirmar que se ve bien (columnas separadas, tildes y ñ correctas) | 7 | ⏳ | Primera prueba (2026-12-09): tildes bien, pero todo en una columna → se cambió el separador a `;`. Segunda prueba: `nexum-prueba-excel-2.csv` en el Escritorio (datos inventados). Pasos abajo |
 
 ## Pasos detallados
 
@@ -64,12 +64,13 @@ Parte C (la haremos juntos cuando la app esté conectada): registrar el token de
 6. Panel admin → **Clases → Grabadas → Agregar clase grabada**: curso, semana, título, fecha, pega el enlace y guarda.
 
 ### M19 · Probar un CSV en Excel
-1. En el Escritorio, haz doble clic en `nexum-prueba-excel.csv` (o en Excel: **Archivo → Abrir** y elige el archivo).
+1. En el Escritorio, haz doble clic en `nexum-prueba-excel-2.csv` (o en Excel: **Archivo → Abrir** y elige el archivo).
 2. Revisa que haya **6 columnas** (Alumno, DNI, Curso, Evaluación, Nota, Fecha) y no todo en una sola columna.
 3. Revisa que se lean bien **Peña, Muñoz, Ángel, Ñahui, Ríos, Álgebra, Trigonometría, Evaluación, Práctica**.
 4. La fila 3 debe mostrar `Simulacro "demo", 2` en una sola celda.
 5. La fila 4 debe mostrar el texto `'=1+1 (prueba de fórmula)` y **no** el número 2 (protección contra fórmulas).
-6. Dime qué ves. Si todo cae en una sola columna, cambio el separador a punto y coma.
+6. Revisa que la nota `15.5` se vea como número y no como fecha, y si el DNI `01234567` conserva el cero inicial.
+7. Dime qué ves.
 
 ### M18 · Cuentas de pago en Firestore
 1. Entra a https://console.firebase.google.com → proyecto **academia-nexum** → **Firestore Database** → pestaña **Datos**.

@@ -33,6 +33,7 @@ describe('utilidades del panel', () => {
   it('nombre corto y CSV a prueba de fórmulas', () => {
     expect(nombreCorto('Ana María', 'Pérez Soto')).toBe('Ana P.');
     expect(aCsv([['=1+1', 'ok']])).toContain("'=1+1");
+    expect(aCsv([['a', 'b;c', 15.5]])).toBe('﻿a;"b;c";15.5');
   });
   it('lee el temario por semanas', () => {
     expect(leerSemanas('Semana 1: Conjuntos — unión; intersección')).toEqual([
