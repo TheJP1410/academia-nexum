@@ -20,3 +20,34 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M14 | Revisar los textos legales (privacidad, términos, Libro de Reclamaciones) con datos legales reales y, de preferencia, con un abogado o contador | 9 | ⏳ | Incluye los puntos legales de `PENDIENTES.md` §5 |
 | M15 | (Opcional) Hosting → agregar un *site* con nombre más limpio | 9 | ⏳ | Depende de Q-15 |
 | M16 | Aprobar la documentación de la Fase 0 | 0 | ✅ | Aprobada el 2026-12-08 |
+
+## Pasos detallados
+
+### M6 · Crear Cloud Firestore
+1. Entra a https://console.firebase.google.com y abre el proyecto **academia-nexum** (ID `academia-nexum-789c1`).
+2. En el menú de la izquierda: **Compilación** (Build) → **Firestore Database** → **Crear base de datos**.
+3. Si pregunta la **edición**, elige **Standard**. Si alguna opción pide pasar al plan Blaze o una tarjeta, detente y avísame (R5).
+4. **ID de la base de datos**: deja `(default)`.
+5. **Ubicación**: elige **`southamerica-west1` (Santiago)**. Es la que menciona la política de privacidad (T-08). **No se puede cambiar después.** Si no aparece, no elijas otra: avísame.
+6. **Reglas**: elige **Iniciar en modo de producción** (deniega todo; las reglas reales las despliego yo después).
+7. Clic en **Crear** y espera a que aparezca la base vacía.
+8. Tráeme: la ubicación que quedó (se ve arriba de la pestaña **Datos**).
+
+### M8 · App Check con reCAPTCHA v3
+Parte A: crear la clave reCAPTCHA
+1. Entra a https://www.google.com/recaptcha/admin/create con la misma cuenta de Google del proyecto Firebase.
+2. **Etiqueta**: `NEXUM web`.
+3. **Tipo de reCAPTCHA**: **Basado en puntuaciones (v3)**.
+4. **Dominios** (uno por línea): `localhost`, `academia-nexum-789c1.web.app`, `academia-nexum-789c1.firebaseapp.com`.
+5. Si pide un proyecto de Google Cloud, elige el del proyecto Firebase (`academia-nexum-789c1`). Si pide facturación o tarjeta, detente y avísame (R5).
+6. Acepta las condiciones y clic en **Enviar**.
+7. Copia las dos claves que aparecen: **clave de sitio** (pública) y **clave secreta**.
+
+Parte B: registrar App Check
+1. En la consola de Firebase: **Compilación** → **App Check** (o **Seguridad → App Check**). Si muestra **Comenzar**, haz clic.
+2. Pestaña **Apps** → abre la app web → elige **reCAPTCHA** (v3, no Enterprise).
+3. Pega la **clave secreta** y deja el TTL del token por defecto. Clic en **Guardar**.
+4. **No** actives **Aplicar** (Enforce) en Firestore todavía: si se activa antes de probar, la web deja de funcionar (`04_reglas_de_seguridad.md` §4).
+5. Tráeme **solo la clave de sitio**. La clave secreta no se pega en el chat ni va al repositorio: solo vive en la consola.
+
+Parte C (la haremos juntos cuando la app esté conectada): registrar el token de depuración de tu navegador en **App Check → Apps → ⋮ → Administrar tokens de depuración**.
