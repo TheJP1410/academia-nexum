@@ -119,6 +119,14 @@ export default function MatriculaPage() {
               error={e.alumno?.grado?.message}
               {...register('alumno.grado')}
             />
+            <Input
+              etiqueta="Correo del alumno (opcional)"
+              type="email"
+              autoComplete="off"
+              ayuda="Con este correo el alumno entrará a la intranet."
+              error={e.alumno?.correo?.message}
+              {...register('alumno.correo')}
+            />
           </fieldset>
 
           <fieldset hidden={paso !== 1} className="grid grid-cols-1 gap-gutter-md md:grid-cols-2">

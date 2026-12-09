@@ -34,7 +34,7 @@ async function completarPasos12() {
   escribir(/^Parentesco/, 'madre');
   escribir(/^DNI/, '87654321', 1);
   escribir(/^Celular/, '912345678');
-  escribir(/^Correo/, 'demo@example.com');
+  escribir(/^Correo electrónico/, 'demo@example.com');
   fireEvent.click(screen.getByRole('button', { name: /Siguiente/ }));
   await screen.findByRole('group', { name: 'Turno y confirmación' });
 }

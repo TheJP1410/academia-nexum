@@ -21,7 +21,14 @@ function fechaLima(v: string) {
 export async function enviarMatricula(f: FormMatricula): Promise<void> {
   const { db, addDoc, collection, serverTimestamp, Timestamp } = await firestore();
   await addDoc(collection(db, 'solicitudesMatricula'), {
-    alumno: { ...f.alumno, fechaNacimiento: Timestamp.fromDate(fechaLima(f.alumno.fechaNacimiento)) },
+    alumno: (() => {
+      const { correo, ...alumno } = f.alumno;
+      return {
+        ...alumno,
+        ...(correo ? { correo } : {}),
+        fechaNacimiento: Timestamp.fromDate(fechaLima(f.alumno.fechaNacimiento)),
+      };
+    })(),
     apoderado: f.apoderado,
     turno: f.confirmacion.turno,
     universidadObjetivo: f.confirmacion.universidadObjetivo,

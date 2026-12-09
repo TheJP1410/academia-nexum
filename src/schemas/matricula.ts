@@ -13,6 +13,8 @@ export const pasoAlumno = z.object({
   fechaNacimiento: fechaPasada,
   colegio: texto(120, 'El colegio'),
   grado: z.enum(GRADOS, { error: 'Selecciona el grado.' }),
+  /** Correo del alumno para su cuenta de la intranet (Q-11). Opcional: si falta, el admin lo completa al aprobar. */
+  correo: z.union([z.literal(''), correo]).optional(),
 });
 
 export const pasoApoderado = z.object({
