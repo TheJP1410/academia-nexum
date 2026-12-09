@@ -40,7 +40,7 @@ afterAll(async () => {
   await env?.cleanup();
 });
 
-const anonimo = () => env.unauthenticatedContext().firestore();
+const anonimo = () => env.unauthenticatedContext().firestore() as unknown as Firestore;
 
 // ---------- solicitudesMatricula ----------
 function solicitud(): Record<string, unknown> {

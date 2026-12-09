@@ -22,7 +22,7 @@ export const rutasPublicas: RutaInfo[] = [
   { path: 'matricula', titulo: 'Matrícula', fase: 4 },
   { path: 'cursos/:slug', titulo: 'Sílabo del curso', fase: 3, ejemplo: 'cursos/algebra' },
   { path: 'cronograma', titulo: 'Cronograma', fase: 3 },
-  { path: 'libro-de-reclamaciones', titulo: 'Libro de Reclamaciones', fase: 3 },
+  { path: 'libro-de-reclamaciones', titulo: 'Libro de Reclamaciones', fase: 4 },
   { path: 'politica-de-privacidad', titulo: 'Política de privacidad', fase: 3 },
   { path: 'terminos-y-condiciones', titulo: 'Términos y condiciones', fase: 3 },
   { path: 'login', titulo: 'Acceso a la intranet', fase: 3 },

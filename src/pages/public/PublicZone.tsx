@@ -10,6 +10,7 @@ import CronogramaPage from './CronogramaPage';
 import LegalPage from './LegalPage';
 import LibroReclamacionesPage from './LibroReclamacionesPage';
 import LoginPage from './LoginPage';
+import MatriculaPage from './MatriculaPage';
 import { politicaPrivacidad, terminosCondiciones } from '../../content/legal';
 
 // Catálogo de componentes: solo existe en desarrollo (en producción esta rama se elimina del build).
@@ -28,6 +29,7 @@ export default function PublicZone() {
           'terminos-y-condiciones': <LegalPage key="terminos" documento={terminosCondiciones} />,
           'libro-de-reclamaciones': <LibroReclamacionesPage />,
           login: <LoginPage />,
+          matricula: <MatriculaPage />,
         }}
         extra={
           Catalogo && (
