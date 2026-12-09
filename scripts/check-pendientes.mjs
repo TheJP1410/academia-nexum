@@ -13,7 +13,8 @@ const EXTENSIONES = ['.ts', '.tsx', '.js', '.jsx', '.json', '.md'];
 // No cuentan como datos pendientes: la definición del marcador, los tests y el
 // catálogo de componentes (solo desarrollo; no entra al build de producción).
 const EXCLUIR = [/[\\/]content[\\/]pendiente\.ts$/, /\.test\.[cm]?[jt]sx?$/, /[\\/]pages[\\/]dev[\\/]/];
-const PATRON = /\bPENDIENTE\(\s*(['"`])([\s\S]*?)\1\s*\)/g;
+// Admite el marcador partido en varias líneas y con coma final (como lo deja Prettier).
+const PATRON = /\bPENDIENTE\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1\s*,?\s*\)/g;
 
 function listarArchivos(dir) {
   const salida = [];

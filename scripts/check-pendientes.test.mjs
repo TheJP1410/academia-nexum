@@ -38,6 +38,15 @@ describe('buscarPendientes', () => {
     expect(r).toHaveLength(0);
   });
 
+  it('lee marcadores partidos en varias líneas con coma final', () => {
+    const r = buscarPendientes(
+      proyecto({
+        'content/b.ts': "export const d = PENDIENTE(\n  'docentes (Q-08)',\n);\nexport const e = PENDIENTE('otro');\n",
+      }),
+    );
+    expect(r.map((p) => p.descripcion)).toEqual(['docentes (Q-08)', 'otro']);
+  });
+
   it('pasa cuando no hay marcadores', () => {
     expect(buscarPendientes(proyecto({ 'a.ts': 'export const nombre = "NEXUM";' }))).toEqual([]);
   });
