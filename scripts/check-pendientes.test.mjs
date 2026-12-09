@@ -27,11 +27,12 @@ describe('buscarPendientes', () => {
     expect(r[0]).toMatchObject({ linea: 2, descripcion: 'teléfono (Q-09)' });
   });
 
-  it('ignora la definición del marcador y los tests', () => {
+  it('ignora la definición del marcador, los tests y el catálogo de desarrollo', () => {
     const r = buscarPendientes(
       proyecto({
         'content/pendiente.ts': "export function PENDIENTE(d) {} // PENDIENTE('x')",
         'content/algo.test.ts': "PENDIENTE('y')",
+        'pages/dev/Catalogo.tsx': "PENDIENTE('z')",
       }),
     );
     expect(r).toHaveLength(0);

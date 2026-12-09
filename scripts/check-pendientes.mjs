@@ -10,8 +10,9 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const EXTENSIONES = ['.ts', '.tsx', '.js', '.jsx', '.json', '.md'];
-// La definición del marcador y los tests no cuentan como datos pendientes.
-const EXCLUIR = [/[\\/]content[\\/]pendiente\.ts$/, /\.test\.[cm]?[jt]sx?$/];
+// No cuentan como datos pendientes: la definición del marcador, los tests y el
+// catálogo de componentes (solo desarrollo; no entra al build de producción).
+const EXCLUIR = [/[\\/]content[\\/]pendiente\.ts$/, /\.test\.[cm]?[jt]sx?$/, /[\\/]pages[\\/]dev[\\/]/];
 const PATRON = /\bPENDIENTE\(\s*(['"`])([\s\S]*?)\1\s*\)/g;
 
 function listarArchivos(dir) {
