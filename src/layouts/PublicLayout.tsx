@@ -25,7 +25,7 @@ function Header() {
   }, [abierto]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-outline-dark bg-emerald-deep/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 print:hidden border-b border-outline-dark bg-emerald-deep/95 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-contenido items-center justify-between gap-gutter-md px-page-margin lg:px-10">
         <Link to="/" aria-label="NEXUM, ir al inicio" className="shrink-0 rounded-sm">
           <Logo />
@@ -89,7 +89,7 @@ function Header() {
 function Footer() {
   const anio = new Date().getFullYear();
   return (
-    <footer className="border-t border-outline-dark bg-emerald-deep py-section-sm text-on-emerald-deep">
+    <footer className="border-t border-outline-dark print:hidden bg-emerald-deep py-section-sm text-on-emerald-deep">
       <div className="mx-auto flex max-w-contenido flex-col gap-gutter-xl px-page-margin lg:px-10">
         <div className="grid grid-cols-1 items-start gap-gutter-lg md:grid-cols-12">
           <div className="flex flex-col gap-gutter-sm md:col-span-5">
