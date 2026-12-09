@@ -5,12 +5,13 @@
  *   npm run emulators   (en otra terminal)
  *   npm run seed
  *
- * BORRA todo lo que haya en los emuladores y crea 1 admin y 3 alumnos (uno inactivo)
- * con datos claramente ficticios (docs/07_plan_de_pruebas.md §3). Las contraseñas demo
+ * BORRA todo lo que haya en los emuladores y crea 1 admin, 3 alumnos (uno inactivo) y el contenido
+ * de la intranet (scripts/datos-demo.mjs), con datos claramente ficticios (docs/07_plan_de_pruebas.md §3). Las contraseñas demo
  * están abajo y solo sirven en el emulador.
  */
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { aCampos, datosDemo, fichaAlumno } from './datos-demo.mjs';
 
 export const CONTRASENA_DEMO = 'demo-nexum-2026';
 
@@ -99,6 +100,20 @@ async function main() {
     });
     console.log(`  ✓ ${u.rol.padEnd(6)} ${u.email}${u.activo ? '' : '  (inactivo)'}`);
   }
+
+  const alumnos = USUARIOS_DEMO.filter((u) => u.rol === 'alumno');
+  const docs = datosDemo(
+    new Date(),
+    alumnos.map((u) => u.uid),
+  );
+  alumnos.forEach((u, n) => (docs[`alumnos/${u.uid}`] = fichaAlumno(u, n, new Date(creadoEn))));
+  for (const [ruta, datos] of Object.entries(docs)) {
+    await pedir(`${fs}/v1/projects/${proyecto}/databases/(default)/documents/${ruta}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ fields: aCampos(datos) }),
+    });
+  }
+  console.log(`  ✓ intranet: ${Object.keys(docs).length} documentos demo`);
   console.log(`seed: listo. Contraseña de todos los usuarios demo: ${CONTRASENA_DEMO}`);
 }
 
