@@ -72,22 +72,22 @@ Mientras no haya respuesta, todo lo que dependa de ellas usa `PENDIENTE(...)` y 
 | ID | Pregunta | Respuesta | Fecha | Estado |
 |---|---|---|---|---|
 | Q-01 | Plataforma de clases en vivo (Meet, Zoom, YouTube Live, Jitsi…) | **Google Meet.** El enlace se crea para cada clase y se comparte en la intranet | 2026-12-08 | Respondida |
-| Q-02 | Estructura de pagos: ¿matrícula + cuotas? número, montos, vencimientos | — | — | Sin respuesta |
-| Q-03 | Medios de pago concretos; ¿números de cuenta en la intranet?; ¿por qué canal envía el alumno su comprobante? | **Transferencia bancaria, Yape y Plin.** Tarjetas y PagoEfectivo: sin decidir. Faltan números de cuenta y canal para enviar el comprobante | 2026-12-08 | Parcial |
-| Q-04 | Datos legales: nombre o razón social, RUC, domicilio, correo de reclamos; ¿academia formalizada? | — | — | Sin respuesta |
+| Q-02 | Estructura de pagos: ¿matrícula + cuotas? número, montos, vencimientos | **Primer mes: S/ 200. Segundo mes: S/ 300.** Se paga al inicio de cada mes. No va en la landing (C-14); se usa en la intranet y en los términos | 2026-12-08 | Respondida |
+| Q-03 | Medios de pago concretos; ¿números de cuenta en la intranet?; ¿por qué canal envía el alumno su comprobante? | **Transferencia bancaria, Yape y Plin.** El comprobante se envía por WhatsApp a cualquiera de los dos números. Números de cuenta: pendientes. Tarjetas y PagoEfectivo: se recomienda no incluirlos (requieren pasarela con comisión) | 2026-12-08 | Parcial |
+| Q-04 | Datos legales: nombre o razón social, RUC, domicilio, correo de reclamos; ¿academia formalizada? | **La academia no tiene RUC ni es empresa.** Se creará un correo para reclamos. Falta el nombre del responsable y el domicilio; qué exige el Libro de Reclamaciones sin RUC se consulta con un asesor (M14) | 2026-12-08 | Parcial |
 | Q-05 | Fechas del ciclo: inicio, fin, fecha objetivo de la cuenta regresiva | **Inicio: lunes 4 de enero de 2027** (puede cambiar). Duración estimada: 7 semanas; fecha exacta de fin sin definir | 2026-12-08 | Parcial |
 | Q-06 | Turnos, horarios y qué curso se dicta cada día | **Un turno mañana de 8:00 a. m. a 2:00 p. m., con un descanso.** Varios salones; se dictan los 4 cursos con 4 docentes. Falta qué curso va cada día | 2026-12-08 | Parcial |
 | Q-07 | Temario / sílabo real por curso (semanas y temas) | Pendiente (el usuario lo enviará) | 2026-12-08 | Sin respuesta |
 | Q-08 | Docentes: nombre, curso, formación, foto y autorización de publicación | Pendiente (el usuario lo enviará) | 2026-12-08 | Sin respuesta |
-| Q-09 | Contacto: correo, teléfono, horario de atención | **Teléfonos: 999 286 799 y 995 850 422. Atención de 8:00 a. m. a 8:00 p. m.** Falta el correo y los días de atención | 2026-12-08 | Parcial |
+| Q-09 | Contacto: correo, teléfono, horario de atención | **Teléfonos 999 286 799 y 995 850 422, también WhatsApp. Atención de lunes a sábado, de 8:00 a. m. a 8:00 p. m.** Falta el correo | 2026-12-08 | Parcial |
 | Q-10 | ¿Se entrega certificado o constancia? | **No se entrega certificado ni constancia** (son clases de reforzamiento) | 2026-12-08 | Respondida |
-| Q-11 | Cuentas de alumnos: ¿correo del alumno o del apoderado? ¿El apoderado tiene acceso propio? | — | — | Sin respuesta |
-| Q-12 | Ranking: ¿visible a los demás? (propuesta: nombre + inicial del apellido, sin asistencia) | — | — | Sin respuesta |
+| Q-11 | Cuentas de alumnos: ¿correo del alumno o del apoderado? ¿El apoderado tiene acceso propio? | **La cuenta usa el correo del alumno.** El padre o apoderado no tiene perfil propio | 2026-12-08 | Respondida |
+| Q-12 | Ranking: ¿visible a los demás? (propuesta: nombre + inicial del apellido, sin asistencia) | **El ranking muestra solo el nombre y la inicial del apellido** | 2026-12-08 | Respondida |
 | Q-13 | Login: ¿solo correo/contraseña o también Google? | **Solo correo y contraseña.** Las cuentas las crea el admin al aprobar la matrícula (más simple; muchos alumnos menores no tienen cuenta de Google propia) | 2026-12-08 | Respondida |
-| Q-14 | Correos de los administradores | — | — | Sin respuesta |
-| Q-15 | Nombre final del sitio en Hosting (`.web.app`) | **`academia-nexum.web.app`**, si el nombre está libre en Hosting (por verificar) | 2026-12-08 | Respondida |
+| Q-14 | Correos de los administradores | Dos correos del usuario por ahora (no se guardan en el repositorio); el resto se enviará después. El primer admin ya se creó (M9) | 2026-12-08 | Parcial |
+| Q-15 | Nombre final del sitio en Hosting (`.web.app`) | `academia-nexum.web.app` **no está disponible** (reservado por otro proyecto de Firebase). Se proponen alternativas | 2026-12-08 | Sin respuesta |
 | Q-16 | Textos de marketing (misión, visión, beneficios, metodología, FAQ, "docentes de universidades top", "más de 600 problemas"): ¿aprobar, editar o pendiente? | — | — | Sin respuesta |
 | Q-17 | ¿Se incluyen UNALM y UNFV en las listas de universidades? | **Se listan UNI, UNMSM, UNALM, UNFV y UNAC** (más PUCP del documento maestro y "Otra"). El usuario dijo "etc.": se le propone ampliar la lista | 2026-12-08 | Parcial |
 | Q-18 | ¿Cómo se envía la copia de la hoja de reclamación al correo del consumidor sin backend? (opciones en `04_reglas_de_seguridad.md` §6) | **No se envía copia por correo.** La copia es la constancia en pantalla, imprimible o guardable en PDF (T-25) | 2026-12-08 | Respondida |
-| Q-19 | Destinatarios de comunicados: ¿existe la opción "Solo apoderados"? (depende de Q-11) | — | — | Sin respuesta |
+| Q-19 | Destinatarios de comunicados: ¿existe la opción "Solo apoderados"? (depende de Q-11) | **No hay opción "Solo apoderados"**: el apoderado no tiene acceso propio (Q-11) | 2026-12-08 | Respondida |
 | Q-20 | Conceptos de pago adicionales (el prototipo muestra "Reserva de vacante" y "Taller de reforzamiento"): ¿existen? | — | — | Sin respuesta |

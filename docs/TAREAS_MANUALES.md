@@ -10,9 +10,9 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M4 | Ejecutar `firebase login` (abre el navegador) | 1 | ✅ | Sesión iniciada el 2026-12-08 |
 | M5 | Consola Firebase → Agregar app → Web; copiar la config (`apiKey`, `authDomain`, `projectId`, `appId`…) a `.env.local` o pasarla a Claude Code | 1 | ✅ | App web `nexum-web` registrada; config guardada en `.env.local` (no se commitea) el 2026-12-08 |
 | M6 | Crear Cloud Firestore en **modo producción**, ubicación `southamerica-west1` (si aparece). **No se puede cambiar después** | 4 | ✅ | Hecha el 2026-12-08: edición Standard, `southamerica-west1`, modo producción |
-| M7 | Authentication → habilitar Correo/contraseña (sin Google: Q-13) | 5 | ⏳ | |
+| M7 | Authentication → habilitar Correo/contraseña (sin Google: Q-13) | 5 | ✅ | Hecha el 2026-12-08: Correo/contraseña habilitado (sin Google) |
 | M8 | Crear la clave reCAPTCHA v3 y registrar App Check para la app web | 4 | ✅ | Hecha el 2026-12-08: app registrada con Fraud Defense (reCAPTCHA Enterprise), TTL 1 día, sin facturación; token de depuración de la PC registrado. Enforcement aún desactivado |
-| M9 | Crear el primer admin: usuario en Authentication + documento `users/{uid}` con `rol: "admin"` | 5 | ⏳ | Claude Code dará los pasos exactos |
+| M9 | Crear el primer admin: usuario en Authentication + documento `users/{uid}` con `rol: "admin"` | 5 | ✅ | Hecha el 2026-12-08 por el usuario (users/{uid} con rol admin) |
 | M10 | Crear la carpeta de material en Google Drive con permiso "cualquiera con el enlace puede ver" | 6 | ⏳ | |
 | M11 | Crear el canal de YouTube para clases (videos "No listados") | 6 | ⏳ | |
 | M12 | Responder las decisiones pendientes (Q-01 a Q-20 en `DECISIONES.md`) | 0 | ⏳ | Se pueden responder por partes |
