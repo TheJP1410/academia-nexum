@@ -52,7 +52,7 @@ describe('LandingPage', () => {
 
   it('muestra los datos confirmados de contacto, horario y clases (Q-01, Q-06, Q-09)', () => {
     renderLanding();
-    expect(screen.getByText('999 286 799 / 995 850 422')).toBeInTheDocument();
+    expect(screen.getByText('999 286 799 / 995 850 422 (también WhatsApp)')).toBeInTheDocument();
     expect(screen.getByText(/Turno mañana: de 8:00 a\. m\. a 2:00 p\. m\./)).toBeInTheDocument();
     expect(screen.getByText(/Google Meet/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /4 de enero de 2027/ })).toBeInTheDocument();
@@ -66,7 +66,6 @@ describe('LandingPage', () => {
       /beca/i,
       /descuento/i,
       /testimonio/i,
-      /whatsapp/i,
       /clase de prueba/i,
       /984 312 650/,
       /informes@nexum/,
@@ -74,5 +73,7 @@ describe('LandingPage', () => {
       expect(texto).not.toMatch(prohibido);
     }
     expect(container.querySelector('img[src*="googleusercontent"]')).toBeNull();
+    // C-14 prohíbe el botón flotante de WhatsApp (mencionar que el número tiene WhatsApp sí está permitido, Q-09).
+    expect(container.querySelector('a[href*="wa.me"], a[href*="whatsapp.com"]')).toBeNull();
   });
 });

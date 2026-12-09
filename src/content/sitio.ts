@@ -30,8 +30,8 @@ export const fechasCiclo: { inicio: Dato<string>; fin: Dato<string> } = {
 /** Contacto (Q-09). */
 export const contacto: { correo: Dato<string>; telefono: Dato<string>; horario: Dato<string> } = {
   correo: PENDIENTE('correo de contacto (Q-09)'),
-  telefono: '999 286 799 / 995 850 422',
-  horario: 'De 8:00 a. m. a 8:00 p. m.',
+  telefono: '999 286 799 / 995 850 422 (también WhatsApp)',
+  horario: 'Lunes a sábado, de 8:00 a. m. a 8:00 p. m.',
 };
 
 /** Datos legales del proveedor (Q-04). Necesarios para el Libro de Reclamaciones y los textos legales. */
