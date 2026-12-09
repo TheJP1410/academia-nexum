@@ -9,7 +9,7 @@ Al resolver uno: anotar la respuesta en `DECISIONES.md`, reemplazar el marcador 
 |---|---|---|---|---|
 | PD-01 | Plataforma y enlaces de clases en vivo | Q-01 | Dashboard alumno, `clasesEnVivo`, FAQ | ✅ Google Meet, enlace por clase (Q-01) |
 | PD-02 | Estructura de pagos (matrícula, cuotas, montos, vencimientos) | Q-02, Q-20 | `/intranet/pagos`, `/admin/pagos` | 🔶 S/ 200 el primer mes y S/ 300 el segundo, al inicio de cada mes (Q-02). Falta Q-20 (otros conceptos) |
-| PD-03 | Medios de pago concretos, instrucciones y canal para enviar comprobantes | Q-03 | Landing `#pagos`, `/intranet/pagos` | 🔶 Parcial: transferencia, Yape, Plin; comprobante por WhatsApp. Faltan números de cuenta |
+| PD-03 | Medios de pago concretos, instrucciones y canal para enviar comprobantes | Q-03 | Landing `#pagos`, `/intranet/pagos` | ✅ Transferencia (BCP y CCI) y Yape; comprobante por WhatsApp (Q-03). Los números se cargan en Firestore (M18, T-33) |
 | PD-04 | Nombre o razón social, RUC, domicilio, correo de reclamos | Q-04 | Libro de Reclamaciones, privacidad, términos, footer | 🔶 Sin RUC ni empresa (Q-04). Faltan nombre del responsable, domicilio y correo; revisar con asesor (M14) |
 | PD-05 | Fecha de inicio, fin y fecha de la cuenta regresiva | Q-05 | Hero, cronograma, `ciclos` | 🔶 Parcial: inicio 4 de enero de 2027 (8:00 a. m.). Falta fin exacto (~7 semanas) |
 | PD-06 | Turnos, horarios y distribución de cursos por día | Q-06 | `#horarios`, matrícula (paso 3), cronograma | 🔶 Parcial: turno mañana 8:00 a. m. a 2:00 p. m. Falta curso por día |
@@ -108,14 +108,13 @@ Hoy es 2026-12-08. Si el ciclo empieza a inicios de enero de 2027 (dato aún no 
 
 ## 7. Marcadores `PENDIENTE()` en el código (Fase 3)
 
-`npm run check:pendientes` los lista con archivo y línea. Hoy son 27:
+`npm run check:pendientes` los lista con archivo y línea. Hoy son 26:
 
 | Archivo | Marcadores | IDs |
 |---|---|---|
 | `src/content/sitio.ts` | Inicio y fin del ciclo; correo, teléfono y horario; razón social, RUC, domicilio, correo de reclamos/ARCO; eventos del cronograma | PD-04, PD-05, PD-06, PD-09 |
 | `src/content/cursos.ts` | Por cada curso (×4): descripción y número de temas (el objetivo y el temario se generan con el mismo helper) | PT-05, PD-07 |
 | `src/content/landing.ts` | Frase del hero; misión; visión; beneficios; metodología; turnos; plataforma de clases en vivo; docentes; medios de pago; preguntas frecuentes | PT-01, PT-03, PT-04, PT-06, PD-06, PD-01, PD-08, PD-03, PT-08 |
-| `src/content/intranet.ts` | Números de cuenta, Yape y Plin para pagar (pantalla de pagos de la intranet) | PD-03 |
 | `src/content/legal.ts` | Finalidades; datos de menores; plazo de conservación; servicio; matrícula y pagos; uso de la intranet; propiedad intelectual | PT-12, PT-13, Q-02 (M14) |
 
 Los textos de Stitch PT-02, PT-07 y PT-09 no se usan: "¿A quién va dirigido?" muestra solo los 4 perfiles confirmados (C-06) sin descripciones, y la sección de material describe solo lo que hace el sistema (decisión T-18).

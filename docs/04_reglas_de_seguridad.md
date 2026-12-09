@@ -31,7 +31,8 @@ Leyenda: ✅ permitido · ❌ denegado · ⚠️ permitido con condiciones (ver 
 | `users/{uid}` | ❌ | ❌ | ⚠️ solo el suyo | ❌ | ✅ | ✅ |
 | `alumnos/{uid}` | ❌ | ❌ | ⚠️ solo el suyo | ❌ | ✅ | ✅ |
 | `solicitudesMatricula` | ❌ | ⚠️ create validado | ❌ | ⚠️ create validado | ✅ | ✅ |
-| `configuracion` | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ |
+| `configuracion` (salvo `privada`) | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ |
+| `configuracion/privada` | ❌ | ❌ | ✅ (activo) | ❌ | ✅ | ✅ |
 | `ciclos` | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ |
 | `cursos` | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ |
 | `docentes` | ⚠️ si `publicado` | ❌ | ⚠️ si `publicado` | ❌ | ✅ | ✅ |

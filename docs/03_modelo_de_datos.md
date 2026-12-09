@@ -95,7 +95,12 @@ Convenciones:
 | `instruccionesPago` | string (solo se muestra en la intranet; Q-03) |
 | `fechaCuentaRegresiva` | Timestamp |
 
-> Nota: `instruccionesPago` es legible por el público porque `configuracion` es pública. Si Q-03 decide mostrar números de cuenta solo a alumnos, se moverá a `configuracion/privada` (lectura: alumno, admin).
+### `configuracion/privada` (T-33)
+| Campo | Tipo |
+|---|---|
+| `cuentas` | array de `{etiqueta, valor}` (números de cuenta y Yape) |
+
+Lectura: alumno activo y admin. El resto de `configuracion` es público.
 
 ### `ciclos/{cicloId}`
 `nombre` string, `fechaInicio` Timestamp, `fechaFin` Timestamp, `activo` bool, `turnos` array `{id, nombre, horario}`.

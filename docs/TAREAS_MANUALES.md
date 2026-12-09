@@ -13,14 +13,15 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M7 | Authentication → habilitar Correo/contraseña (sin Google: Q-13) | 5 | ✅ | Hecha el 2026-12-08: Correo/contraseña habilitado (sin Google) |
 | M8 | Crear la clave reCAPTCHA v3 y registrar App Check para la app web | 4 | ✅ | Hecha el 2026-12-08: app registrada con Fraud Defense (reCAPTCHA Enterprise), TTL 1 día, sin facturación; token de depuración de la PC registrado. Enforcement aún desactivado |
 | M9 | Crear el primer admin: usuario en Authentication + documento `users/{uid}` con `rol: "admin"` | 5 | ✅ | Hecha el 2026-12-08 por el usuario (users/{uid} con rol admin) |
-| M10 | Crear la carpeta de material en Google Drive con permiso "cualquiera con el enlace puede ver" | 6 | ⏳ | |
-| M11 | Crear el canal de YouTube para clases (videos "No listados") | 6 | ⏳ | |
+| M10 | Crear la carpeta de material en Google Drive con permiso "cualquiera con el enlace puede ver" | 6 | ✅ | Hecha el 2026-12-09 por el usuario. Los enlaces se pegan en el panel admin (Fase 7) |
+| M11 | Crear el canal de YouTube para clases (videos "No listados") | 6 | ✅ | Creado y verificado el 2026-12-09. Claude Code explicará cómo publicar cada clase al terminar el panel admin (Fase 7) |
 | M12 | Responder las decisiones pendientes (Q-01 a Q-20 en `DECISIONES.md`) | 0 | ⏳ | Se pueden responder por partes |
 | M13 | Entregar contenidos reales: docentes + fotos + autorización, temarios, fechas, horarios, contacto, textos | 3 | ⏳ | |
 | M14 | Revisar los textos legales (privacidad, términos, Libro de Reclamaciones) con datos legales reales y, de preferencia, con un abogado o contador | 9 | ⏳ | Incluye los puntos legales de `PENDIENTES.md` §5 |
 | M15 | Hosting → crear el *site* con el nombre elegido | 9 | ✅ | Hecha el 2026-12-08 por Claude Code con la CLI: `academianexum.web.app` (Q-15) |
 | M16 | Aprobar la documentación de la Fase 0 | 0 | ✅ | Aprobada el 2026-12-08 |
-| M17 | Agregar `academianexum.web.app` y `academianexum.firebaseapp.com` a los dominios de la clave reCAPTCHA (google.com/recaptcha/admin → NEXUM web → Configuración) | 9 | ⏳ | Sin esto App Check fallará en el sitio publicado. Claude Code dará los pasos antes del despliegue |
+| M17 | Agregar `academianexum.web.app` y `academianexum.firebaseapp.com` a los dominios de la clave reCAPTCHA (google.com/recaptcha/admin → NEXUM web → Configuración) | 9 | ⏳ | Sin esto App Check fallará en el sitio publicado. Claude Code avisará y dará los pasos al inicio de la Fase 9, antes del despliegue |
+| M18 | Cargar las cuentas de pago en Firestore (`configuracion/privada`) | 6 | ⏳ | Se pueden cargar desde la consola (pasos abajo) o desde el panel admin en la Fase 7. Los números no se guardan en el código ni en el repositorio (T-33) |
 
 ## Pasos detallados
 
@@ -52,3 +53,15 @@ Parte B: registrar App Check
 5. Tráeme **solo la clave de sitio**. La clave secreta no se pega en el chat ni va al repositorio: solo vive en la consola.
 
 Parte C (la haremos juntos cuando la app esté conectada): registrar el token de depuración de tu navegador en **App Check → Apps → ⋮ → Administrar tokens de depuración**.
+
+### M18 · Cuentas de pago en Firestore
+1. Entra a https://console.firebase.google.com → proyecto **academia-nexum** → **Firestore Database** → pestaña **Datos**.
+2. Si no existe la colección `configuracion`, clic en **+ Iniciar colección** y escribe `configuracion`. Si ya existe, ábrela y clic en **+ Agregar documento**.
+3. **ID del documento**: `privada` (exactamente así, en minúsculas).
+4. Agrega un campo: nombre `cuentas`, tipo **array**.
+5. Dentro del array agrega 3 elementos, cada uno de tipo **map** con dos campos de tipo **string**:
+   - `etiqueta`: `Cuenta BCP Soles` · `valor`: tu número de cuenta.
+   - `etiqueta`: `Cuenta interbancaria (CCI)` · `valor`: tu CCI.
+   - `etiqueta`: `Yape` · `valor`: `999 286 799`.
+6. Clic en **Guardar**.
+7. Solo los alumnos activos y el admin pueden leer este documento (reglas desplegadas el 2026-12-09).
