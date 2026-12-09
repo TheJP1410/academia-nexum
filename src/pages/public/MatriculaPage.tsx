@@ -10,7 +10,7 @@ import { Input } from '../../components/ui/Input';
 import { Texto } from '../../components/ui/PendienteTag';
 import { Select } from '../../components/ui/Select';
 import { Stepper } from '../../components/ui/Stepper';
-import { opcionesGrado, opcionesParentesco, opcionesUniversidad, TURNO_POR_DEFINIR } from '../../content/formularios';
+import { opcionesGrado, opcionesParentesco, opcionesUniversidad, TURNO_MATRICULA } from '../../content/formularios';
 import { horarios } from '../../content/landing';
 import { sitio } from '../../content/sitio';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
@@ -33,7 +33,7 @@ export default function MatriculaPage() {
   } = useForm<FormMatricula>({
     resolver: zodResolver(esquemaMatricula),
     mode: 'onTouched',
-    defaultValues: { confirmacion: { turno: TURNO_POR_DEFINIR } },
+    defaultValues: { confirmacion: { turno: TURNO_MATRICULA } },
   });
 
   async function siguiente() {
@@ -170,7 +170,8 @@ export default function MatriculaPage() {
             <legend className="mb-gutter-md font-headline text-headline-sm">{PASOS[2]}</legend>
             <div>
               <p className="font-label text-label-md">Turno</p>
-              <Texto valor={horarios.turnos} />
+              <p className="text-body-md">{horarios.turnos}</p>
+              <Texto valor={horarios.cursosPorDia} />
               <input type="hidden" {...register('confirmacion.turno')} />
             </div>
             <Select

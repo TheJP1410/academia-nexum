@@ -4,7 +4,7 @@ import { aceptacion, celular, correo, dni, fechaPasada, texto } from './comunes'
 export const GRADOS = ['4sec', '5sec', 'egresado'] as const;
 export const PARENTESCOS = ['padre', 'madre', 'apoderado'] as const;
 /** T-10 */
-export const UNIVERSIDADES = ['UNI', 'UNMSM', 'PUCP', 'UNAC', 'otra'] as const;
+export const UNIVERSIDADES = ['UNI', 'UNMSM', 'UNALM', 'UNFV', 'UNAC', 'PUCP', 'otra'] as const;
 
 export const pasoAlumno = z.object({
   nombres: texto(80, 'El nombre'),

@@ -17,17 +17,21 @@ export const sitio = {
   ciclo: 'Verano NEXUM 2027',
 };
 
-/** Fechas del ciclo (Q-05). Formato ISO con zona horaria de Lima, ej. "2027-01-11T08:00:00-05:00". */
+/**
+ * Fechas del ciclo (Q-05). Formato ISO con zona horaria de Lima.
+ * Inicio: lunes 4 de enero de 2027 a las 8:00 a. m. (inicio del turno mañana, Q-06); puede cambiar.
+ * Fin: se estima una duración de 7 semanas, sin fecha exacta todavía.
+ */
 export const fechasCiclo: { inicio: Dato<string>; fin: Dato<string> } = {
-  inicio: PENDIENTE('fecha y hora de inicio del ciclo (Q-05)'),
-  fin: PENDIENTE('fecha de fin del ciclo (Q-05)'),
+  inicio: '2027-01-04T08:00:00-05:00',
+  fin: PENDIENTE('fecha exacta de fin del ciclo; se estiman 7 semanas (Q-05)'),
 };
 
 /** Contacto (Q-09). */
 export const contacto: { correo: Dato<string>; telefono: Dato<string>; horario: Dato<string> } = {
   correo: PENDIENTE('correo de contacto (Q-09)'),
-  telefono: PENDIENTE('teléfono de contacto (Q-09)'),
-  horario: PENDIENTE('horario de atención (Q-09)'),
+  telefono: '999 286 799 / 995 850 422',
+  horario: 'De 8:00 a. m. a 8:00 p. m.',
 };
 
 /** Datos legales del proveedor (Q-04). Necesarios para el Libro de Reclamaciones y los textos legales. */

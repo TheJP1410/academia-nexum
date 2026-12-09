@@ -21,8 +21,10 @@ export const hero = {
 export const universidades: { sigla: string; nombre?: string }[] = [
   { sigla: 'UNI' },
   { sigla: 'UNMSM', nombre: 'San Marcos' },
-  { sigla: 'PUCP' },
+  { sigla: 'UNALM', nombre: 'La Molina' },
+  { sigla: 'UNFV', nombre: 'Villarreal' },
   { sigla: 'UNAC', nombre: 'Callao' },
+  { sigla: 'PUCP' },
 ];
 
 /** C-06 */
@@ -41,10 +43,13 @@ export const nosotros: { mision: Dato<string>; vision: Dato<string>; porQue: Dat
 
 export const metodologia: Dato<string> = PENDIENTE('metodología de trabajo (PT-06)');
 
-export const horarios: { modalidad: string; turnos: Dato<string>; plataforma: Dato<string> } = {
+export const horarios: { modalidad: string; turnos: string; cursosPorDia: Dato<string>; plataforma: string } = {
   modalidad: '100% virtual',
-  turnos: PENDIENTE('turnos, horarios y cursos por día (Q-06)'),
-  plataforma: PENDIENTE('plataforma de las clases en vivo (Q-01)'),
+  /** Q-06 (respuesta parcial). */
+  turnos: 'Turno mañana: de 8:00 a. m. a 2:00 p. m., con un descanso.',
+  cursosPorDia: PENDIENTE('qué curso se dicta cada día (Q-06)'),
+  /** Q-01: el enlace de Meet se crea para cada clase. */
+  plataforma: 'Google Meet. El enlace de cada clase se comparte en la intranet.',
 };
 
 export const docentes: Dato<{ nombre: string; curso: string; formacion: string }[]> = PENDIENTE(
@@ -61,7 +66,8 @@ export const material: { titulo: string; icono: string; texto: string }[] = [
 export const pagos: { general: string; medios: Dato<string> } = {
   /** C-07 */
   general: 'Se acepta cualquier medio de pago.',
-  medios: PENDIENTE('medios de pago concretos (Q-03)'),
+  /** Q-03 (respuesta parcial): tarjetas y PagoEfectivo aún por decidir. */
+  medios: 'Transferencia bancaria, Yape o Plin.',
 };
 
 export const preguntasFrecuentes: Dato<{ pregunta: string; respuesta: string }[]> = PENDIENTE(

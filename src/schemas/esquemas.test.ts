@@ -19,7 +19,7 @@ const matricula = () => ({
     celular: '912345678',
     correo: 'demo@example.com',
   },
-  confirmacion: { turno: 'por-definir', universidadObjetivo: 'UNI', aceptaPrivacidad: true },
+  confirmacion: { turno: 'manana', universidadObjetivo: 'UNI', aceptaPrivacidad: true },
 });
 
 const errores = (r: { success: boolean; error?: { issues: { path: PropertyKey[] }[] } }) =>

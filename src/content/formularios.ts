@@ -14,14 +14,16 @@ export const opcionesParentesco: OpcionSelect[] = [
   { valor: 'apoderado', etiqueta: 'Apoderado' },
 ];
 
-/** T-10: UNALM y UNFV solo si se confirma (Q-17). */
+/** Q-17: lista confirmada por el usuario (UNI, UNMSM, UNALM, UNFV, UNAC) + PUCP del documento maestro. */
 export const opcionesUniversidad: OpcionSelect[] = [
   { valor: 'UNI', etiqueta: 'UNI' },
   { valor: 'UNMSM', etiqueta: 'UNMSM (San Marcos)' },
-  { valor: 'PUCP', etiqueta: 'PUCP' },
+  { valor: 'UNALM', etiqueta: 'UNALM (La Molina)' },
+  { valor: 'UNFV', etiqueta: 'UNFV (Federico Villarreal)' },
   { valor: 'UNAC', etiqueta: 'UNAC (Callao)' },
+  { valor: 'PUCP', etiqueta: 'PUCP' },
   { valor: 'otra', etiqueta: 'Otra / Aún por definir' },
 ];
 
-/** Mientras no se definan los turnos (Q-06) la solicitud se guarda con este valor. */
-export const TURNO_POR_DEFINIR = 'por-definir';
+/** Q-06: hay un solo turno (mañana), así que la solicitud lo guarda sin preguntarlo. */
+export const TURNO_MATRICULA = 'manana';

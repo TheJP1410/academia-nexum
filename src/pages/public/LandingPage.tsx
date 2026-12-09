@@ -240,12 +240,13 @@ export default function LandingPage() {
           <Card variante="cream">
             <IconoCaja nombre="schedule" />
             <h3 className="mt-gutter-md font-title text-title-md">Turnos y horarios</h3>
-            <Texto valor={horarios.turnos} />
+            <p className="text-body-md">{horarios.turnos}</p>
+            <Texto valor={horarios.cursosPorDia} />
           </Card>
           <Card variante="cream">
             <IconoCaja nombre="videocam" />
             <h3 className="mt-gutter-md font-title text-title-md">Clases en vivo</h3>
-            <Texto valor={horarios.plataforma} />
+            <p className="text-body-md">{horarios.plataforma}</p>
           </Card>
         </div>
         <ButtonLink to="/cronograma" variante="outline" iconoFinal="calendar_month" className="self-start">

@@ -45,11 +45,17 @@ describe('LandingPage', () => {
 
   it('los datos no confirmados se ven como [Pendiente: …]', () => {
     renderLanding();
-    expect(screen.getByText(/\[Pendiente: fecha y hora de inicio del ciclo/)).toBeInTheDocument();
-    expect(screen.getByText(/\[Pendiente: teléfono de contacto/)).toBeInTheDocument();
+    expect(screen.getByText(/\[Pendiente: correo de contacto/)).toBeInTheDocument();
+    expect(screen.getByText(/\[Pendiente: qué curso se dicta cada día/)).toBeInTheDocument();
     expect(screen.getByText(/\[Pendiente: docentes/)).toBeInTheDocument();
-    // Con la fecha pendiente, la cuenta regresiva no muestra números.
-    expect(within(screen.getByRole('timer')).getAllByText('--')).toHaveLength(4);
+  });
+
+  it('muestra los datos confirmados de contacto, horario y clases (Q-01, Q-06, Q-09)', () => {
+    renderLanding();
+    expect(screen.getByText('999 286 799 / 995 850 422')).toBeInTheDocument();
+    expect(screen.getByText(/Turno mañana: de 8:00 a\. m\. a 2:00 p\. m\./)).toBeInTheDocument();
+    expect(screen.getByText(/Google Meet/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /4 de enero de 2027/ })).toBeInTheDocument();
   });
 
   it('no incluye secciones prohibidas (C-14) ni datos inventados del prototipo', () => {

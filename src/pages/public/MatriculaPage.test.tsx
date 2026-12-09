@@ -67,7 +67,7 @@ describe('MatriculaPage', () => {
     expect(enviarMatricula).toHaveBeenCalledWith(
       expect.objectContaining({
         alumno: expect.objectContaining({ dni: '12345678', grado: '5sec' }),
-        confirmacion: { turno: 'por-definir', universidadObjetivo: 'UNI', aceptaPrivacidad: true },
+        confirmacion: { turno: 'manana', universidadObjetivo: 'UNI', aceptaPrivacidad: true },
       }),
     );
   });

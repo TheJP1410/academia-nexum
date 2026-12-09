@@ -30,12 +30,13 @@ export default function CronogramaPage() {
       </section>
 
       <div className="mx-auto flex max-w-contenido flex-col gap-gutter-lg px-page-margin py-section-sm lg:px-10">
-        <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
           {(
             [
               ['event', 'Inicio de clases', <Fecha key="i" valor={fechasCiclo.inicio} />],
               ['event_available', 'Fin del ciclo', <Fecha key="f" valor={fechasCiclo.fin} />],
-              ['schedule', 'Turnos y horarios', <Texto key="t" valor={horarios.turnos} />],
+              ['schedule', 'Turnos y horarios', horarios.turnos],
+              ['view_week', 'Cursos por día', <Texto key="c" valor={horarios.cursosPorDia} />],
             ] as const
           ).map(([icono, titulo, valor]) => (
             <Card key={titulo} variante="cream">
