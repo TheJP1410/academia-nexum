@@ -44,6 +44,7 @@ Fuente: `docs/prototipo/stitch_sitio_web_academia_nexum/nexum_sistema_de_dise_o.
 | `primary` / `cream-dark` | 4.9 | Todo texto (enlaces dentro de tarjetas) |
 | `error` / `cream` | 5.7 | Todo texto |
 | `gold` / `emerald-deep` | 5.2 | Todo texto |
+| `gold` / `emerald-glass` | **4.3** | ❌ No para texto pequeño (insignia dorada: va sobre `emerald-deep`) |
 | `emerald-bright` / `emerald-deep` | 4.7 | Todo texto (justo sobre 4.5) |
 | `on-gold` / `gold` | 7.4 | Insignias doradas |
 | `gold` / `cream` | **2.1** | ❌ Nunca para texto. Solo bordes, íconos decorativos, nodos |

@@ -9,7 +9,7 @@ const TONOS: Record<TonoBadge, string> = {
   warning: 'bg-gold text-on-gold',
   danger: 'bg-error text-on-error',
   neutral: 'bg-cream border border-outline-light text-muted-light',
-  gold: 'border border-gold/60 bg-emerald-glass text-gold',
+  gold: 'border border-gold/60 bg-emerald-deep text-gold',
   dark: 'bg-emerald-deep text-on-emerald-deep',
 };
 
