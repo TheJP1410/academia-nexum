@@ -79,6 +79,82 @@ service cloud.firestore {
       allow delete: if isAdmin() && uid != request.auth.uid;
     }
 
+    // ---------- Fase 6: intranet del alumno (lectura) ----------
+    // Las escrituras del admin (con validación) se agregan en la Fase 7.
+
+    // Datos de la matrícula: solo el propio alumno activo (S-05) o el admin.
+    match /alumnos/{uid} {
+      allow get: if (esDueno(uid) && isAlumno()) || isAdmin();
+      allow list: if isAdmin();
+    }
+
+    // Contenido público del sitio.
+    match /configuracion/{doc} { allow read: if true; }
+    match /ciclos/{id} { allow read: if true; }
+    match /cursos/{slug} { allow read: if true; }
+    match /eventosCronograma/{id} { allow read: if true; }
+
+    // Contenido de la intranet: alumnos activos (S-14) y admin.
+    match /clases/{id} { allow read: if isAlumno() || isAdmin(); }
+    match /clasesEnVivo/{id} { allow read: if isAlumno() || isAdmin(); }
+    match /materiales/{id} { allow read: if isAlumno() || isAdmin(); }
+    match /bancoPreguntas/{id} { allow read: if isAlumno() || isAdmin(); }
+    match /ranking/{cicloId} { allow read: if isAlumno() || isAdmin(); }
+
+    // Simulacros: el alumno solo ve los publicados (las consultas deben filtrar publicado == true).
+    match /simulacros/{id} {
+      allow read: if isAdmin() || (isAlumno() && resource.data.publicado == true);
+    }
+
+    // Claves: nunca el alumno (S-08).
+    match /simulacrosClaves/{id} { allow read: if isAdmin(); }
+
+    // Solucionario: solo cuando el admin publicó los resultados (S-13).
+    match /solucionarios/{simId} {
+      allow get: if isAdmin()
+        || (isAlumno()
+          && get(/databases/$(database)/documents/simulacros/$(simId)).data.resultadosPublicados == true);
+      allow list: if isAdmin();
+    }
+
+    // Intento: id determinista "{simulacroId}_{uid}", así un segundo envío es un update y se deniega (S-09 a S-11).
+    function intentoValido(d, intentoId) {
+      let sim = get(/databases/$(database)/documents/simulacros/$(d.simulacroId)).data;
+      return campos(d, ['simulacroId', 'alumnoId', 'respuestas', 'iniciadoEn', 'enviadoEn', 'corregido'], [])
+        && d.simulacroId is string
+        && intentoId == d.simulacroId + '_' + request.auth.uid
+        && d.alumnoId == request.auth.uid
+        && d.respuestas is list && d.respuestas.size() == sim.preguntas.size()
+        && d.iniciadoEn is timestamp && d.iniciadoEn <= request.time
+        && d.enviadoEn == request.time
+        && d.corregido == false
+        && sim.publicado == true
+        && request.time >= sim.disponibleDesde && request.time <= sim.disponibleHasta;
+    }
+
+    match /intentos/{intentoId} {
+      allow create: if isAlumno() && intentoValido(request.resource.data, intentoId);
+      allow get: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin();
+      allow list: if isAdmin();
+    }
+
+    // Registros personales: las consultas del alumno deben filtrar alumnoId == su uid (S-06, S-12).
+    match /notas/{id} {
+      allow read: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin();
+    }
+    match /asistencias/{id} {
+      allow read: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin();
+    }
+    match /pagos/{id} {
+      allow read: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin();
+    }
+
+    // Comunicados: hay un solo turno (Q-06) y no hay "solo apoderados" (Q-19): basta con que ya sea visible.
+    // La consulta del alumno debe filtrar visibleDesde <= una hora ya pasada.
+    match /comunicados/{id} {
+      allow read: if isAdmin() || (isAlumno() && resource.data.visibleDesde <= request.time);
+    }
+
     // ---------- Fase 4: formularios públicos ----------
 
     // Solicitudes de matrícula: cualquiera crea una solicitud válida; solo el admin la ve.

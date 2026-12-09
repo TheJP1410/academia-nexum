@@ -18,7 +18,7 @@ afterAll(async () => {
 });
 
 describe('colecciones aún cerradas', () => {
-  it('un usuario autenticado no lee ni escribe alumnos (se abre en la Fase 6)', async () => {
+  it('un usuario sin perfil no lee ni escribe alumnos', async () => {
     const db = env.authenticatedContext('alumno-demo').firestore();
     await assertFails(getDoc(doc(db, 'alumnos/alumno-demo')));
     await assertFails(setDoc(doc(db, 'alumnos/alumno-demo'), { estado: 'activo' }));
