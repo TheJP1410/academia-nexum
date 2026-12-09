@@ -240,7 +240,7 @@ Lecturas por sesión de alumno (fin de ciclo, el peor caso; cada lista solo se l
 | Simulacros + rendir uno (simulacro, solucionario) | ~10 |
 
 - Sesión típica (inicio + 2 o 3 pantallas): **~60–100 lecturas**. Sesión que abre todo: ~160.
-- Capacidad: 50 000 ÷ 100 ≈ **500 sesiones de alumno por día**. Con N alumnos (`PENDIENTE("número esperado de alumnos")`) y 2 sesiones diarias, el límite alcanza hasta unos **250 alumnos**; con 150 alumnos se usa ~60 %.
+- Capacidad: 50 000 ÷ 100 ≈ **500 sesiones de alumno por día**. Con 2 sesiones diarias, el límite alcanza hasta unos **250 alumnos**. Con el máximo previsto de unos 60 alumnos (PD-18) se usa ~25 %.
 - Panel admin: una sesión de trabajo intensa (matrículas, notas de un simulacro, reportes) lee ~500–1 500 documentos. No cambia el panorama.
 - Escrituras: el día más cargado es publicar un simulacro (N intentos + N notas + ranking ≈ 2N + 2) o crear una cuota (N). Con 150 alumnos son ~300 escrituras, el **1,5 %** del límite.
 

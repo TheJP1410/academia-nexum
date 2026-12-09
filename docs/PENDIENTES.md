@@ -10,12 +10,12 @@ Al resolver uno: anotar la respuesta en `DECISIONES.md`, reemplazar el marcador 
 | PD-01 | Plataforma y enlaces de clases en vivo | Q-01 | Dashboard alumno, `clasesEnVivo`, FAQ | ✅ Google Meet, enlace por clase (Q-01) |
 | PD-02 | Estructura de pagos (matrícula, cuotas, montos, vencimientos) | Q-02, Q-20 | `/intranet/pagos`, `/admin/pagos` | 🔶 S/ 200 el primer mes y S/ 300 el segundo, al inicio de cada mes (Q-02). Falta Q-20 (otros conceptos) |
 | PD-03 | Medios de pago concretos, instrucciones y canal para enviar comprobantes | Q-03 | Landing `#pagos`, `/intranet/pagos` | ✅ Transferencia (BCP y CCI) y Yape; comprobante por WhatsApp (Q-03). Los números se cargan en Firestore (M18, T-33) |
-| PD-04 | Nombre o razón social, RUC, domicilio, correo de reclamos | Q-04 | Libro de Reclamaciones, privacidad, términos, footer | 🔶 Sin RUC ni empresa (Q-04). Faltan nombre del responsable, domicilio y correo; revisar con asesor (M14) |
-| PD-05 | Fecha de inicio, fin y fecha de la cuenta regresiva | Q-05 | Hero, cronograma, `ciclos` | 🔶 Parcial: inicio 4 de enero de 2027 (8:00 a. m.). Falta fin exacto (~7 semanas) |
-| PD-06 | Turnos, horarios y distribución de cursos por día | Q-06 | `#horarios`, matrícula (paso 3), cronograma | 🔶 Parcial: turno mañana 8:00 a. m. a 2:00 p. m. Falta curso por día |
-| PD-07 | Sílabo real: objetivos, semanas y temas de cada curso; número de temas | Q-07 | `/cursos/:slug`, tarjetas de cursos | ⏳ |
-| PD-08 | Docentes: nombre, curso, formación, foto, autorización | Q-08 | `#docentes`, intranet, `docentes` | ⏳ |
-| PD-09 | Correo, teléfono y horario de atención | Q-09 | `#contacto`, footer, privacidad, matrícula (éxito) | 🔶 Parcial: teléfonos (WhatsApp) y horario de lunes a sábado. Falta el correo |
+| PD-04 | Nombre o razón social, RUC, domicilio, correo de reclamos | Q-04 | Libro de Reclamaciones, privacidad, términos, footer | ✅ Responsable: Jean Paul Tomas Beltran Mendoza (persona natural, sin RUC); domicilio: atención 100% virtual; correo nexum.academia.10@gmail.com (Q-04). Revisión legal: M14 |
+| PD-05 | Fecha de inicio, fin y fecha de la cuenta regresiva | Q-05 | Hero, cronograma, `ciclos` | ✅ Del 4 de enero al 20 de febrero de 2027 (8 semanas; Q-05) |
+| PD-06 | Turnos, horarios y distribución de cursos por día | Q-06 | `#horarios`, matrícula (paso 3), cronograma | ✅ L Álgebra, M Aritmética, Mi Geometría, J Trigonometría, V práctica de los 4 cursos, S examen o simulacro (Q-06) |
+| PD-07 | Sílabo real: objetivos, semanas y temas de cada curso; número de temas | Q-07 | `/cursos/:slug`, tarjetas de cursos | 🔶 Descripción y objetivo redactados (T-40). El temario semana por semana y el número de temas: "Próximamente" hasta que el usuario los envíe |
+| PD-08 | Docentes: nombre, curso, formación, foto, autorización | Q-08 | `#docentes`, intranet, `docentes` | ✅ 4 docentes con autorización (Q-08); sin fotos |
+| PD-09 | Correo, teléfono y horario de atención | Q-09 | `#contacto`, footer, privacidad, matrícula (éxito) | ✅ Correo nexum.academia.10@gmail.com (Q-09) |
 | PD-10 | ¿Certificado o constancia? | Q-10 | FAQ, cronograma (clausura) | ✅ No hay certificado (Q-10) |
 | PD-11 | Correo de la cuenta del alumno; acceso del apoderado | Q-11, Q-19 | Matrícula, alta de alumno, comunicados | ✅ Correo del alumno; el apoderado no tiene perfil (Q-11) |
 | PD-12 | Visibilidad del ranking | Q-12 | `/intranet/ranking`, dashboard | ✅ Nombre e inicial del apellido (Q-12) |
@@ -36,19 +36,19 @@ Stitch los redactó; no se publican como definitivos sin aprobación.
 
 | ID | Texto | Ubicación en el prototipo | Estado |
 |---|---|---|---|
-| PT-01 | Hero: "Construye tu base en matemáticas antes del pre" + subtítulo | `nexum_p_gina_de_inicio` | ⏳ |
+| PT-01 | Hero: "Construye tu base en matemáticas antes del pre" + subtítulo | `nexum_p_gina_de_inicio` | ✅ Reemplazado por texto propio (T-40) |
 | PT-02 | "¿A quién va dirigido?" (4 perfiles) | ídem | ⏳ |
-| PT-03 | Misión y visión | ídem | ⏳ |
-| PT-04 | Beneficios: clases en vivo, "docentes de universidades top", seguimiento personalizado, material propio | ídem | ⏳ |
-| PT-05 | Descripción de los 4 cursos | ídem | ⏳ |
-| PT-06 | Metodología en 5 pasos (incluye "simulacros semanales", "asesorías", "reportes para ti y tu familia") | ídem | ⏳ |
+| PT-03 | Misión y visión | ídem | ✅ Redactados por Claude Code (T-40) |
+| PT-04 | Beneficios: clases en vivo, "docentes de universidades top", seguimiento personalizado, material propio | ídem | ✅ Redactados con datos reales, sin "universidades top" (T-40) |
+| PT-05 | Descripción de los 4 cursos | ídem | ✅ Redactadas (T-40) |
+| PT-06 | Metodología en 5 pasos (incluye "simulacros semanales", "asesorías", "reportes para ti y tu familia") | ídem | ✅ 4 pasos según el horario real, sin "asesorías" ni "reportes" (T-40) |
 | PT-07 | Material: separatas, banco de preguntas, clases grabadas ("alta definición", "acceso ilimitado") | ídem | ⏳ |
-| PT-08 | FAQ (6 preguntas y respuestas; incluye "grabadas el mismo día" y certificado) | ídem | ⏳ |
+| PT-08 | FAQ (6 preguntas y respuestas; incluye "grabadas el mismo día" y certificado) | ídem | ✅ 9 preguntas con datos confirmados (T-40) |
 | PT-09 | "Más de 600 problemas" | Noticia 3 | ⏳ |
 | PT-10 | Frase del login ("Cada problema resuelto hoy…") | `nexum_acceso_a_intranet` | ⏳ |
 | PT-11 | Texto del footer ("Academia virtual de matemáticas en Perú…") | Todas | ⏳ |
-| PT-12 | Política de privacidad (borrador) | `nexum_pol_tica_de_privacidad` | ⏳ (requiere M14) |
-| PT-13 | Términos y condiciones (no existe) | — | ⏳ (requiere M14) |
+| PT-12 | Política de privacidad (borrador) | `nexum_pol_tica_de_privacidad` | ✅ Redactada (T-40). Recomendado: revisión legal (M14) |
+| PT-13 | Términos y condiciones (no existe) | — | ✅ Redactados (T-40). Recomendado: revisión legal (M14) |
 
 ## 3. Datos inventados del prototipo (NO usar)
 
@@ -110,13 +110,4 @@ Hoy es 2026-12-08. Si el ciclo empieza a inicios de enero de 2027 (dato aún no 
 
 ## 7. Marcadores `PENDIENTE()` en el código (Fase 3)
 
-`npm run check:pendientes` los lista con archivo y línea. Hoy son 26:
-
-| Archivo | Marcadores | IDs |
-|---|---|---|
-| `src/content/sitio.ts` | Inicio y fin del ciclo; correo, teléfono y horario; razón social, RUC, domicilio, correo de reclamos/ARCO; eventos del cronograma | PD-04, PD-05, PD-06, PD-09 |
-| `src/content/cursos.ts` | Por cada curso (×4): descripción y número de temas (el objetivo y el temario se generan con el mismo helper) | PT-05, PD-07 |
-| `src/content/landing.ts` | Frase del hero; misión; visión; beneficios; metodología; turnos; plataforma de clases en vivo; docentes; medios de pago; preguntas frecuentes | PT-01, PT-03, PT-04, PT-06, PD-06, PD-01, PD-08, PD-03, PT-08 |
-| `src/content/legal.ts` | Finalidades; datos de menores; plazo de conservación; servicio; matrícula y pagos; uso de la intranet; propiedad intelectual | PT-12, PT-13, Q-02 (M14) |
-
-Los textos de Stitch PT-02, PT-07 y PT-09 no se usan: "¿A quién va dirigido?" muestra solo los 4 perfiles confirmados (C-06) sin descripciones, y la sección de material describe solo lo que hace el sistema (decisión T-18).
+✅ **No queda ninguno** (2026-12-09, Fase 9): `npm run check:pendientes` pasa. Los 26 marcadores se resolvieron con las respuestas del usuario (Q-04 a Q-09) y con los textos que redactó Claude Code a su pedido (T-40). El temario de cada curso se muestra como "Próximamente" hasta que el usuario lo envíe (no es un marcador: es un estado real).
