@@ -8,6 +8,8 @@ import LandingPage from './LandingPage';
 import SilaboPage from './SilaboPage';
 import CronogramaPage from './CronogramaPage';
 import LegalPage from './LegalPage';
+import LibroReclamacionesPage from './LibroReclamacionesPage';
+import LoginPage from './LoginPage';
 import { politicaPrivacidad, terminosCondiciones } from '../../content/legal';
 
 // Catálogo de componentes: solo existe en desarrollo (en producción esta rama se elimina del build).
@@ -24,6 +26,8 @@ export default function PublicZone() {
           cronograma: <CronogramaPage />,
           'politica-de-privacidad': <LegalPage key="privacidad" documento={politicaPrivacidad} />,
           'terminos-y-condiciones': <LegalPage key="terminos" documento={terminosCondiciones} />,
+          'libro-de-reclamaciones': <LibroReclamacionesPage />,
+          login: <LoginPage />,
         }}
         extra={
           Catalogo && (
