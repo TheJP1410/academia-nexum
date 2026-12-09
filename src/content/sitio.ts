@@ -42,3 +42,10 @@ export const datosLegales: {
   domicilio: PENDIENTE('domicilio legal (Q-04)'),
   correoReclamos: PENDIENTE('correo para reclamos y derechos ARCO (Q-04)'),
 };
+
+/**
+ * Eventos del cronograma (Q-05, Q-06). En la Fase 7 vienen de Firestore (`eventosCronograma`).
+ * Fechas en ISO ("2027-01-11").
+ */
+export const eventosCronograma: Dato<{ fecha: string; titulo: string; tipo: 'clase' | 'simulacro' | 'otro' }[]> =
+  PENDIENTE('fechas de clases, simulacros y cierre del ciclo (Q-05, Q-06)');

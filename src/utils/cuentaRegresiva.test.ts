@@ -33,4 +33,8 @@ describe('fechaLarga', () => {
   it('formatea en español de Perú y hora de Lima', () => {
     expect(fechaLarga('2027-01-11T00:30:00-05:00')).toBe('11 de enero de 2027');
   });
+
+  it('una fecha sin hora no se corre al día anterior', () => {
+    expect(fechaLarga('2027-01-11')).toBe('11 de enero de 2027');
+  });
 });

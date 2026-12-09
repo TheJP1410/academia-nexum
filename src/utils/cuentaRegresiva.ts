@@ -22,7 +22,8 @@ export function tiempoRestante(objetivo: string, ahora: number): TiempoRestante 
   };
 }
 
-/** "11 de enero de 2027" en hora de Lima. */
+/** "11 de enero de 2027" en hora de Lima. Una fecha sin hora ("2027-01-11") se toma como ese día en Lima. */
 export function fechaLarga(iso: string): string {
-  return new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'America/Lima' }).format(new Date(iso));
+  const completa = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T12:00:00-05:00` : iso;
+  return new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'America/Lima' }).format(new Date(completa));
 }
