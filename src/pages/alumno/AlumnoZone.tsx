@@ -1,12 +1,13 @@
+import { ZonaPrivada } from '../../auth/ZonaPrivada';
 import { AlumnoLayout } from '../../layouts/AlumnoLayout';
 import { rutasAlumno } from '../../rutas';
 import { ZonaRutas } from '../ZonaRutas';
 
-/** Zona /intranet/*. La protección por rol (alumno activo) se agrega en la Fase 5. */
+/** Zona /intranet/*: solo alumnos activos (Fase 5). */
 export default function AlumnoZone() {
   return (
-    <AlumnoLayout>
+    <ZonaPrivada rol="alumno" Layout={AlumnoLayout}>
       <ZonaRutas rutas={rutasAlumno} />
-    </AlumnoLayout>
+    </ZonaPrivada>
   );
 }

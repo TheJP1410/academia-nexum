@@ -9,11 +9,21 @@ interface Props {
   accion?: ReactNode;
   /** Estilo de error (ej. no se pudo cargar). */
   error?: boolean;
+  /** Etiqueta del título: 'h1' cuando el estado ocupa toda la pantalla. */
+  etiquetaTitulo?: 'p' | 'h1' | 'h2';
   className?: string;
 }
 
 /** Estado vacío o de error de una lista o pantalla. */
-export function EmptyState({ icono = 'inbox', titulo, descripcion, accion, error, className }: Props) {
+export function EmptyState({
+  icono = 'inbox',
+  titulo,
+  descripcion,
+  accion,
+  error,
+  etiquetaTitulo: Titulo = 'p',
+  className,
+}: Props) {
   return (
     <div
       role={error ? 'alert' : undefined}
@@ -24,7 +34,7 @@ export function EmptyState({ icono = 'inbox', titulo, descripcion, accion, error
       )}
     >
       <Icon nombre={error ? 'error' : icono} className={cn('text-[40px]', error ? 'text-error' : 'text-gold')} />
-      <p className="font-title text-title-md text-on-cream">{titulo}</p>
+      <Titulo className="font-title text-title-md text-on-cream">{titulo}</Titulo>
       {descripcion && <div className="max-w-prose text-body-sm text-muted-light">{descripcion}</div>}
       {accion && <div className="mt-gutter-sm">{accion}</div>}
     </div>

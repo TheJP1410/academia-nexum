@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, ScrollRestoration, Outlet } from 'react-router';
+import { AuthProvider } from './auth/AuthProvider';
 
 // Lazy loading por zona (decisión T-09): cada zona es un chunk aparte.
 const PublicZone = lazy(() => import('./pages/public/PublicZone'));
@@ -18,6 +19,15 @@ function Zona({ children }: { children: ReactNode }) {
   return <Suspense fallback={<Cargando />}>{children}</Suspense>;
 }
 
+/** La sesión solo se escucha en las zonas privadas: el sitio público no carga Firebase Auth. */
+function ConSesion() {
+  return (
+    <AuthProvider>
+      <Outlet />
+    </AuthProvider>
+  );
+}
+
 function Raiz() {
   return (
     <>
@@ -32,20 +42,25 @@ export const router = createBrowserRouter([
     element: <Raiz />,
     children: [
       {
-        path: '/intranet/*',
-        element: (
-          <Zona>
-            <AlumnoZone />
-          </Zona>
-        ),
-      },
-      {
-        path: '/admin/*',
-        element: (
-          <Zona>
-            <AdminZone />
-          </Zona>
-        ),
+        element: <ConSesion />,
+        children: [
+          {
+            path: '/intranet/*',
+            element: (
+              <Zona>
+                <AlumnoZone />
+              </Zona>
+            ),
+          },
+          {
+            path: '/admin/*',
+            element: (
+              <Zona>
+                <AdminZone />
+              </Zona>
+            ),
+          },
+        ],
       },
       // Incluye la 404 para cualquier otra ruta.
       {
