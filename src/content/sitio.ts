@@ -22,7 +22,7 @@ export const sitio = {
  * 8 semanas: del lunes 4 de enero al sábado 20 de febrero de 2027 (7 semanas de clases + el 2.º simulacro, final).
  */
 export const fechasCiclo: { inicio: Dato<string>; fin: Dato<string> } = {
-  inicio: '2027-01-04T08:00:00-05:00',
+  inicio: '2027-01-04T09:00:00-05:00',
   fin: '2027-02-20',
 };
 
@@ -54,7 +54,7 @@ export const datosLegales: {
 
 export type TipoEvento = 'clase' | 'practica' | 'examen' | 'simulacro' | 'otro';
 
-/** Eventos del cronograma (Q-05, Q-06). Fechas en ISO ("2027-01-09"). Los sábados son de examen o simulacro. */
+/** Eventos del cronograma (Q-05, Q-06). Fechas en ISO ("2027-01-09"). Los sábados son de simulacro. */
 export const eventosCronograma: Dato<{ fecha: string; titulo: string; tipo: TipoEvento }[]> = [
   { fecha: '2027-01-04', titulo: 'Inicio de clases', tipo: 'clase' },
   { fecha: '2027-01-09', titulo: '1.er examen semanal', tipo: 'examen' },

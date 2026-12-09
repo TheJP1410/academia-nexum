@@ -47,14 +47,14 @@ describe('LandingPage', () => {
     const { container } = renderLanding();
     expect(container.querySelector('[data-pendiente]')).toBeNull();
     expect(screen.getByText('nexum.academia.10@gmail.com')).toBeInTheDocument();
-    expect(screen.getByText('Trigonometría', { selector: 'dd' })).toBeInTheDocument();
+    expect(screen.getByText('Trigonometría (teoría)', { selector: 'dd' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Percy Saul Mendoza Oscanoa' })).toBeInTheDocument();
   });
 
   it('muestra los datos confirmados de contacto, horario y clases (Q-01, Q-06, Q-09)', () => {
     renderLanding();
     expect(screen.getByText('999 286 799 / 995 850 422 (también WhatsApp)')).toBeInTheDocument();
-    expect(screen.getByText(/Turno mañana: de 8:00 a\. m\. a 2:00 p\. m\./)).toBeInTheDocument();
+    expect(screen.getByText(/De lunes a viernes, de 9:00 a\. m\. a 2:00 p\. m\./)).toBeInTheDocument();
     expect(screen.getAllByText(/Google Meet/).length).toBeGreaterThan(0);
     expect(screen.getByRole('heading', { name: /4 de enero de 2027/ })).toBeInTheDocument();
   });

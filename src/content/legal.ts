@@ -152,7 +152,7 @@ export const terminosCondiciones: DocumentoLegal = {
           'NEXUM ofrece clases de reforzamiento de matemáticas (Álgebra, Aritmética, Geometría y Trigonometría) 100% virtuales, como base para un ciclo preuniversitario.',
         ],
         [
-          'El ciclo Verano NEXUM 2027 va del 4 de enero al 20 de febrero de 2027. De lunes a jueves hay clases en vivo por Google Meet (un curso por día) y el viernes práctica de los 4 cursos, en el turno de 8:00 a. m. a 2:00 p. m.; los sábados se rinde un examen semanal o un simulacro. El alumno tiene acceso a una intranet con clases grabadas, separatas, banco de preguntas, notas, asistencia y comunicados.',
+          'El ciclo Verano NEXUM 2027 va del 4 de enero al 20 de febrero de 2027. Las clases son en vivo por Google Meet, de lunes a viernes de 9:00 a. m. a 2:00 p. m., con receso de 11:20 a 11:40 a. m.: de lunes a jueves, teoría de un curso por día; el viernes, práctica de resolución de ejercicios de cada curso (1 hora y 10 minutos por curso). Los sábados se rinde un simulacro. El alumno tiene acceso a una intranet con clases grabadas, separatas, banco de preguntas, notas, asistencia y comunicados.',
         ],
         [
           'Las fechas y horarios pueden ajustarse por causas justificadas; cualquier cambio se avisa con anticipación en la intranet. No se entrega certificado ni constancia de estudios. NEXUM no garantiza el ingreso a ninguna universidad: el resultado depende del esfuerzo de cada alumno.',

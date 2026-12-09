@@ -49,11 +49,11 @@ export const nosotros: { mision: Dato<string>; vision: Dato<string>; porQue: { t
     },
     {
       titulo: 'Un curso por día',
-      texto: 'Cada día te concentras en un solo curso, sin mezclar temas. El viernes se practica todo lo de la semana.',
+      texto: 'De lunes a jueves te concentras en la teoría de un solo curso. El viernes resuelves ejercicios de los 4.',
     },
     {
-      titulo: 'Te evaluamos cada sábado',
-      texto: 'Exámenes semanales y dos simulacros, con solucionario y ranking para que sepas en qué mejorar.',
+      titulo: 'Simulacro cada sábado',
+      texto: 'Cada sábado mides tu avance, con solucionario y ranking para que sepas en qué mejorar.',
     },
     {
       titulo: 'Nunca te quedas atrás',
@@ -75,17 +75,19 @@ export const nosotros: { mision: Dato<string>; vision: Dato<string>; porQue: { t
 export const metodologia: { paso: string; titulo: string; texto: string }[] = [
   {
     paso: 'Lunes a jueves',
-    titulo: 'Clase en vivo',
-    texto: 'Teoría explicada paso a paso y problemas tipo examen de admisión, con espacio para tus preguntas.',
+    titulo: 'Clase de teoría',
+    texto:
+      'Un curso por día, en vivo: teoría explicada paso a paso y ejemplos tipo examen de admisión, con espacio para tus preguntas.',
   },
   {
     paso: 'Viernes',
     titulo: 'Práctica dirigida',
-    texto: 'Resolvemos ejercicios de los 4 cursos para repasar la semana y aclarar dudas antes de la evaluación.',
+    texto:
+      '1 hora y 10 minutos por curso dedicados solo a resolver ejercicios: repasas la semana y aclaras dudas antes del simulacro.',
   },
   {
     paso: 'Sábado',
-    titulo: 'Examen o simulacro',
+    titulo: 'Simulacro',
     texto:
       'Mides lo aprendido con tiempo real de examen. Recibes tu puntaje, el solucionario y tu puesto en el ranking.',
   },
@@ -97,7 +99,7 @@ export const metodologia: { paso: string; titulo: string; texto: string }[] = [
   },
 ];
 
-/** Q-06 (respondida el 2026-12-09): un curso por día; viernes de práctica; sábados de examen o simulacro. */
+/** Q-06 (respondida el 2026-12-09): lunes a jueves teoría (un curso por día); viernes práctica (1 h 10 min por curso); sábados simulacro. */
 export const horarios: {
   modalidad: string;
   turnos: string;
@@ -105,14 +107,14 @@ export const horarios: {
   plataforma: string;
 } = {
   modalidad: '100% virtual',
-  turnos: 'Turno mañana: de 8:00 a. m. a 2:00 p. m., con un descanso.',
+  turnos: 'De lunes a viernes, de 9:00 a. m. a 2:00 p. m., con receso de 11:20 a 11:40 a. m.',
   cursosPorDia: [
-    { dia: 'Lunes', actividad: 'Álgebra' },
-    { dia: 'Martes', actividad: 'Aritmética' },
-    { dia: 'Miércoles', actividad: 'Geometría' },
-    { dia: 'Jueves', actividad: 'Trigonometría' },
-    { dia: 'Viernes', actividad: 'Práctica de los 4 cursos' },
-    { dia: 'Sábado', actividad: 'Examen semanal o simulacro' },
+    { dia: 'Lunes', actividad: 'Álgebra (teoría)' },
+    { dia: 'Martes', actividad: 'Aritmética (teoría)' },
+    { dia: 'Miércoles', actividad: 'Geometría (teoría)' },
+    { dia: 'Jueves', actividad: 'Trigonometría (teoría)' },
+    { dia: 'Viernes', actividad: 'Práctica: 1 h 10 min de ejercicios de cada curso' },
+    { dia: 'Sábado', actividad: 'Simulacro' },
   ],
   /** Q-01: el enlace de Meet se crea para cada clase. */
   plataforma: 'Google Meet. El enlace de cada clase se comparte en la intranet.',
@@ -165,7 +167,7 @@ export const preguntasFrecuentes: Dato<{ pregunta: string; respuesta: string }[]
   {
     pregunta: '¿Las clases son en vivo?',
     respuesta:
-      'Sí. Son en vivo por Google Meet, de lunes a viernes de 8:00 a. m. a 2:00 p. m., con un descanso. El enlace de cada clase está en tu intranet.',
+      'Sí. Son en vivo por Google Meet, de lunes a viernes de 9:00 a. m. a 2:00 p. m., con receso de 11:20 a 11:40 a. m. De lunes a jueves se dicta la teoría de un curso por día y el viernes es de práctica: 1 hora y 10 minutos de ejercicios de cada curso. El enlace de cada clase está en tu intranet.',
   },
   {
     pregunta: '¿Qué pasa si falto a una clase?',
@@ -173,9 +175,9 @@ export const preguntasFrecuentes: Dato<{ pregunta: string; respuesta: string }[]
       'La clase queda grabada en tu intranet, junto con las separatas y el banco de preguntas, para que te pongas al día cuando quieras.',
   },
   {
-    pregunta: '¿Cómo son los exámenes?',
+    pregunta: '¿Cómo son los simulacros?',
     respuesta:
-      'Cada sábado hay un examen semanal y, en dos fechas, un simulacro. Los rindes en la intranet y luego ves tu puntaje, el solucionario y tu puesto en el ranking. Las fechas están en el cronograma.',
+      'Cada sábado rindes un simulacro en la intranet. Luego ves tu puntaje, el solucionario y tu puesto en el ranking. Las fechas están en el cronograma.',
   },
   {
     pregunta: '¿Para quién es el ciclo?',
