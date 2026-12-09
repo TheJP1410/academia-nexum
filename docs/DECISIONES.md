@@ -83,7 +83,7 @@ Mientras no haya respuesta, todo lo que dependa de ellas usa `PENDIENTE(...)` y 
 | Q-10 | ¿Se entrega certificado o constancia? | — | — | Sin respuesta |
 | Q-11 | Cuentas de alumnos: ¿correo del alumno o del apoderado? ¿El apoderado tiene acceso propio? | — | — | Sin respuesta |
 | Q-12 | Ranking: ¿visible a los demás? (propuesta: nombre + inicial del apellido, sin asistencia) | — | — | Sin respuesta |
-| Q-13 | Login: ¿solo correo/contraseña o también Google? | — | — | Sin respuesta |
+| Q-13 | Login: ¿solo correo/contraseña o también Google? | **Solo correo y contraseña.** Las cuentas las crea el admin al aprobar la matrícula (más simple; muchos alumnos menores no tienen cuenta de Google propia) | 2026-12-08 | Respondida |
 | Q-14 | Correos de los administradores | — | — | Sin respuesta |
 | Q-15 | Nombre final del sitio en Hosting (`.web.app`) | — | — | Sin respuesta |
 | Q-16 | Textos de marketing (misión, visión, beneficios, metodología, FAQ, "docentes de universidades top", "más de 600 problemas"): ¿aprobar, editar o pendiente? | — | — | Sin respuesta |

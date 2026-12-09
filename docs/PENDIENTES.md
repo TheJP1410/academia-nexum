@@ -19,7 +19,7 @@ Al resolver uno: anotar la respuesta en `DECISIONES.md`, reemplazar el marcador 
 | PD-10 | ¿Certificado o constancia? | Q-10 | FAQ, cronograma (clausura) | ⏳ |
 | PD-11 | Correo de la cuenta del alumno; acceso del apoderado | Q-11, Q-19 | Matrícula, alta de alumno, comunicados | ⏳ |
 | PD-12 | Visibilidad del ranking | Q-12 | `/intranet/ranking`, dashboard | ⏳ |
-| PD-13 | Login con Google sí/no | Q-13 | `/login` | ⏳ |
+| PD-13 | Login con Google sí/no | Q-13 | `/login` | ✅ No (solo correo y contraseña) |
 | PD-14 | Correos de administradores | Q-14 | M9 | ⏳ |
 | PD-15 | Nombre del sitio en Hosting | Q-15 | Deploy, Open Graph, sitemap | ⏳ |
 | PD-16 | Universidades a listar (¿UNALM, UNFV?) | Q-17 | Hero, matrícula | ⏳ |
