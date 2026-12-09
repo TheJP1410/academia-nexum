@@ -63,6 +63,7 @@ Estados posibles: **Confirmada** (la tomó el usuario o está en "Datos confirma
 | T-24 | 2026-12-08 | La solicitud de matrícula no incluye `comoSeEntero` (no hay opciones definidas) y guarda `turno: 'por-definir'` hasta que se responda Q-06 | No inventar opciones (R2) | Propuesta (Fase 4) |
 | T-25 | 2026-12-08 | Mientras se decide Q-18, la copia de la hoja de reclamación es la constancia en pantalla (imprimir o guardar en PDF), opción (a) de `04_reglas_de_seguridad.md` §6 | Spark no envía correos arbitrarios | Propuesta (Fase 4) |
 | T-26 | 2026-12-08 | Los formularios (React Hook Form + Zod) y Firebase se cargan solo al usarse; App Check se activa solo con `VITE_RECAPTCHA_SITE_KEY` y nunca con los emuladores | Landing liviana; desarrollo local sin reCAPTCHA | Propuesta (Fase 4) |
+| T-27 | 2026-12-08 | App Check usa el proveedor reCAPTCHA v3 "clásico" (la consola lo marca como obsoleto) y no Fraud Defense / reCAPTCHA Enterprise. Antes del lanzamiento se revisa si conviene migrar, verificando que Fraud Defense no exija facturación (R5) | La clave ya creada es v3 y el código usa `ReCaptchaV3Provider`; Fraud Defense requiere una API de Google Cloud con condiciones de facturación no verificadas | Propuesta (Fase 4) |
 
 ## 4. Decisiones pendientes (preguntas al usuario)
 
