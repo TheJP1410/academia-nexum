@@ -28,6 +28,7 @@ Al resolver uno: anotar la respuesta en `DECISIONES.md`, reemplazar el marcador 
 | PD-19 | Logo definitivo (hoy se usa el provisional) | — | Header, favicon, Open Graph | ✅ Logo del usuario recoloreado, variante C (T-28, `docs/logo/`) |
 | PD-20 | Imágenes reales (hero, docentes) | — | Landing | ⏳ (no bloquea: placeholders locales) |
 | PD-21 | Regla de calificación de simulacros y del ranking | Q-21 | `/admin/simulacros`, notas, ranking | ✅ Sin descuento por error; el ranking promedia los simulacros (Q-21, T-35) |
+| PD-22 | ¿Prerenderizar la landing para subir el rendimiento móvil de Lighthouse (hoy 51–60) a ≥ 90? | — | Landing, build | ⏳ (no bloquea: escritorio 95; decidir antes de la Fase 9) |
 
 ## 2. Textos a validar por el usuario (Q-16)
 

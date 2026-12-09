@@ -144,4 +144,12 @@ Leyenda: ✅ permitido · ❌ denegado · ⚠️ permitido con condiciones (ver 
 2. **Enlaces de Drive y YouTube** son accesibles por cualquiera que tenga el enlace. No usar para material confidencial.
 3. **Spam en formularios públicos:** App Check + validación estricta + longitudes máximas. No hay límite de frecuencia por IP sin backend.
 4. **Tiempo del simulacro:** se controla en el cliente; las reglas solo garantizan la ventana de fechas.
-5. **Datos personales en el navegador del admin:** las exportaciones CSV contienen datos de menores; el manual del admin debe indicar cómo guardarlas y borrarlas.
+5. **Datos personales en el navegador del admin:** las exportaciones a Excel (.xlsx, T-37) contienen datos de menores; el manual del admin debe indicar cómo guardarlas y borrarlas.
+6. **Puntaje del intento antes de publicar (aceptado en la Fase 8).** Cuando el admin corrige un simulacro, el puntaje queda en `intentos/{id}`, que el alumno puede leer (es suyo). La intranet no lo muestra hasta que se publican los resultados, pero alguien con conocimientos técnicos podría leerlo antes con el SDK. Las notas y el solucionario sí quedan ocultos hasta publicar. Se acepta porque es su propio puntaje y evitarlo exigiría una colección aparte escrita solo por el admin. Para que no ocurra, corregir y publicar en el mismo momento.
+
+## 7. Revisión de la Fase 8 (2026-12-09)
+
+Se revisó `firestore.rules` línea por línea contra la matriz del §2. Cambios:
+- `fichaValida` (matrícula): el objeto `apoderado` ahora se valida campo por campo (nombre, DNI, teléfono, parentesco, con tipos y longitudes), igual que el del alumno. Antes solo se comprobaban los nombres de los campos.
+- `docentes`: `fotoUrl` es opcional pero, si está, debe ser texto de 9 a 500 caracteres que empiece con `https://`.
+- Pruebas nuevas: S-18 completo (anónimo y alumno leen solo docentes y noticias publicados; una consulta de noticias sin el filtro `publicada == true` se rechaza), apoderado inválido y `fotoUrl` inválida. Total: 66 pruebas de reglas en verde.

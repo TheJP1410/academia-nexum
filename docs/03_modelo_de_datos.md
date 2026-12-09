@@ -217,9 +217,33 @@ Lectura: alumno activo y admin. El resto de `configuracion` es público.
 | `bancoPreguntas` | `cursoSlug` ↑, `tema` ↑, `dificultad` ↑ |
 | `intentos` | `simulacroId` ↑, `corregido` ↑ |
 
-## Presupuesto de lecturas (estimado, a validar en la fase 8)
+## Presupuesto de lecturas y escrituras (revisado en la Fase 8)
 
-Supuesto: `PENDIENTE("número esperado de alumnos")` → se calcula con N alumnos.
-- Login: 1 lectura (`users/{uid}`) + 1 por cada `get()` de reglas en las consultas siguientes.
-- Dashboard alumno: ~1 (clase en vivo) + ~10 (notas) + 1 (ranking) + ~3 (comunicados) + ~2 (pagos) ≈ 20 lecturas.
-- Con N = 150 alumnos entrando 2 veces al día y navegando ~5 pantallas: ≈ 150 × 2 × 5 × 20 = 30 000 lecturas/día → dentro de 50K, pero con poco margen. Se usará caché en memoria por sesión y paginación.
+Límites diarios del plan Spark: **50 000 lecturas, 20 000 escrituras, 20 000 borrados** (se reinician a medianoche, hora del Pacífico). Al llegar al límite Firestore rechaza operaciones hasta el reinicio; **no se cobra nada** (R5).
+
+Datos de la revisión (código de la Fase 7):
+- **El sitio público no lee Firestore.** Sus textos vienen de `src/content/`. Solo escribe al enviar la matrícula, el contacto o un reclamo (1–2 escrituras por envío).
+- Todas las consultas son de un solo campo (o tienen `limit`), así que no hacen falta índices compuestos (T-30).
+- La intranet guarda en caché lo que lee durante la sesión (`useDatos`): volver a una pantalla no vuelve a leer.
+- Cada `get()`/`exists()` de las reglas cuenta como 1 lectura más por petición (se reutiliza dentro de la misma petición).
+
+Lecturas por sesión de alumno (fin de ciclo, el peor caso; cada lista solo se lee al abrir su pantalla):
+
+| Pantalla | Lecturas aprox. |
+|---|---|
+| Login + perfil (`users/{uid}`) | 2 |
+| Inicio: clases en vivo (≤ 6) + comunicados (≤ 30) + ranking (1) | ~20 |
+| Notas + asistencia + pagos (solo las suyas) | ~40 |
+| Clases grabadas (de un curso) | ~20 |
+| Material (de un curso) | ~15 |
+| Banco de preguntas (de un curso) | ~50 |
+| Simulacros + rendir uno (simulacro, solucionario) | ~10 |
+
+- Sesión típica (inicio + 2 o 3 pantallas): **~60–100 lecturas**. Sesión que abre todo: ~160.
+- Capacidad: 50 000 ÷ 100 ≈ **500 sesiones de alumno por día**. Con N alumnos (`PENDIENTE("número esperado de alumnos")`) y 2 sesiones diarias, el límite alcanza hasta unos **250 alumnos**; con 150 alumnos se usa ~60 %.
+- Panel admin: una sesión de trabajo intensa (matrículas, notas de un simulacro, reportes) lee ~500–1 500 documentos. No cambia el panorama.
+- Escrituras: el día más cargado es publicar un simulacro (N intentos + N notas + ranking ≈ 2N + 2) o crear una cuota (N). Con 150 alumnos son ~300 escrituras, el **1,5 %** del límite.
+
+Qué vigilar:
+- Si el número de alumnos pasa de ~200, revisar en la consola de Firebase el uso de **Firestore → Uso** durante la primera semana de clases (M20).
+- Primeras medidas si hiciera falta: paginar el banco de preguntas y las clases (`limit` + "Ver más") y bajar a 15 los comunicados de inicio.
