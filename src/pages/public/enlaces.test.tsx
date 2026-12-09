@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react';
 import { createMemoryRouter, matchPath, RouterProvider } from 'react-router';
+import { sitio } from '../../content/sitio';
 import { describe, expect, it } from 'vitest';
 import { ToastProvider } from '../../components/ui/Toast';
 import { cursos } from '../../content/cursos';
@@ -60,7 +61,7 @@ describe('enlaces del sitio público', () => {
 
   it('el sitemap incluye todas las páginas públicas indexables', () => {
     for (const url of paginas.filter((p) => p !== '/recuperar-contrasena')) {
-      expect(sitemap, url).toContain(`<loc>https://academia-nexum-789c1.web.app${url}</loc>`);
+      expect(sitemap, url).toContain(`<loc>${sitio.urlBase}${url}</loc>`);
     }
   });
 });

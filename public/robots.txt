@@ -4,4 +4,4 @@ Disallow: /intranet
 Disallow: /admin
 Disallow: /dev
 
-Sitemap: https://academia-nexum-789c1.web.app/sitemap.xml
+Sitemap: https://academianexum.web.app/sitemap.xml

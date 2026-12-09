@@ -11,8 +11,8 @@ export const sitio = {
   /** Meta description por defecto (derivada de C-02, C-04 y C-05). */
   descripcion:
     'NEXUM, academia de matemáticas 100% virtual en Perú: Álgebra, Aritmética, Geometría y Trigonometría como base para tu ciclo preuniversitario.',
-  /** URL por defecto de Firebase Hosting (dato confirmado). El nombre final depende de Q-15. */
-  urlBase: 'https://academia-nexum-789c1.web.app',
+  /** Sitio de Firebase Hosting elegido por el usuario (Q-15). */
+  urlBase: 'https://academianexum.web.app',
   /** C-03 */
   ciclo: 'Verano NEXUM 2027',
 };
