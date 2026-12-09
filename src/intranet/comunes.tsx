@@ -23,7 +23,7 @@ export function Pagina({
       <header className="mb-gutter-lg flex flex-wrap items-end justify-between gap-gutter-md">
         <div>
           <h1 className="font-headline text-display-md-mobile md:text-display-md">{titulo}</h1>
-          {intro && <p className="mt-gutter-sm max-w-prose text-body-md text-muted-light">{intro}</p>}
+          {intro && <div className="mt-gutter-sm max-w-prose text-body-md text-muted-light">{intro}</div>}
         </div>
         {acciones}
       </header>
