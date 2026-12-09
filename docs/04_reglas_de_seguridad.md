@@ -153,3 +153,4 @@ Se revisó `firestore.rules` línea por línea contra la matriz del §2. Cambios
 - `fichaValida` (matrícula): el objeto `apoderado` ahora se valida campo por campo (nombre, DNI, teléfono, parentesco, con tipos y longitudes), igual que el del alumno. Antes solo se comprobaban los nombres de los campos.
 - `docentes`: `fotoUrl` es opcional pero, si está, debe ser texto de 9 a 500 caracteres que empiece con `https://`.
 - Pruebas nuevas: S-18 completo (anónimo y alumno leen solo docentes y noticias publicados; una consulta de noticias sin el filtro `publicada == true` se rechaza), apoderado inválido y `fotoUrl` inválida. Total: 66 pruebas de reglas en verde.
+- Desplegadas a producción el 2026-12-09 (Fase 8 aprobada). Verificado: un acceso anónimo a `configuracion/privada`, `alumnos`, `simulacrosClaves`, `intentos`, `docentes` y `noticias` sin filtro recibe 403.
