@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { AvisoSinCiclo } from '../../admin/comunes';
 import { nombreAlumno, useAlumnos, useCicloActivo } from '../../admin/ganchos';
 import { actualizar, guardarEnLote, listar, mensajeError, fs } from '../../admin/datos';
-import { aInputFecha, deInputFecha, descargarCsv } from '../../admin/utiles';
+import { descargarExcel } from '../../admin/excel';
+import { deInputFecha } from '../../admin/utiles';
 import { Badge, type TonoBadge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -106,13 +107,13 @@ export default function PagosAdminPage() {
             disabled={pagos.estado !== 'listo'}
             onClick={() =>
               pagos.estado === 'listo' &&
-              descargarCsv('pagos-nexum.csv', [
+              descargarExcel('pagos-nexum.xlsx', [
                 ['Alumno', 'Concepto', 'Monto', 'Vence', 'Estado', 'Medio', 'Operación'],
                 ...pagos.datos.map((p) => [
                   nombre(p.alumnoId),
                   p.concepto,
                   p.monto,
-                  aInputFecha(p.vence),
+                  p.vence,
                   estadoPago(p),
                   p.medio ?? '',
                   p.operacion ?? '',
@@ -120,7 +121,7 @@ export default function PagosAdminPage() {
               ])
             }
           >
-            Exportar CSV
+            Exportar a Excel
           </Button>
           <Button icono="add" onClick={() => (setCrear(true), setCuota({ concepto: '', monto: '', vence: '' }))}>
             Crear cuota

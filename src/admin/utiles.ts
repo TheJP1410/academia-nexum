@@ -99,29 +99,6 @@ export function leerTabla(texto: string): string[][] {
   return filas.filter((f) => f.some((x) => x !== ''));
 }
 
-/**
- * CSV que Excel en español abre bien: UTF-8 con BOM, separador punto y coma (con coma todo cae
- * en una sola columna, M19) y comillas cuando hace falta.
- */
-export function aCsv(filas: (string | number | null | undefined)[][]): string {
-  const celda = (v: string | number | null | undefined) => {
-    const s = v === null || v === undefined ? '' : String(v);
-    // Evita que Excel interprete fórmulas (inyección CSV).
-    const seguro = /^[=+\-@\t\r]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s) ? `'${s}` : s;
-    return /[",\n;]/.test(seguro) ? `"${seguro.replace(/"/g, '""')}"` : seguro;
-  };
-  return '\uFEFF' + filas.map((f) => f.map(celda).join(';')).join('\r\n');
-}
-
-export function descargarCsv(nombre: string, filas: (string | number | null | undefined)[][]) {
-  const url = URL.createObjectURL(new Blob([aCsv(filas)], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nombre;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
 /** Nota escrita con coma o punto ("15,5") → número 0–20, o null si no es válida. */
 export function leerNota(v: string): number | null {
   const s = v.trim().replace(',', '.');

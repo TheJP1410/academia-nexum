@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aCsv, extraerYoutubeId, leerNota, leerSemanas, leerTabla, nombreCorto } from './utiles';
+import { extraerYoutubeId, leerNota, leerSemanas, leerTabla, nombreCorto } from './utiles';
 
 describe('utilidades del panel', () => {
   it('extrae el id de YouTube de varios formatos', () => {
@@ -30,10 +30,8 @@ describe('utilidades del panel', () => {
     expect(leerNota('21')).toBeNull();
     expect(leerNota('abc')).toBeNull();
   });
-  it('nombre corto y CSV a prueba de fórmulas', () => {
+  it('nombre corto', () => {
     expect(nombreCorto('Ana María', 'Pérez Soto')).toBe('Ana P.');
-    expect(aCsv([['=1+1', 'ok']])).toContain("'=1+1");
-    expect(aCsv([['a', 'b;c', 15.5]])).toBe('﻿a;"b;c";15.5');
   });
   it('lee el temario por semanas', () => {
     expect(leerSemanas('Semana 1: Conjuntos — unión; intersección')).toEqual([

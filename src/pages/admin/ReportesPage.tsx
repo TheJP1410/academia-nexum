@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { listar, mensajeError } from '../../admin/datos';
-import { aInputFecha, descargarCsv } from '../../admin/utiles';
+import { descargarExcel } from '../../admin/excel';
+import { aInputFecha } from '../../admin/utiles';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Pagina } from '../../intranet/comunes';
@@ -15,7 +16,7 @@ interface A {
 }
 const nombre = (a: A | undefined, id: string) => (a ? `${a.apellidos}, ${a.nombres}` : id);
 
-/** Reportes CSV (se abren en Excel). Contienen datos personales: guárdalos con cuidado. */
+/** Reportes en Excel (.xlsx). Contienen datos personales: guárdalos con cuidado. */
 const REPORTES = [
   {
     id: 'notas',
@@ -33,7 +34,7 @@ const REPORTES = [
           nombreCurso(n.cursoSlug),
           n.evaluacion,
           n.nota,
-          aInputFecha(n.fecha),
+          n.fecha,
         ]),
       ];
     },
@@ -77,7 +78,7 @@ const REPORTES = [
         ['Alumno', 'Fecha', 'Estado'],
         ...l
           .sort((x, y) => x.fecha.getTime() - y.fecha.getTime())
-          .map((x) => [nombre(alumnos.get(x.alumnoId), x.alumnoId), aInputFecha(x.fecha), x.estado]),
+          .map((x) => [nombre(alumnos.get(x.alumnoId), x.alumnoId), x.fecha, x.estado]),
       ];
     },
   },
@@ -92,7 +93,7 @@ export default function ReportesPage() {
     setError(null);
     try {
       const alumnos = new Map((await listar<Omit<A, 'id'>>('alumnos')).map((a) => [a.id, a]));
-      descargarCsv(`nexum-${r.id}-${aInputFecha(new Date())}.csv`, await r.generar(alumnos));
+      descargarExcel(`nexum-${r.id}-${aInputFecha(new Date())}.xlsx`, await r.generar(alumnos), r.titulo);
     } catch (e) {
       setError(mensajeError(e));
     } finally {
@@ -103,7 +104,7 @@ export default function ReportesPage() {
   return (
     <Pagina
       titulo="Reportes"
-      intro="Descargas en CSV para abrir en Excel. Incluyen datos de menores de edad: no los compartas ni los subas a sitios públicos."
+      intro="Descargas en Excel (.xlsx). Incluyen datos de menores de edad: no los compartas ni los subas a sitios públicos."
     >
       {error && (
         <p role="alert" className="mb-gutter-md text-error">
@@ -124,7 +125,7 @@ export default function ReportesPage() {
                 disabled={ocupado !== null}
                 onClick={() => void descargar(r)}
               >
-                Descargar CSV
+                Descargar Excel
               </Button>
             </Card>
           </li>
