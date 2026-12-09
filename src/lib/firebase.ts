@@ -16,21 +16,22 @@ function requerida(nombre: string, valor: string | undefined): string {
   return valor;
 }
 
-const env = import.meta.env;
+// Siempre `import.meta.env.X` por separado: `const env = import.meta.env` hace que Vite copie TODAS las variables
+// VITE_* al JavaScript publicado, incluido el token de depuración de App Check (secreto).
 
 export const firebaseConfig: FirebaseOptions = {
-  apiKey: requerida('VITE_FIREBASE_API_KEY', env.VITE_FIREBASE_API_KEY),
-  authDomain: requerida('VITE_FIREBASE_AUTH_DOMAIN', env.VITE_FIREBASE_AUTH_DOMAIN),
-  projectId: requerida('VITE_FIREBASE_PROJECT_ID', env.VITE_FIREBASE_PROJECT_ID),
-  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: requerida('VITE_FIREBASE_APP_ID', env.VITE_FIREBASE_APP_ID),
+  apiKey: requerida('VITE_FIREBASE_API_KEY', import.meta.env.VITE_FIREBASE_API_KEY),
+  authDomain: requerida('VITE_FIREBASE_AUTH_DOMAIN', import.meta.env.VITE_FIREBASE_AUTH_DOMAIN),
+  projectId: requerida('VITE_FIREBASE_PROJECT_ID', import.meta.env.VITE_FIREBASE_PROJECT_ID),
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: requerida('VITE_FIREBASE_APP_ID', import.meta.env.VITE_FIREBASE_APP_ID),
 };
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-export const usaEmuladores = env.DEV && env.VITE_USE_EMULATORS === 'true';
+export const usaEmuladores = import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === 'true';
 
 if (usaEmuladores) {
   connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
@@ -43,17 +44,17 @@ if (usaEmuladores) {
  * la consola del navegador lo muestra la primera vez y hay que registrarlo en
  * App Check → Apps → Administrar tokens de depuración (no se commitea).
  */
-const claveRecaptcha = env.VITE_RECAPTCHA_SITE_KEY;
+const claveRecaptcha = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
 export let appCheck: AppCheck | null = null;
 if (!usaEmuladores && claveRecaptcha) {
-  if (env.DEV) {
+  if (import.meta.env.DEV) {
     (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
-      env.VITE_APPCHECK_DEBUG_TOKEN || true;
+      import.meta.env.VITE_APPCHECK_DEBUG_TOKEN || true;
   }
   appCheck = initializeAppCheck(app, {
     provider: new ReCaptchaEnterpriseProvider(claveRecaptcha),
     isTokenAutoRefreshEnabled: true,
   });
-} else if (!usaEmuladores && env.PROD) {
+} else if (!usaEmuladores && import.meta.env.PROD) {
   console.warn('App Check no está activo: falta VITE_RECAPTCHA_SITE_KEY (tarea manual M8).');
 }
