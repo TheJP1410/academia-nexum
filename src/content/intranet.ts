@@ -1,5 +1,3 @@
-import { PENDIENTE, type Dato } from './pendiente';
-
 /** Textos de la intranet del alumno (Fase 6). */
 export const textosIntranet = {
   cargando: 'Cargando…',
@@ -202,9 +200,12 @@ export const textosIntranet = {
   },
 } as const;
 
-/** Cómo pagar (Q-03): medios confirmados y voucher por WhatsApp. */
-export const instruccionesPago: { medios: string; voucher: string; cuentas: Dato<string> } = {
-  medios: 'Puedes pagar por transferencia bancaria, Yape o Plin.',
+/**
+ * Cómo pagar (Q-03). Los números de cuenta no van en el código: se leen de configuracion/privada,
+ * que solo pueden leer los alumnos activos y el admin (T-33).
+ */
+export const instruccionesPago = {
+  medios: 'Puedes pagar por transferencia bancaria o por Yape (también desde Plin o la app de tu banco).',
+  sinCuentas: 'Escríbenos por WhatsApp y te enviamos los datos para pagar.',
   voucher: 'Envía la foto del voucher por WhatsApp al 999 286 799 o al 995 850 422.',
-  cuentas: PENDIENTE('números de cuenta, Yape y Plin para pagar (Q-03)'),
-};
+} as const;

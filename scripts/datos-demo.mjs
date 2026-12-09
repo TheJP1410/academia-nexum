@@ -118,6 +118,12 @@ export function datosDemo(ahora = new Date(), alumnos = ['demo-alumno-1', 'demo-
     cicloActivoId: CICLO_DEMO,
     instruccionesPago: 'Demo: transfiere o paga con Yape o Plin y envía la foto del voucher por WhatsApp.',
   });
+  poner('configuracion/privada', {
+    cuentas: [
+      { etiqueta: 'Cuenta demo (no real)', valor: '000-0000000-0-00' },
+      { etiqueta: 'Yape demo (no real)', valor: '900 000 000' },
+    ],
+  });
   poner(`ciclos/${CICLO_DEMO}`, { nombre: 'Ciclo demo', fechaInicio: fecha(-14), fechaFin: fecha(35), activo: true });
 
   CURSOS.forEach((c, i) => {

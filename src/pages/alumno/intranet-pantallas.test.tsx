@@ -33,6 +33,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   limpiarCache();
   s.obtenerConfiguracion.mockResolvedValue({});
+  s.obtenerConfiguracionPrivada.mockResolvedValue({ cuentas: [{ etiqueta: 'Cuenta demo', valor: '000-000' }] });
 });
 
 describe('Simulacros', () => {
@@ -96,6 +97,6 @@ describe('Pagos', () => {
     montar(<PagosPage />);
     expect(await screen.findByText('Vencido')).toBeInTheDocument();
     expect(s.listarPagos).toHaveBeenCalledWith('a');
-    expect(screen.getByText(/\[Pendiente: números de cuenta/)).toBeInTheDocument();
+    expect(await screen.findByText('Cuenta demo')).toBeInTheDocument();
   });
 });

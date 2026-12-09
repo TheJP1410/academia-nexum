@@ -1,7 +1,6 @@
 import { Badge, type TonoBadge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { Icon } from '../../components/ui/Icon';
-import { Texto } from '../../components/ui/PendienteTag';
 import { StatCard } from '../../components/ui/StatCard';
 import { Table } from '../../components/ui/Table';
 import { instruccionesPago, textosIntranet } from '../../content/intranet';
@@ -11,7 +10,7 @@ import { usePerfil } from '../../intranet/usePerfil';
 import { estadoPago, fecha, soles } from '../../intranet/formato';
 import type { EstadoPago } from '../../intranet/tipos';
 import { useDatos } from '../../intranet/useDatos';
-import { listarPagos, obtenerConfiguracion } from '../../services/intranet';
+import { listarPagos, obtenerConfiguracion, obtenerConfiguracionPrivada } from '../../services/intranet';
 
 const t = textosIntranet.pagos;
 const TONOS: Record<EstadoPago, TonoBadge> = { pagado: 'success', pendiente: 'warning', vencido: 'danger' };
@@ -21,6 +20,8 @@ export default function PagosPage() {
   const { uid } = usePerfil();
   const pagos = useDatos(`pagos:${uid}`, () => listarPagos(uid));
   const config = useDatos('config', obtenerConfiguracion);
+  const privada = useDatos(`config-privada:${uid}`, obtenerConfiguracionPrivada);
+  const cuentas = privada.estado === 'listo' ? (privada.datos.cuentas ?? []) : [];
 
   return (
     <Pagina titulo={t.titulo} intro={t.intro}>
@@ -64,9 +65,18 @@ export default function PagosPage() {
           </h2>
           <div className="space-y-gutter-sm text-body-md">
             <p>{instruccionesPago.medios}</p>
-            <p>
-              <Texto valor={instruccionesPago.cuentas} />
-            </p>
+            {cuentas.length > 0 ? (
+              <dl className="space-y-2 rounded-md border border-outline-light bg-white px-4 py-3">
+                {cuentas.map((c) => (
+                  <div key={c.etiqueta}>
+                    <dt className="font-label text-label-sm text-muted-light">{c.etiqueta}</dt>
+                    <dd className="select-all font-mono text-body-md">{c.valor}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              privada.estado !== 'cargando' && <p>{instruccionesPago.sinCuentas}</p>
+            )}
             {config.estado === 'listo' && config.datos.instruccionesPago && (
               <p className="whitespace-pre-line">{config.datos.instruccionesPago}</p>
             )}

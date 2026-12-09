@@ -4,6 +4,7 @@ import type {
   ClaseEnVivo,
   Comunicado,
   Configuracion,
+  ConfiguracionPrivada,
   CursoSlug,
   FichaAlumno,
   Intento,
@@ -60,6 +61,8 @@ const porFecha =
     ((a[clave] as Date).getTime() - (b[clave] as Date).getTime()) * (desc ? -1 : 1);
 
 export const obtenerConfiguracion = () => leer<Configuracion>('configuracion/general').then((c) => c ?? {});
+export const obtenerConfiguracionPrivada = () =>
+  leer<ConfiguracionPrivada>('configuracion/privada').then((c) => c ?? {});
 export const obtenerFicha = (uid: string) => leer<FichaAlumno>(`alumnos/${uid}`);
 
 export async function listarClases(cursoSlug?: CursoSlug): Promise<Clase[]> {

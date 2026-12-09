@@ -136,3 +136,13 @@ export interface FichaAlumno {
   universidadObjetivo: string;
   apoderado: { nombre: string; parentesco: string; celular: string; correo: string };
 }
+
+/** configuracion/privada: datos de pago visibles solo dentro de la intranet (T-33). */
+export interface CuentaPago {
+  etiqueta: string;
+  valor: string;
+}
+
+export interface ConfiguracionPrivada {
+  cuentas?: CuentaPago[];
+}
