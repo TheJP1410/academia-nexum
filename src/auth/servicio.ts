@@ -1,4 +1,5 @@
 import type { MotivoError } from '../content/acceso';
+import { limpiarCache } from '../intranet/useDatos';
 import type { Perfil, Sesion } from './tipos';
 
 /**
@@ -102,6 +103,35 @@ export async function iniciarSesion(correo: string, contrasena: string): Promise
 export async function cerrarSesion(): Promise<void> {
   const f = await cargar();
   await f.signOut(f.auth);
+  limpiarCache();
+}
+
+export type MotivoCambio = 'actual' | 'debil' | 'demasiados' | 'conexion';
+
+export class ErrorCambio extends Error {
+  readonly motivo: MotivoCambio;
+  constructor(motivo: MotivoCambio) {
+    super(motivo);
+    this.name = 'ErrorCambio';
+    this.motivo = motivo;
+  }
+}
+
+/** Cambia la contraseña tras reautenticar con la actual. Si falla lanza ErrorCambio con el motivo. */
+export async function cambiarContrasena(actual: string, nueva: string): Promise<void> {
+  const f = await cargar();
+  const usuario = f.auth.currentUser;
+  if (!usuario?.email) throw new ErrorCambio('conexion');
+  try {
+    await f.reauthenticateWithCredential(usuario, f.EmailAuthProvider.credential(usuario.email, actual));
+    await f.updatePassword(usuario, nueva);
+  } catch (e) {
+    const codigo = (e as { code?: string }).code ?? '';
+    if (['auth/invalid-credential', 'auth/wrong-password'].includes(codigo)) throw new ErrorCambio('actual');
+    if (codigo === 'auth/weak-password') throw new ErrorCambio('debil');
+    if (codigo === 'auth/too-many-requests') throw new ErrorCambio('demasiados');
+    throw new ErrorCambio('conexion');
+  }
 }
 
 /**
