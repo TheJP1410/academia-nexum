@@ -22,7 +22,7 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M16 | Aprobar la documentación de la Fase 0 | 0 | ✅ | Aprobada el 2026-12-08 |
 | M17 | Agregar `academianexum.web.app` y `academianexum.firebaseapp.com` a los dominios de la clave reCAPTCHA (google.com/recaptcha/admin → NEXUM web → Configuración) | 9 | ⏳ | Sin esto App Check fallará en el sitio publicado. Claude Code avisará y dará los pasos al inicio de la Fase 9, antes del despliegue |
 | M18 | Cargar las cuentas de pago en Firestore (`configuracion/privada`) | 6 | ⏳ | Más fácil desde el panel: **Admin → Configuración → Datos de pago** (una vez desplegada la Fase 7). También desde la consola (pasos abajo). Los números no se guardan en el código ni en el repositorio (T-33) |
-| M19 | Abrir en Excel un archivo exportado por el panel y confirmar que se ve bien | 7 | ⏳ | Pruebas con CSV (2026-12-09): todo en una columna; luego DNI sin ceros y columnas angostas → se cambió a .xlsx (T-37). Tercera prueba: `nexum-prueba-excel-3.xlsx` en el Escritorio (datos inventados) |
+| M19 | Abrir en Excel un archivo exportado por el panel y confirmar que se ve bien | 7 | ✅ | Hecha el 2026-12-09: el .xlsx se ve bien (DNI con ceros, anchos, negrita, fechas, fórmula como texto). Los triángulos verdes del DNI son el aviso normal de Excel por "número guardado como texto" |
 
 ## Pasos detallados
 
