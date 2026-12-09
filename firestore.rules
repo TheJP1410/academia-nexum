@@ -1,12 +1,138 @@
 rules_version = '2';
 
-// NEXUM: reglas de Cloud Firestore.
-// Fase 1: se DENIEGA TODO. Cada colección se abre en su fase según
-// docs/04_reglas_de_seguridad.md, siempre con tests en tests/rules/.
+// NEXUM: reglas de Cloud Firestore (docs/04_reglas_de_seguridad.md).
+// Todo lo que no está listado aquí se DENIEGA. Cada colección se abre en su fase,
+// siempre con tests en tests/rules/.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    // ---------- Utilidades ----------
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.rol == 'admin';
+    }
+
+    // El mapa tiene todos los campos obligatorios y ninguno fuera de la lista.
+    function campos(m, obligatorios, opcionales) {
+      return m is map && m.keys().hasAll(obligatorios) && m.keys().hasOnly(obligatorios.concat(opcionales));
+    }
+
+    function str(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    function dni(v) {
+      return v is string && v.matches('^[0-9]{8}$');
+    }
+
+    function celular(v) {
+      return v is string && v.matches('^9[0-9]{8}$');
+    }
+
+    function correo(v) {
+      return str(v, 3, 254) && v.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$');
+    }
+
+    // ---------- Fase 4: formularios públicos ----------
+
+    // Solicitudes de matrícula: cualquiera crea una solicitud válida; solo el admin la ve.
+    function alumnoValido(a) {
+      return campos(a, ['nombres', 'apellidos', 'dni', 'fechaNacimiento', 'colegio', 'grado'], [])
+        && str(a.nombres, 1, 80) && str(a.apellidos, 1, 80) && dni(a.dni)
+        && a.fechaNacimiento is timestamp && a.fechaNacimiento < request.time
+        && str(a.colegio, 1, 120) && a.grado in ['4sec', '5sec', 'egresado'];
+    }
+
+    function apoderadoValido(a) {
+      return campos(a, ['nombre', 'parentesco', 'dni', 'celular', 'correo'], [])
+        && str(a.nombre, 1, 120) && a.parentesco in ['padre', 'madre', 'apoderado']
+        && dni(a.dni) && celular(a.celular) && correo(a.correo);
+    }
+
+    match /solicitudesMatricula/{id} {
+      allow create: if campos(request.resource.data,
+            ['alumno', 'apoderado', 'turno', 'universidadObjetivo', 'aceptaPrivacidad', 'versionPrivacidad', 'estado', 'creadoEn'], [])
+        && alumnoValido(request.resource.data.alumno)
+        && apoderadoValido(request.resource.data.apoderado)
+        && str(request.resource.data.turno, 1, 40)
+        && request.resource.data.universidadObjetivo in ['UNI', 'UNMSM', 'PUCP', 'UNAC', 'otra']
+        && request.resource.data.aceptaPrivacidad == true
+        && str(request.resource.data.versionPrivacidad, 1, 40)
+        && request.resource.data.estado == 'pendiente'
+        && request.resource.data.creadoEn == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Libro de Reclamaciones (T-06): el id es el código "AAAA-NNNNNN" y el número sale de
+    // contadores/reclamaciones, que se incrementa en +1 en la misma transacción.
+    function consumidorValido(c) {
+      return campos(c, ['nombres', 'tipoDoc', 'numeroDoc', 'telefono', 'correo'], ['domicilio'])
+        && str(c.nombres, 1, 120)
+        && ((c.tipoDoc == 'DNI' && dni(c.numeroDoc))
+          || (c.tipoDoc == 'CE' && c.numeroDoc is string && c.numeroDoc.matches('^[A-Za-z0-9]{6,12}$')))
+        && c.telefono is string && c.telefono.matches('^[0-9]{7,9}$')
+        && correo(c.correo)
+        && (!('domicilio' in c) || str(c.domicilio, 1, 200));
+    }
+
+    function reclamacionValida(d, codigo) {
+      return campos(d,
+            ['codigo', 'numero', 'creadoEn', 'consumidor', 'menorDeEdad', 'bienContratado', 'descripcionBien', 'tipo', 'detalle', 'pedido', 'estado'],
+            ['apoderado', 'montoReclamado'])
+        && d.codigo == codigo
+        && codigo.matches('^[0-9]{4}-[0-9]{6}$')
+        && int(codigo.split('-')[0]) == request.time.year()
+        && d.numero is int && int(codigo.split('-')[1]) == d.numero
+        && d.creadoEn == request.time
+        && consumidorValido(d.consumidor)
+        && d.menorDeEdad is bool
+        && (d.menorDeEdad == ('apoderado' in d))
+        && (!('apoderado' in d) || (campos(d.apoderado, ['nombres', 'numeroDoc'], [])
+              && str(d.apoderado.nombres, 1, 120) && dni(d.apoderado.numeroDoc)))
+        && d.bienContratado == 'servicio'
+        && str(d.descripcionBien, 1, 300)
+        && (!('montoReclamado' in d) || (d.montoReclamado is number && d.montoReclamado >= 0 && d.montoReclamado < 10000000))
+        && d.tipo in ['reclamo', 'queja']
+        && str(d.detalle, 1, 3000) && str(d.pedido, 1, 3000)
+        && d.estado == 'pendiente';
+    }
+
+    match /reclamaciones/{codigo} {
+      allow create: if reclamacionValida(request.resource.data, codigo)
+        && getAfter(/databases/$(database)/documents/contadores/reclamaciones).data.ultimo == request.resource.data.numero
+        && getAfter(/databases/$(database)/documents/contadores/reclamaciones).data.ultimoCodigo == codigo
+        && (exists(/databases/$(database)/documents/contadores/reclamaciones)
+              ? get(/databases/$(database)/documents/contadores/reclamaciones).data.ultimo + 1 == request.resource.data.numero
+              : request.resource.data.numero == 1);
+      allow read, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /contadores/reclamaciones {
+      // Solo contiene el último número; el formulario lo necesita para calcular el siguiente (T-23).
+      allow get: if true;
+      allow create: if campos(request.resource.data, ['ultimo', 'ultimoCodigo'], [])
+        && request.resource.data.ultimo == 1
+        && existsAfter(/databases/$(database)/documents/reclamaciones/$(request.resource.data.ultimoCodigo))
+        && getAfter(/databases/$(database)/documents/reclamaciones/$(request.resource.data.ultimoCodigo)).data.numero == 1;
+      allow update: if campos(request.resource.data, ['ultimo', 'ultimoCodigo'], [])
+        && request.resource.data.ultimo == resource.data.ultimo + 1
+        && existsAfter(/databases/$(database)/documents/reclamaciones/$(request.resource.data.ultimoCodigo))
+        && getAfter(/databases/$(database)/documents/reclamaciones/$(request.resource.data.ultimoCodigo)).data.numero == request.resource.data.ultimo;
+      allow delete: if false;
+    }
+
+    // Mensajes de contacto: cualquiera crea uno válido; solo el admin los ve.
+    match /mensajesContacto/{id} {
+      allow create: if campos(request.resource.data, ['nombre', 'correo', 'mensaje', 'creadoEn', 'atendido'], ['telefono'])
+        && str(request.resource.data.nombre, 1, 120)
+        && correo(request.resource.data.correo)
+        && (!('telefono' in request.resource.data) || celular(request.resource.data.telefono))
+        && str(request.resource.data.mensaje, 1, 2000)
+        && request.resource.data.creadoEn == request.time
+        && request.resource.data.atendido == false;
+      allow read, update, delete: if isAdmin();
     }
   }
 }
