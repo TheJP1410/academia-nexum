@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { Route } from 'react-router';
 import { Spinner } from '../../components/ui/Spinner';
 import { PublicLayout } from '../../layouts/PublicLayout';
@@ -8,10 +8,16 @@ import LandingPage from './LandingPage';
 import SilaboPage from './SilaboPage';
 import CronogramaPage from './CronogramaPage';
 import LegalPage from './LegalPage';
-import LibroReclamacionesPage from './LibroReclamacionesPage';
 import LoginPage from './LoginPage';
-import MatriculaPage from './MatriculaPage';
 import { politicaPrivacidad, terminosCondiciones } from '../../content/legal';
+
+// Los formularios (React Hook Form + Zod) se cargan solo al abrir su página.
+const MatriculaPage = lazy(() => import('./MatriculaPage'));
+const LibroReclamacionesPage = lazy(() => import('./LibroReclamacionesPage'));
+
+function Diferida({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<Spinner className="m-section-sm" />}>{children}</Suspense>;
+}
 
 // Catálogo de componentes: solo existe en desarrollo (en producción esta rama se elimina del build).
 const Catalogo = import.meta.env.DEV ? lazy(() => import('../dev/ComponentesPage')) : null;
@@ -27,18 +33,26 @@ export default function PublicZone() {
           cronograma: <CronogramaPage />,
           'politica-de-privacidad': <LegalPage key="privacidad" documento={politicaPrivacidad} />,
           'terminos-y-condiciones': <LegalPage key="terminos" documento={terminosCondiciones} />,
-          'libro-de-reclamaciones': <LibroReclamacionesPage />,
+          'libro-de-reclamaciones': (
+            <Diferida>
+              <LibroReclamacionesPage />
+            </Diferida>
+          ),
           login: <LoginPage />,
-          matricula: <MatriculaPage />,
+          matricula: (
+            <Diferida>
+              <MatriculaPage />
+            </Diferida>
+          ),
         }}
         extra={
           Catalogo && (
             <Route
               path="dev/componentes"
               element={
-                <Suspense fallback={<Spinner className="m-section-sm" />}>
+                <Diferida>
                   <Catalogo />
-                </Suspense>
+                </Diferida>
               }
             />
           )

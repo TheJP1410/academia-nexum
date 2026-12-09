@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { CuentaRegresiva } from '../../components/CuentaRegresiva';
-import { FormularioContacto } from '../../components/FormularioContacto';
 import { FondoFormulas, RedDeNodos } from '../../components/decor/Fondos';
 import { ButtonLink } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Icon } from '../../components/ui/Icon';
+import { Spinner } from '../../components/ui/Spinner';
 import { PendienteTag, Texto } from '../../components/ui/PendienteTag';
 import { cursos } from '../../content/cursos';
 import {
@@ -26,6 +26,11 @@ import { Accordion } from '../../components/ui/Accordion';
 import { useAncla } from '../../hooks/useAncla';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { cn } from '../../utils/cn';
+
+// El formulario de contacto (React Hook Form + Zod) se carga aparte para no pesar en la landing.
+const FormularioContacto = lazy(() =>
+  import('../../components/FormularioContacto').then((m) => ({ default: m.FormularioContacto })),
+);
 
 const CONTENEDOR = 'mx-auto max-w-contenido px-page-margin lg:px-10';
 
@@ -334,7 +339,9 @@ export default function LandingPage() {
             </dl>
           </Card>
           <Card>
-            <FormularioContacto />
+            <Suspense fallback={<Spinner />}>
+              <FormularioContacto />
+            </Suspense>
           </Card>
         </div>
       </Seccion>
