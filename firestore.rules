@@ -7,10 +7,29 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ---------- Utilidades ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function perfilExiste() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function perfil() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
     function isAdmin() {
-      return request.auth != null
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.rol == 'admin';
+      return perfilExiste() && perfil().rol == 'admin';
+    }
+
+    // Alumno con acceso vigente: activo == false bloquea la intranet (S-14).
+    function isAlumno() {
+      return perfilExiste() && perfil().rol == 'alumno' && perfil().activo == true;
+    }
+
+    function esDueno(uid) {
+      return signedIn() && request.auth.uid == uid;
     }
 
     // El mapa tiene todos los campos obligatorios y ninguno fuera de la lista.
@@ -32,6 +51,32 @@ service cloud.firestore {
 
     function correo(v) {
       return str(v, 3, 254) && v.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$');
+    }
+
+    // ---------- Fase 5: usuarios y roles ----------
+
+    // Perfil de acceso. Solo el admin escribe: así nadie cambia su propio rol ni su estado (S-07).
+    function usuarioValido(d, uid) {
+      return campos(d, ['rol', 'nombre', 'email', 'activo', 'creadoEn'], ['alumnoId'])
+        && d.rol in ['alumno', 'admin']
+        && str(d.nombre, 1, 120)
+        && correo(d.email)
+        && d.activo is bool
+        && d.creadoEn is timestamp
+        && (!('alumnoId' in d) || d.alumnoId == uid);
+    }
+
+    match /users/{uid} {
+      allow get: if esDueno(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin() && usuarioValido(request.resource.data, uid)
+        && request.resource.data.creadoEn == request.time;
+      // Un admin no se quita a sí mismo el rol ni se desactiva (evita quedarse sin administradores).
+      allow update: if isAdmin() && usuarioValido(request.resource.data, uid)
+        && request.resource.data.creadoEn == resource.data.creadoEn
+        && (uid != request.auth.uid
+              || (request.resource.data.rol == 'admin' && request.resource.data.activo == true));
+      allow delete: if isAdmin() && uid != request.auth.uid;
     }
 
     // ---------- Fase 4: formularios públicos ----------
