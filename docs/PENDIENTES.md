@@ -21,7 +21,7 @@ Al resolver uno: anotar la respuesta en `DECISIONES.md`, reemplazar el marcador 
 | PD-12 | Visibilidad del ranking | Q-12 | `/intranet/ranking`, dashboard | ✅ Nombre e inicial del apellido (Q-12) |
 | PD-13 | Login con Google sí/no | Q-13 | `/login` | ✅ No (solo correo y contraseña) |
 | PD-14 | Correos de administradores | Q-14 | M9 | 🔶 Primer admin creado (M9); faltan los demás correos |
-| PD-15 | Nombre del sitio en Hosting | Q-15 | Deploy, Open Graph, sitemap | ⏳ `academia-nexum` no disponible; elegir otro nombre |
+| PD-15 | Nombre del sitio en Hosting | Q-15 | Deploy, Open Graph, sitemap | ✅ `academianexum.web.app` (Q-15) |
 | PD-16 | Universidades a listar (¿UNALM, UNFV?) | Q-17 | Hero, matrícula | 🔶 UNI, UNMSM, UNALM, UNFV, UNAC, PUCP. Falta confirmar si se amplía |
 | PD-17 | Copia de la reclamación al correo del consumidor | Q-18 | Libro de Reclamaciones | ✅ No: constancia en pantalla (Q-18, T-25) |
 | PD-18 | Número esperado de alumnos (para el presupuesto de lecturas) | — | `03_modelo_de_datos.md` | ✅ Máximo unos 60 alumnos (muy por debajo del plan gratuito) |
