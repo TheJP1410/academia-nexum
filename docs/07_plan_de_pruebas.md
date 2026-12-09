@@ -84,10 +84,14 @@ Comando común en todas las fases: `npm run lint && npm run test && npm run buil
 Nota sobre el rendimiento en móvil: Lighthouse simula un celular lento. Antes la página se dibujaba con JavaScript y el texto principal tardaba ~5,7 s; ahora el HTML de la landing se genera al compilar (prerender) y aparece en 1,2 s. Prueba automática: `src/prerender.test.tsx` comprueba que React adopta ese HTML sin diferencias.
 
 ### Fase 9 · Despliegue
-- [ ] `npm run check:pendientes` pasa (si no, no se despliega).
-- [ ] En la URL `.web.app`: navegación, 3 formularios, login de admin y de un alumno de prueba real.
-- [ ] App Check muestra tráfico verificado antes de activar enforcement.
-- [ ] Cabeceras de seguridad presentes (`curl -I`).
+- [x] `npm run check:pendientes` pasa (2026-12-09).
+- [x] Publicado en https://academianexum.web.app (2026-12-09). Todas las rutas responden 200; `/` trae la landing prerenderizada y el resto usa `app.html`.
+- [x] Cabeceras de seguridad presentes (`curl -I`): `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`. `/assets/` con caché de 1 año y compresión Brotli; HTML sin caché.
+- [x] Lighthouse en el sitio publicado: 100 en las 4 categorías, en móvil y escritorio.
+- [x] El JavaScript publicado no contiene el token de depuración de App Check (T-41).
+- [x] reCAPTCHA Enterprise carga en el sitio publicado (dominio autorizado, M17).
+- [ ] Login de admin y de un alumno real, y un envío real de contacto, matrícula y reclamo en el sitio publicado (M21, lo hace el usuario).
+- [ ] App Check muestra tráfico verificado antes de activar enforcement (M21).
 
 ## 3. Datos de prueba (seed)
 

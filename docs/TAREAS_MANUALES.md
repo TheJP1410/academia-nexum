@@ -23,6 +23,7 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M17 | Agregar `academianexum.web.app` y `academianexum.firebaseapp.com` a los dominios permitidos de la clave reCAPTCHA Enterprise (Google Cloud → Seguridad → reCAPTCHA) | 9 | ✅ | Hecha el 2026-12-09 por el usuario: la consola confirmó «Se actualizó correctamente "NEXUM web"». Se comprobará en la Fase 9 con el sitio publicado (App Check con tráfico verificado) |
 | M18 | Cargar las cuentas de pago en Firestore (`configuracion/privada`) | 6 | ⏳ | Más fácil desde el panel: **Admin → Configuración → Datos de pago** (una vez desplegada la Fase 7). También desde la consola (pasos abajo). Los números no se guardan en el código ni en el repositorio (T-33) |
 | M20 | Revisar el uso de Firestore en la primera semana de clases (consola → Firestore Database → Uso) y avisar si las lecturas diarias pasan de 35 000 | 9 | ⏳ | Presupuesto en `03_modelo_de_datos.md`. En el plan gratuito no hay cobro: al llegar al límite, Firestore deja de responder hasta el día siguiente |
+| M21 | Probar el sitio publicado con datos reales y, después, activar App Check (enforcement) | 9 | ⏳ | Pasos abajo, en "M21 · Primera prueba en el sitio publicado" |
 | M19 | Abrir en Excel un archivo exportado por el panel y confirmar que se ve bien | 7 | ✅ | Hecha el 2026-12-09: el .xlsx se ve bien (DNI con ceros, anchos, negrita, fechas, fórmula como texto). Los triángulos verdes del DNI son el aviso normal de Excel por "número guardado como texto" |
 
 ## Pasos detallados
@@ -74,6 +75,14 @@ La clave se creó como **reCAPTCHA Enterprise** (M8), así que se edita en Googl
 6. En **Dominios**, agrega uno por uno: `academianexum.web.app` y `academianexum.firebaseapp.com`. No borres `localhost` si está.
 7. Clic en **Actualizar clave** (o **Guardar**).
 8. Avísame. No hace falta copiar nada: la clave sigue siendo la misma.
+
+### M21 · Primera prueba en el sitio publicado
+1. Abre https://academianexum.web.app desde tu celular y desde tu computadora. Revisa los textos.
+2. Entra a **Intranet** con tu cuenta de admin. Ve a **Configuración → Datos de pago** y carga las cuentas (M18).
+3. Desde el formulario de **Contacto** de la portada envía un mensaje de prueba (por ejemplo: "Prueba del sitio, ignorar"). Revisa que llegue en **Admin → Mensajes**; luego puedes borrarlo.
+4. Si quieres probar la matrícula completa: envía una solicitud con los datos de un alumno real que ya se vaya a matricular (no inventados), apruébala y revisa que le llegue el correo para crear su contraseña.
+5. Firebase Console → **App Check** → pestaña **APIs** → **Cloud Firestore**: debe mostrar solicitudes **verificadas**. Si tras 1 o 2 días casi todas son verificadas, haz clic en **Aplicar** (enforcement) para Cloud Firestore y luego para Authentication. Avísame antes de hacerlo.
+6. Dime qué viste en cada paso.
 
 ### M19 · Probar la exportación en Excel
 1. En el Escritorio, abre `nexum-prueba-excel-3.xlsx`.
