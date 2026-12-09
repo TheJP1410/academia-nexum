@@ -109,7 +109,7 @@ service cloud.firestore {
         && str(d.nombres, 1, 80) && str(d.apellidos, 1, 80) && dni(d.dni)
         && d.fechaNacimiento is timestamp && str(d.colegio, 1, 120)
         && d.grado in ['4sec', '5sec', 'egresado'] && str(d.universidadObjetivo, 1, 20) && str(d.turno, 1, 40)
-        && campos(d.apoderado, ['nombre', 'parentesco', 'dni', 'celular', 'correo'], [])
+        && apoderadoValido(d.apoderado)
         && d.estado in ['activo', 'retirado'] && d.uid == uid
         && str(d.cicloId, 1, 60) && str(d.solicitudId, 1, 60) && d.creadoEn is timestamp
         && opcional(d, 'correo', correo(d.correo));
@@ -163,7 +163,8 @@ service cloud.firestore {
         && campos(datos(), ['nombre', 'cursoSlug', 'formacion', 'publicado', 'autorizacionPublicacion'], ['fotoUrl'])
         && str(datos().nombre, 1, 120) && curso(datos().cursoSlug) && str(datos().formacion, 0, 1000)
         && datos().publicado is bool && datos().autorizacionPublicacion is bool
-        && (datos().publicado == false || datos().autorizacionPublicacion == true);
+        && (datos().publicado == false || datos().autorizacionPublicacion == true)
+        && opcional(datos(), 'fotoUrl', str(datos().fotoUrl, 9, 500) && datos().fotoUrl.matches('^https://.+'));
     }
 
     match /noticias/{id} {

@@ -9,6 +9,10 @@ import {
   addDoc,
   collection,
   deleteDoc,
+  getDoc,
+  getDocs,
+  query,
+  where,
   doc,
   serverTimestamp,
   setDoc,
@@ -144,6 +148,18 @@ describe('matrículas', () => {
   it('la ficha del alumno se valida (uid igual al id del documento)', async () => {
     await assertFails(setDoc(doc(como('admin'), 'alumnos/otro'), ficha('nuevo')));
     await assertFails(setDoc(doc(como('admin'), 'alumnos/nuevo'), { ...ficha('nuevo'), dni: '123' }));
+    // El apoderado también se valida: celular de 9 dígitos que empieza en 9, DNI y correo.
+    const apo = solicitud.apoderado;
+    await assertSucceeds(setDoc(doc(como('admin'), 'alumnos/nuevo'), ficha('nuevo')));
+    await assertFails(
+      setDoc(doc(como('admin'), 'alumnos/nuevo'), { ...ficha('nuevo'), apoderado: { ...apo, celular: '12345' } }),
+    );
+    await assertFails(
+      setDoc(doc(como('admin'), 'alumnos/nuevo'), { ...ficha('nuevo'), apoderado: { ...apo, dni: '1' } }),
+    );
+    await assertFails(
+      setDoc(doc(como('admin'), 'alumnos/nuevo'), { ...ficha('nuevo'), apoderado: { ...apo, parentesco: 'tio' } }),
+    );
   });
 });
 
@@ -190,6 +206,12 @@ describe('contenido validado', () => {
     const d = { nombre: 'Docente Demo', cursoSlug: 'algebra', formacion: '', autorizacionPublicacion: false };
     await assertSucceeds(setDoc(doc(como('admin'), 'docentes/d1'), { ...d, publicado: false }));
     await assertFails(setDoc(doc(como('admin'), 'docentes/d2'), { ...d, publicado: true }));
+    await assertSucceeds(
+      setDoc(doc(como('admin'), 'docentes/d3'), { ...d, publicado: false, fotoUrl: 'https://x.test/f.jpg' }),
+    );
+    await assertFails(
+      setDoc(doc(como('admin'), 'docentes/d4'), { ...d, publicado: false, fotoUrl: 'javascript:alert(1)' }),
+    );
   });
 
   it('banco: 5 alternativas y respuesta de 0 a 4', async () => {
@@ -255,5 +277,32 @@ describe('reclamaciones y mensajes', () => {
     const ref = doc(como('admin'), 'mensajesContacto/m1');
     await assertFails(updateDoc(ref, { atendido: true, mensaje: 'otro' }));
     await assertSucceeds(updateDoc(ref, { atendido: true }));
+  });
+});
+
+describe('contenido público', () => {
+  it('S-18: nadie fuera del admin lee un docente o una noticia sin publicar', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      const d = { nombre: 'D', cursoSlug: 'algebra', formacion: '' };
+      await setDoc(doc(db, 'docentes/pub'), { ...d, publicado: true, autorizacionPublicacion: true });
+      await setDoc(doc(db, 'docentes/oculto'), { ...d, publicado: false, autorizacionPublicacion: true });
+      await setDoc(doc(db, 'docentes/sinAut'), { ...d, publicado: true, autorizacionPublicacion: false });
+      const n = { titulo: 'T', resumen: 'R', contenido: 'C', fecha: ts() };
+      await setDoc(doc(db, 'noticias/pub'), { ...n, publicada: true });
+      await setDoc(doc(db, 'noticias/borrador'), { ...n, publicada: false });
+    });
+    const anon = env.unauthenticatedContext().firestore() as unknown as Firestore;
+    for (const db of [anon, como('a')]) {
+      await assertSucceeds(getDoc(doc(db, 'docentes/pub')));
+      await assertFails(getDoc(doc(db, 'docentes/oculto')));
+      await assertFails(getDoc(doc(db, 'docentes/sinAut')));
+      await assertSucceeds(getDoc(doc(db, 'noticias/pub')));
+      await assertFails(getDoc(doc(db, 'noticias/borrador')));
+      // Una consulta sin filtro incluiría borradores: se deniega.
+      await assertFails(getDocs(collection(db, 'noticias')));
+      await assertSucceeds(getDocs(query(collection(db, 'noticias'), where('publicada', '==', true))));
+    }
+    await assertSucceeds(getDoc(doc(como('admin'), 'noticias/borrador')));
   });
 });
