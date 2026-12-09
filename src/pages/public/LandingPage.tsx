@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { CuentaRegresiva } from '../../components/CuentaRegresiva';
+import { FormularioContacto } from '../../components/FormularioContacto';
 import { FondoFormulas, RedDeNodos } from '../../components/decor/Fondos';
 import { ButtonLink } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -332,12 +333,8 @@ export default function LandingPage() {
               ))}
             </dl>
           </Card>
-          <Card variante="glass" className="flex flex-col items-start gap-gutter-md">
-            <h3 className="font-headline text-headline-sm">¿Listo para empezar?</h3>
-            <p className="text-body-md text-muted-dark">Completa la solicitud de matrícula del {sitio.ciclo}.</p>
-            <ButtonLink to="/matricula" iconoFinal="arrow_forward">
-              Matricúlate
-            </ButtonLink>
+          <Card>
+            <FormularioContacto />
           </Card>
         </div>
       </Seccion>
