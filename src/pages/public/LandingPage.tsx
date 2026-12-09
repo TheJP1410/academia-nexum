@@ -5,7 +5,6 @@ import { ButtonLink } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Icon } from '../../components/ui/Icon';
-import { MathText } from '../../components/ui/MathText';
 import { PendienteTag, Texto } from '../../components/ui/PendienteTag';
 import { cursos } from '../../content/cursos';
 import {
@@ -76,6 +75,9 @@ function IconoCaja({ nombre }: { nombre: string }) {
   );
 }
 
+// Texto plano (sin KaTeX) para no cargar ~260 kB en la landing.
+const FORMULAS_HERO = ['(a + b)² = a² + 2ab + b²', 'sen²θ + cos²θ = 1', 'A = ½ · b · h', 'MCD · MCM = a · b'];
+
 /** Imagen del hero: composición local (sin imágenes de Stitch, PD-20). */
 function PizarraHero() {
   return (
@@ -84,12 +86,11 @@ function PizarraHero() {
       className="relative w-full max-w-[460px] overflow-hidden rounded-xl border border-gold/40 bg-emerald-glass/60 p-gutter-lg shadow-lg backdrop-blur-md"
     >
       <RedDeNodos className="opacity-60" />
-      <div className="relative flex flex-col gap-gutter-md text-on-emerald-deep">
-        <MathText bloque latex="(a+b)^2 = a^2 + 2ab + b^2" />
-        <MathText bloque latex="\sin^2\theta + \cos^2\theta = 1" />
-        <MathText bloque latex="A = \tfrac{1}{2}\, b \cdot h" />
-        <MathText bloque latex="\operatorname{MCD}(a,b)\cdot\operatorname{MCM}(a,b) = a\cdot b" />
-      </div>
+      <ul className="relative flex flex-col gap-gutter-md font-headline text-headline-sm text-on-emerald-deep">
+        {FORMULAS_HERO.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
     </div>
   );
 }
