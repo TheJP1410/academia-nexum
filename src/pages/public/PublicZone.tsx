@@ -8,12 +8,13 @@ import LandingPage from './LandingPage';
 import SilaboPage from './SilaboPage';
 import CronogramaPage from './CronogramaPage';
 import LegalPage from './LegalPage';
-import LoginPage from './LoginPage';
 import { politicaPrivacidad, terminosCondiciones } from '../../content/legal';
 
 // Los formularios (React Hook Form + Zod) se cargan solo al abrir su página.
 const MatriculaPage = lazy(() => import('./MatriculaPage'));
 const LibroReclamacionesPage = lazy(() => import('./LibroReclamacionesPage'));
+const LoginPage = lazy(() => import('./LoginPage'));
+const RecuperarContrasenaPage = lazy(() => import('./RecuperarContrasenaPage'));
 
 function Diferida({ children }: { children: ReactNode }) {
   return <Suspense fallback={<Spinner className="m-section-sm" />}>{children}</Suspense>;
@@ -38,7 +39,16 @@ export default function PublicZone() {
               <LibroReclamacionesPage />
             </Diferida>
           ),
-          login: <LoginPage />,
+          login: (
+            <Diferida>
+              <LoginPage />
+            </Diferida>
+          ),
+          'recuperar-contrasena': (
+            <Diferida>
+              <RecuperarContrasenaPage />
+            </Diferida>
+          ),
           matricula: (
             <Diferida>
               <MatriculaPage />
