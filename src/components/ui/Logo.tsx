@@ -10,25 +10,22 @@ interface Props {
 }
 
 /**
- * Logo PROVISIONAL (decisión C-09): wordmark "NEXUM" en serif +
- * tres nodos conectados en triángulo. Se reemplaza cuando exista el logo oficial (PD-19).
+ * Logo oficial (PD-19, variante C): versión compacta con π, Σ y la órbita + wordmark "NEXUM".
+ * El dibujo se recorta según el tamaño (docs/logo/README.md); el emblema completo está en <Emblema />.
  */
 export function Logo({ fondo = 'oscuro', subtitulo, tamano = 'md', className }: Props) {
-  const lado = tamano === 'sm' ? 28 : 32;
   const textoColor = fondo === 'oscuro' ? 'text-on-emerald-deep' : 'text-emerald-deep';
-  const nodoInterior = fondo === 'oscuro' ? '#0B3D2E' : '#F6F0E1';
   return (
     <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <svg width={lado} height={lado} viewBox="0 0 32 32" fill="none" aria-hidden="true" className="shrink-0">
-        <g stroke="#C9A45C" strokeWidth="1.75">
-          <line x1="16" y1="5" x2="6" y2="25" />
-          <line x1="16" y1="5" x2="26" y2="25" />
-          <line x1="6" y1="25" x2="26" y2="25" />
-        </g>
-        <circle cx="16" cy="5" r="3.2" fill="#2BB673" stroke="#C9A45C" strokeWidth="1.5" />
-        <circle cx="6" cy="25" r="3.2" fill={nodoInterior} stroke="#C9A45C" strokeWidth="1.5" />
-        <circle cx="26" cy="25" r="3.2" fill={nodoInterior} stroke="#C9A45C" strokeWidth="1.5" />
-      </svg>
+      <img
+        src="/brand/logo-menu-88.webp"
+        srcSet="/brand/logo-menu-88.webp 2x, /brand/logo-menu-132.webp 3x"
+        alt=""
+        aria-hidden="true"
+        width={tamano === 'sm' ? 72 : 90}
+        height={tamano === 'sm' ? 32 : 40}
+        className={cn('shrink-0 rounded-md', tamano === 'sm' ? 'h-8 w-[72px]' : 'h-10 w-[90px]')}
+      />
       <span className="flex flex-col">
         <span
           className={cn(
@@ -46,5 +43,21 @@ export function Logo({ fondo = 'oscuro', subtitulo, tamano = 'md', className }: 
         )}
       </span>
     </span>
+  );
+}
+
+/** Emblema completo (libro, π, Σ, órbita y cinta). Para el login y la portada. */
+export function Emblema({ ancho = 240, className }: { ancho?: number; className?: string }) {
+  return (
+    <img
+      src="/brand/emblema-480.webp"
+      srcSet="/brand/emblema-480.webp 480w, /brand/emblema-960.webp 960w"
+      sizes={`${ancho}px`}
+      alt="NEXUM"
+      width={ancho}
+      height={Math.round((ancho * 984) / 1496)}
+      className={cn('h-auto', className)}
+      style={{ width: ancho }}
+    />
   );
 }

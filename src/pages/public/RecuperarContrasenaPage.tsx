@@ -7,7 +7,7 @@ import { FondoFormulas, RedDeNodos } from '../../components/decor/Fondos';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
-import { Logo } from '../../components/ui/Logo';
+import { Emblema } from '../../components/ui/Logo';
 import { mensajesAcceso } from '../../content/acceso';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { esquemaRecuperar, type FormRecuperar } from '../../schemas/acceso';
@@ -39,7 +39,10 @@ export default function RecuperarContrasenaPage() {
       <FondoFormulas />
       <RedDeNodos className="opacity-40" />
       <div className="relative mx-auto flex max-w-md flex-col items-center gap-gutter-lg px-page-margin">
-        <Logo subtitulo="Intranet" />
+        <div className="flex flex-col items-center gap-1">
+          <Emblema ancho={240} />
+          <span className="font-label text-label-md text-gold">Intranet</span>
+        </div>
         <Card className="w-full" padding="lg">
           <h1 className="mb-gutter-sm font-headline text-headline-md">Recuperar contraseña</h1>
           {estado === 'enviado' ? (
