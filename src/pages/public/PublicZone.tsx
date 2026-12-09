@@ -4,6 +4,7 @@ import { Spinner } from '../../components/ui/Spinner';
 import { PublicLayout } from '../../layouts/PublicLayout';
 import { rutasPublicas } from '../../rutas';
 import { ZonaRutas } from '../ZonaRutas';
+import LandingPage from './LandingPage';
 
 // Catálogo de componentes: solo existe en desarrollo (en producción esta rama se elimina del build).
 const Catalogo = import.meta.env.DEV ? lazy(() => import('../dev/ComponentesPage')) : null;
@@ -13,6 +14,7 @@ export default function PublicZone() {
     <PublicLayout>
       <ZonaRutas
         rutas={rutasPublicas}
+        paginas={{ '': <LandingPage /> }}
         extra={
           Catalogo && (
             <Route
