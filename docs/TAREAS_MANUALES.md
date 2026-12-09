@@ -21,7 +21,7 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M15 | Hosting → crear el *site* con el nombre elegido | 9 | ✅ | Hecha el 2026-12-08 por Claude Code con la CLI: `academianexum.web.app` (Q-15) |
 | M16 | Aprobar la documentación de la Fase 0 | 0 | ✅ | Aprobada el 2026-12-08 |
 | M17 | Agregar `academianexum.web.app` y `academianexum.firebaseapp.com` a los dominios de la clave reCAPTCHA (google.com/recaptcha/admin → NEXUM web → Configuración) | 9 | ⏳ | Sin esto App Check fallará en el sitio publicado. Claude Code avisará y dará los pasos al inicio de la Fase 9, antes del despliegue |
-| M18 | Cargar las cuentas de pago en Firestore (`configuracion/privada`) | 6 | ⏳ | Se pueden cargar desde la consola (pasos abajo) o desde el panel admin en la Fase 7. Los números no se guardan en el código ni en el repositorio (T-33) |
+| M18 | Cargar las cuentas de pago en Firestore (`configuracion/privada`) | 6 | ⏳ | Más fácil desde el panel: **Admin → Configuración → Datos de pago** (una vez desplegada la Fase 7). También desde la consola (pasos abajo). Los números no se guardan en el código ni en el repositorio (T-33) |
 
 ## Pasos detallados
 

@@ -27,6 +27,7 @@ Al resolver uno: anotar la respuesta en `DECISIONES.md`, reemplazar el marcador 
 | PD-18 | Número esperado de alumnos (para el presupuesto de lecturas) | — | `03_modelo_de_datos.md` | ✅ Máximo unos 60 alumnos (muy por debajo del plan gratuito) |
 | PD-19 | Logo definitivo (hoy se usa el provisional) | — | Header, favicon, Open Graph | ✅ Logo del usuario recoloreado, variante C (T-28, `docs/logo/`) |
 | PD-20 | Imágenes reales (hero, docentes) | — | Landing | ⏳ (no bloquea: placeholders locales) |
+| PD-21 | Regla de calificación de simulacros y del ranking | Q-21 | `/admin/simulacros`, notas, ranking | 🔶 Se usa la propuesta T-35 (sin descuento por error) hasta que se confirme |
 
 ## 2. Textos a validar por el usuario (Q-16)
 
