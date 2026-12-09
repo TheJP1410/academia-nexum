@@ -20,7 +20,7 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M14 | Revisar los textos legales (privacidad, términos, Libro de Reclamaciones) con datos legales reales y, de preferencia, con un abogado o contador | 9 | ⏳ | Incluye los puntos legales de `PENDIENTES.md` §5 |
 | M15 | Hosting → crear el *site* con el nombre elegido | 9 | ✅ | Hecha el 2026-12-08 por Claude Code con la CLI: `academianexum.web.app` (Q-15) |
 | M16 | Aprobar la documentación de la Fase 0 | 0 | ✅ | Aprobada el 2026-12-08 |
-| M17 | Agregar `academianexum.web.app` y `academianexum.firebaseapp.com` a los dominios de la clave reCAPTCHA (google.com/recaptcha/admin → NEXUM web → Configuración) | 9 | ⏳ | Sin esto App Check fallará en el sitio publicado. Claude Code avisará y dará los pasos al inicio de la Fase 9, antes del despliegue |
+| M17 | Agregar `academianexum.web.app` y `academianexum.firebaseapp.com` a los dominios permitidos de la clave reCAPTCHA Enterprise (Google Cloud → Seguridad → reCAPTCHA) | 9 | ⏳ | Sin esto App Check fallará en el sitio publicado. Claude Code avisará y dará los pasos al inicio de la Fase 9, antes del despliegue |
 | M18 | Cargar las cuentas de pago en Firestore (`configuracion/privada`) | 6 | ⏳ | Más fácil desde el panel: **Admin → Configuración → Datos de pago** (una vez desplegada la Fase 7). También desde la consola (pasos abajo). Los números no se guardan en el código ni en el repositorio (T-33) |
 | M20 | Revisar el uso de Firestore en la primera semana de clases (consola → Firestore Database → Uso) y avisar si las lecturas diarias pasan de 35 000 | 9 | ⏳ | Presupuesto en `03_modelo_de_datos.md`. En el plan gratuito no hay cobro: al llegar al límite, Firestore deja de responder hasta el día siguiente |
 | M19 | Abrir en Excel un archivo exportado por el panel y confirmar que se ve bien | 7 | ✅ | Hecha el 2026-12-09: el .xlsx se ve bien (DNI con ceros, anchos, negrita, fechas, fórmula como texto). Los triángulos verdes del DNI son el aviso normal de Excel por "número guardado como texto" |
@@ -63,6 +63,17 @@ Parte C (la haremos juntos cuando la app esté conectada): registrar el token de
 4. En **Contenido** → el video → **Mostrar más**: deja marcado **Permitir inserción**.
 5. Copia el enlace (`https://youtu.be/…`).
 6. Panel admin → **Clases → Grabadas → Agregar clase grabada**: curso, semana, título, fecha, pega el enlace y guarda.
+
+### M17 · Dominios de la clave reCAPTCHA
+La clave se creó como **reCAPTCHA Enterprise** (M8), así que se edita en Google Cloud, no en google.com/recaptcha/admin.
+1. Entra a https://console.cloud.google.com con tu cuenta de Google (la misma de Firebase).
+2. Arriba, en el selector de proyecto, elige **academia-nexum** (ID `academia-nexum-789c1`).
+3. En el buscador de arriba escribe **reCAPTCHA** y abre **Security → reCAPTCHA** (o "Seguridad → reCAPTCHA").
+4. En la lista de claves, abre la clave web de NEXUM (la que tiene el tipo **Sitio web**).
+5. Clic en **Editar clave** (ícono de lápiz).
+6. En **Dominios**, agrega uno por uno: `academianexum.web.app` y `academianexum.firebaseapp.com`. No borres `localhost` si está.
+7. Clic en **Actualizar clave** (o **Guardar**).
+8. Avísame. No hace falta copiar nada: la clave sigue siendo la misma.
 
 ### M19 · Probar la exportación en Excel
 1. En el Escritorio, abre `nexum-prueba-excel-3.xlsx`.

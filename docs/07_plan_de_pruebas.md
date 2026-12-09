@@ -76,12 +76,12 @@ Comando común en todas las fases: `npm run lint && npm run test && npm run buil
 - [x] Suite completa de reglas S-01 a S-20 en verde (66 pruebas).
 - [x] Revisión línea por línea de `firestore.rules` contra la matriz de `04_reglas_de_seguridad.md` (cambios en §7 de ese documento).
 - [x] Índices en `firestore.indexes.json`: no hacen falta (todas las consultas son de un campo o tienen `limit`; T-30).
-- [ ] Lighthouse ≥ 90 en la landing. Escritorio: rendimiento 95, accesibilidad 100, buenas prácticas 100, SEO 100. **Móvil: rendimiento 51–60** (accesibilidad, buenas prácticas y SEO en 100). Ver la nota de abajo.
+- [x] Lighthouse ≥ 90 en la landing: **100 en las 4 categorías, en móvil y escritorio**, tras el prerender (PD-22, T-39). Antes: móvil 51–60 en rendimiento.
 - [x] Accesibilidad 100 en las páginas públicas (landing, matrícula, cronograma, sílabo, reclamaciones, privacidad, login, recuperar contraseña). Sin desborde horizontal a 390, 768 y 1440 px.
 - [x] Contraste revisado (tabla de `06_guia_de_estilo.md` §1; `primary` oscurecido, T-38).
 - [x] Estimación de lecturas/escrituras por día vs. límites Spark (`03_modelo_de_datos.md`).
 
-Nota sobre el rendimiento en móvil: Lighthouse simula un celular lento (CPU 4 veces más lenta y red 4G lenta). La página se dibuja con JavaScript (React) y el texto principal aparece cuando ese código termina de ejecutarse (LCP ~5.7 s). Se corrigió el salto de diseño (CLS 0.13 → 0.02) y se quitaron 733 KB de fuente. Para llegar a 90 haría falta generar el HTML de la landing al compilar (prerender). Queda como decisión del usuario (PD-22).
+Nota sobre el rendimiento en móvil: Lighthouse simula un celular lento. Antes la página se dibujaba con JavaScript y el texto principal tardaba ~5,7 s; ahora el HTML de la landing se genera al compilar (prerender) y aparece en 1,2 s. Prueba automática: `src/prerender.test.tsx` comprueba que React adopta ese HTML sin diferencias.
 
 ### Fase 9 · Despliegue
 - [ ] `npm run check:pendientes` pasa (si no, no se despliega).
