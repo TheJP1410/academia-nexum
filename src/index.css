@@ -13,7 +13,15 @@
 @import '@fontsource/jetbrains-mono/latin-500.css';
 @import '@fontsource/jetbrains-mono/latin-700.css';
 /* Íconos. Pesa ~760 KB: en la Fase 8 se evaluará un subconjunto con solo los íconos usados. */
-@import '@fontsource-variable/material-symbols-outlined/wght.css';
+/* Íconos: fuente recortada a los que usa la app (scripts/subset-iconos.py, Fase 8). */
+@font-face {
+  font-family: 'Material Symbols Outlined Variable';
+  font-style: normal;
+  font-weight: 400;
+  /* block: evita que se vea el nombre del ícono como texto mientras carga (pesa ~11 KB). */
+  font-display: block;
+  src: url('./assets/fonts/material-symbols-nexum.woff2') format('woff2');
+}
 
 @layer base {
   html {
