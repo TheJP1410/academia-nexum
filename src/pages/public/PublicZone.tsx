@@ -7,6 +7,8 @@ import { ZonaRutas } from '../ZonaRutas';
 import LandingPage from './LandingPage';
 import SilaboPage from './SilaboPage';
 import CronogramaPage from './CronogramaPage';
+import LegalPage from './LegalPage';
+import { politicaPrivacidad, terminosCondiciones } from '../../content/legal';
 
 // Catálogo de componentes: solo existe en desarrollo (en producción esta rama se elimina del build).
 const Catalogo = import.meta.env.DEV ? lazy(() => import('../dev/ComponentesPage')) : null;
@@ -16,7 +18,13 @@ export default function PublicZone() {
     <PublicLayout>
       <ZonaRutas
         rutas={rutasPublicas}
-        paginas={{ '': <LandingPage />, 'cursos/:slug': <SilaboPage />, cronograma: <CronogramaPage /> }}
+        paginas={{
+          '': <LandingPage />,
+          'cursos/:slug': <SilaboPage />,
+          cronograma: <CronogramaPage />,
+          'politica-de-privacidad': <LegalPage key="privacidad" documento={politicaPrivacidad} />,
+          'terminos-y-condiciones': <LegalPage key="terminos" documento={terminosCondiciones} />,
+        }}
         extra={
           Catalogo && (
             <Route
