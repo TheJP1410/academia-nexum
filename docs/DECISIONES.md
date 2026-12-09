@@ -47,6 +47,10 @@ Estados posibles: **Confirmada** (la tomó el usuario o está en "Datos confirma
 | T-08 | 2026-12-08 | La ubicación propuesta de Firestore es `southamerica-west1` (Santiago) | La más cercana a Perú; no se puede cambiar después (M6) | Confirmada (2026-12-08, Fase 0 aprobada) |
 | T-09 | 2026-12-08 | Las rutas protegidas se cargan con lazy loading por zona (pública, alumno, admin) | Rendimiento y menos transferencia de Hosting | Confirmada (2026-12-08, Fase 0 aprobada) |
 | T-10 | 2026-12-08 | Las listas de universidades usan: UNI, UNMSM, PUCP, UNAC + "Otra / Aún por definir". UNALM y UNFV (que agregó el prototipo) solo se incluyen si el usuario lo confirma | R2: el documento maestro solo nombra UNI, San Marcos, PUCP y Callao ("etc.") | Confirmada (2026-12-08); UNALM/UNFV según Q-17 |
+| T-11 | 2026-12-08 | **No se usa Google Analytics** aunque la consola lo generó (`measurementId`). No se llama a `getAnalytics` | Recoge datos de navegación y usa cookies; el sitio trata datos de menores y Analytics no está entre los servicios permitidos (R5/R6). Si se quiere medir visitas, se decidirá aparte | Propuesta (Fase 1) |
+| T-12 | 2026-12-08 | Versiones base: Vite 8, React 19, React Router 8, Tailwind 4 (con `tailwind.config.ts` cargado por `@config`), TypeScript 6, Firebase SDK 13, Vitest 5, ESLint 10 | Últimas estables al crear el proyecto. TypeScript queda en 6 porque `typescript-eslint` aún no soporta la 7 | Propuesta (Fase 1) |
+| T-13 | 2026-12-08 | El code splitting por zona se hace con `React.lazy` + `<Routes>` dentro de cada zona (`/intranet/*`, `/admin/*`, `/*`) | Cada zona es un chunk independiente y la 404 funciona dentro de cada zona | Propuesta (Fase 1) |
+| T-14 | 2026-12-08 | Fuentes: solo subconjunto `latin` (cubre el español). Material Symbols (~760 KB) se revisará en la Fase 8 (subconjunto con los íconos usados o SVG) | Rendimiento y límite de transferencia de Hosting | Propuesta (Fase 1) |
 
 ## 4. Decisiones pendientes (preguntas al usuario)
 

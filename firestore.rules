@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// NEXUM: reglas de Cloud Firestore.
+// Fase 1: se DENIEGA TODO. Cada colección se abre en su fase según
+// docs/04_reglas_de_seguridad.md, siempre con tests en tests/rules/.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
