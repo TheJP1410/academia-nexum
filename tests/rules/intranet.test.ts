@@ -54,6 +54,8 @@ beforeEach(async () => {
     await poner('alumnos/a', { nombres: 'Alumno', apellidos: 'Demo A' });
     await poner('alumnos/b', { nombres: 'Alumno', apellidos: 'Demo B' });
     await poner('cursos/algebra', { nombre: 'Álgebra' });
+    await poner('configuracion/general', { cicloActivoId: 'demo' });
+    await poner('configuracion/privada', { cuentas: [{ etiqueta: 'Demo', valor: '000' }] });
     await poner('clases/c1', { cursoSlug: 'algebra', youtubeId: 'aaaaaaaaaaa' });
     await poner('notas/na', { alumnoId: 'a', nota: 15 });
     await poner('notas/nb', { alumnoId: 'b', nota: 12 });
@@ -132,6 +134,15 @@ describe('contenido de la intranet', () => {
     await assertSucceeds(getDocs(collection(como('a'), 'clases')));
     await assertFails(getDocs(collection(como('inactivo'), 'clases')));
     await assertFails(getDocs(collection(anonimo(), 'clases')));
+  });
+
+  it('configuracion/privada (cuentas de pago): solo alumno activo y admin', async () => {
+    await assertSucceeds(getDoc(doc(anonimo(), 'configuracion/general')));
+    await assertFails(getDoc(doc(anonimo(), 'configuracion/privada')));
+    await assertFails(getDoc(doc(como('inactivo'), 'configuracion/privada')));
+    await assertSucceeds(getDoc(doc(como('a'), 'configuracion/privada')));
+    await assertSucceeds(getDoc(doc(como('admin'), 'configuracion/privada')));
+    await assertFails(setDoc(doc(como('a'), 'configuracion/privada'), { cuentas: [] }));
   });
 
   it('los cursos son públicos', async () => {

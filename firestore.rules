@@ -89,7 +89,10 @@ service cloud.firestore {
     }
 
     // Contenido público del sitio.
-    match /configuracion/{doc} { allow read: if true; }
+    // configuracion/privada (cuentas de pago, Q-03): solo alumnos activos y admin. El resto es público.
+    match /configuracion/{doc} {
+      allow read: if doc != 'privada' || isAlumno() || isAdmin();
+    }
     match /ciclos/{id} { allow read: if true; }
     match /cursos/{slug} { allow read: if true; }
     match /eventosCronograma/{id} { allow read: if true; }
