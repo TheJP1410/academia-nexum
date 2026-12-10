@@ -120,27 +120,80 @@ export const horarios: {
   plataforma: 'Google Meet. El enlace de cada clase se comparte en la intranet.',
 };
 
-/** Q-08 (respondida el 2026-12-09): los 4 docentes autorizaron publicar nombre, curso y formación. Sin fotos. */
-export const docentes: Dato<{ nombre: string; curso: string; formacion: string }[]> = [
+export interface Docente {
+  nombre: string;
+  curso: string;
+  formacion: string;
+  /** Párrafos de presentación, en primera persona. */
+  presentacion: string[];
+  /** Frase final de la tarjeta. */
+  cierre: string;
+}
+
+/**
+ * Q-08 (respondida el 2026-12-09): los 4 docentes autorizaron publicar nombre, curso y formación. Sin fotos.
+ * Presentaciones (2026-12-09): las de Percy y Aldair las entregó el usuario; en la de Aldair la línea que decía
+ * "Trigonometría" se adaptó a Geometría. Las de Jean Paul y Jose Luis las redactó Claude Code a pedido del usuario,
+ * con el mismo modelo (T-42).
+ */
+export const docentes: Dato<Docente[]> = [
   {
     nombre: 'Jean Paul Beltran Mendoza',
     curso: 'Álgebra',
     formacion: 'Estudiante de Ingeniería de Software en la UNI',
+    presentacion: [
+      '¡Hola! Soy estudiante de Ingeniería de Software en la UNI (sí, sobreviví al examen de admisión y ahora quiero ayudarte a ti a sobrevivir a las matemáticas).',
+      'Sé que el Álgebra puede parecer un idioma extraterrestre lleno de letras, exponentes y polinomios que no terminan nunca, pero mi misión es demostrarte que en realidad es súper fácil si te la explican en tu mismo idioma.',
+    ],
+    cierre: '¡Matricúlate y hagamos que Álgebra sea el curso en el que más te luces!',
   },
   {
     nombre: 'Jose Luis Canchanya Ramos',
     curso: 'Aritmética',
     formacion: 'Estudiante de Ingeniería de Software en la UNI',
+    presentacion: [
+      '¡Hola! Soy estudiante de Ingeniería de Software en la UNI (sí, sobreviví al examen de admisión y ahora quiero ayudarte a ti a sobrevivir a las matemáticas).',
+      'Sé que la Aritmética puede parecer un idioma extraterrestre lleno de fracciones, porcentajes y problemas que no sabes por dónde empezar, pero mi misión es demostrarte que en realidad es súper fácil si te la explican en tu mismo idioma.',
+    ],
+    cierre: '¡Matricúlate y hagamos que Aritmética sea el curso en el que más te luces!',
   },
   {
     nombre: 'Aldair Samir Piñas Camarena',
     curso: 'Geometría',
     formacion: 'Estudiante de Ingeniería de Software en la UNI',
+    presentacion: [
+      '¡Hola! Soy estudiante de Ingeniería de Software en la UNI (sí, sobreviví al examen de admisión y ahora quiero ayudarte a ti a sobrevivir a las matemáticas).',
+      'Sé que la Geometría puede parecer un idioma extraterrestre lleno de ángulos, triángulos y teoremas interminables, pero mi misión es demostrarte que en realidad es súper fácil si te la explican en tu mismo idioma.',
+    ],
+    cierre: '¡Matricúlate y hagamos que Geometría sea el curso en el que más te luces!',
   },
   {
     nombre: 'Percy Saul Mendoza Oscanoa',
     curso: 'Trigonometría',
     formacion: 'Estudiante de Ingeniería de Software en la UNI',
+    presentacion: [
+      '¡Hola! Soy estudiante de Ingeniería de Software en la UNI (sí, sobreviví al examen de admisión y ahora quiero ayudarte a ti a sobrevivir a las matemáticas).',
+      'Sé que la Trigonometría puede parecer un idioma extraterrestre lleno de senos, cosenos y fórmulas interminables, pero mi misión es demostrarte que en realidad es súper fácil si te la explican en tu mismo idioma.',
+    ],
+    cierre: '¡Matricúlate y hagamos que Trigonometría sea el curso en el que más te luces!',
+  },
+];
+
+/** "¿Por qué llevar clases conmigo?": los 3 puntos que comparten las presentaciones de los docentes. */
+export const porQueConDocente: { titulo: string; texto: string }[] = [
+  {
+    titulo: 'Hackeamos las fórmulas',
+    texto:
+      'En la UNI aprendí los trucos más rápidos para resolver ejercicios sin complicarnos la vida. Aquí no vas a memorizar como robot; vas a entender de dónde sale todo.',
+  },
+  {
+    titulo: 'Cero roche para preguntar',
+    texto: 'Si no entiendes algo, lo explicamos de otra forma las veces que haga falta.',
+  },
+  {
+    titulo: 'A tu ritmo',
+    texto:
+      'Ya sea que quieras salvar el bimestre, subir tus notas o ir calentando motores para la universidad, armamos el plan según lo que tú necesites.',
   },
 ];
 

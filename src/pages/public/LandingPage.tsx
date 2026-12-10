@@ -18,6 +18,7 @@ import {
   nosotros,
   pagos,
   perfiles,
+  porQueConDocente,
   preguntasFrecuentes,
   universidades,
 } from '../../content/landing';
@@ -276,13 +277,31 @@ export default function LandingPage() {
             <PendienteTag pendiente={docentes} />
           </Card>
         ) : (
-          <ul className="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
             {docentes.map((d) => (
               <li key={d.nombre}>
-                <Card className="h-full">
-                  <h3 className="font-title text-title-lg">{d.nombre}</h3>
-                  <p className="text-label-md text-primary">{d.curso}</p>
-                  <p className="mt-gutter-sm text-body-sm text-muted-light">{d.formacion}</p>
+                <Card className="flex h-full flex-col gap-gutter-sm">
+                  <div>
+                    <h3 className="font-title text-title-lg">{d.nombre}</h3>
+                    <p className="text-label-md text-primary">
+                      {d.curso} · {d.formacion}
+                    </p>
+                  </div>
+                  {d.presentacion.map((p) => (
+                    <p key={p} className="text-body-sm">
+                      {p}
+                    </p>
+                  ))}
+                  <p className="font-label text-label-md">¿Por qué llevar clases conmigo?</p>
+                  <ol className="flex list-decimal flex-col gap-2 pl-5 text-body-sm">
+                    {porQueConDocente.map((r) => (
+                      <li key={r.titulo}>
+                        <strong className="font-semibold">{r.titulo}:</strong>{' '}
+                        <span className="text-muted-light">{r.texto}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="mt-auto pt-gutter-sm font-semibold text-primary">{d.cierre}</p>
                 </Card>
               </li>
             ))}
