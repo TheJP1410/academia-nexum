@@ -79,13 +79,16 @@ describe('solicitudesMatricula', () => {
     await assertSucceeds(addDoc(collection(anonimo(), 'solicitudesMatricula'), solicitud()));
   });
 
-  it('S-02b: acepta los grados de 1.º de secundaria a universitario y rechaza uno desconocido', async () => {
+  it('S-02b: acepta los grados de 1.º de secundaria a universitario y "Aún no lo decido"; rechaza un grado desconocido', async () => {
     const s = solicitud();
     for (const grado of ['1sec', '3sec', 'egresado', 'universitario']) {
       await assertSucceeds(
         addDoc(collection(anonimo(), 'solicitudesMatricula'), { ...s, alumno: { ...(s.alumno as object), grado } }),
       );
     }
+    await assertSucceeds(
+      addDoc(collection(anonimo(), 'solicitudesMatricula'), { ...s, universidadObjetivo: 'indeciso' }),
+    );
     await assertFails(
       addDoc(collection(anonimo(), 'solicitudesMatricula'), {
         ...s,

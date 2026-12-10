@@ -6,7 +6,7 @@ export const GRADOS = ['1sec', '2sec', '3sec', '4sec', '5sec', 'egresado', 'univ
 export type Grado = (typeof GRADOS)[number];
 export const PARENTESCOS = ['padre', 'madre', 'apoderado'] as const;
 /** T-10 */
-export const UNIVERSIDADES = ['UNI', 'UNMSM', 'UNALM', 'UNFV', 'UNAC', 'PUCP', 'otra'] as const;
+export const UNIVERSIDADES = ['UNI', 'UNMSM', 'UNALM', 'UNFV', 'UNAC', 'PUCP', 'otra', 'indeciso'] as const;
 
 export const pasoAlumno = z.object({
   nombres: texto(80, 'El nombre'),

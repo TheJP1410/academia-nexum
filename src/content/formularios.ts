@@ -26,7 +26,8 @@ export const opcionesUniversidad: OpcionSelect[] = [
   { valor: 'UNFV', etiqueta: 'UNFV (Federico Villarreal)' },
   { valor: 'UNAC', etiqueta: 'UNAC (Callao)' },
   { valor: 'PUCP', etiqueta: 'PUCP' },
-  { valor: 'otra', etiqueta: 'Otra / Aún por definir' },
+  { valor: 'otra', etiqueta: 'Otra universidad' },
+  { valor: 'indeciso', etiqueta: 'Aún no lo decido' },
 ];
 
 /** Q-06: hay un solo turno (mañana), así que la solicitud lo guarda sin preguntarlo. */

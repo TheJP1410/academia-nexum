@@ -334,7 +334,7 @@ service cloud.firestore {
         && alumnoValido(request.resource.data.alumno)
         && apoderadoValido(request.resource.data.apoderado)
         && str(request.resource.data.turno, 1, 40)
-        && request.resource.data.universidadObjetivo in ['UNI', 'UNMSM', 'UNALM', 'UNFV', 'UNAC', 'PUCP', 'otra']
+        && request.resource.data.universidadObjetivo in ['UNI', 'UNMSM', 'UNALM', 'UNFV', 'UNAC', 'PUCP', 'otra', 'indeciso']
         && request.resource.data.aceptaPrivacidad == true
         && str(request.resource.data.versionPrivacidad, 1, 40)
         && request.resource.data.estado == 'pendiente'
