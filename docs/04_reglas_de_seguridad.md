@@ -66,7 +66,7 @@ Leyenda: ✅ permitido · ❌ denegado · ⚠️ permitido con condiciones (ver 
 - `aceptaPrivacidad == true`, `estado == 'pendiente'`, `creadoEn == request.time`.
 - Sin `revisadoPor`, `revisadoEn`, `motivoRechazo`.
 - `dni(alumno.dni)`, `dni(apoderado.dni)`, `celular(apoderado.celular)`, `correo(apoderado.correo)`, longitudes con `str()`.
-- `alumno.fechaNacimiento is timestamp`, `grado in ['4sec','5sec','egresado']`.
+- `alumno.fechaNacimiento is timestamp`, `grado in ['1sec','2sec','3sec','4sec','5sec','egresado','universitario']`.
 - Tamaño total limitado por las longitudes (evita documentos gigantes).
 - `read, update, delete`: `isAdmin()`.
 

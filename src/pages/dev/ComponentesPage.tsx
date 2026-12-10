@@ -158,7 +158,7 @@ export default function ComponentesPage() {
             opciones={[
               { valor: '4sec', etiqueta: '4.º de secundaria' },
               { valor: '5sec', etiqueta: '5.º de secundaria' },
-              { valor: 'egresado', etiqueta: 'Egresado' },
+              { valor: 'egresado', etiqueta: 'Ya terminé el colegio' },
             ]}
           />
           <Input etiqueta="Fecha" type="date" ayuda="Formato dd/mm/aaaa" />

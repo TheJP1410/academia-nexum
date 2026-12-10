@@ -1,7 +1,9 @@
 import { z } from 'zod';
 import { aceptacion, celular, correo, dni, fechaPasada, texto } from './comunes';
 
-export const GRADOS = ['4sec', '5sec', 'egresado'] as const;
+/** 1.º a 5.º de secundaria, quienes ya terminaron el colegio y universitarios (2026-12-09, C-06). */
+export const GRADOS = ['1sec', '2sec', '3sec', '4sec', '5sec', 'egresado', 'universitario'] as const;
+export type Grado = (typeof GRADOS)[number];
 export const PARENTESCOS = ['padre', 'madre', 'apoderado'] as const;
 /** T-10 */
 export const UNIVERSIDADES = ['UNI', 'UNMSM', 'UNALM', 'UNFV', 'UNAC', 'PUCP', 'otra'] as const;

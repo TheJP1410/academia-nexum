@@ -43,7 +43,7 @@ Si algo requiere que el usuario actúe (consola de Firebase, iniciar sesión, in
 | Ciclo actual | **Verano NEXUM** (año 2027) |
 | Cursos | **Álgebra, Aritmética, Geometría, Trigonometría** |
 | Objetivo del ciclo | Dar base en estos cursos a quienes van a entrar a un **ciclo preuniversitario** para postular a cualquier universidad (UNI, San Marcos, PUCP, Callao, etc.) |
-| Público | Escolares (4.º y 5.º de secundaria), egresados, alumnos con vacíos en matemáticas o que quieren adelantarse *(propuesta aceptada; el usuario puede ajustar)* |
+| Público | Escolares de 1.º a 5.º de secundaria, quienes ya terminaron el colegio y universitarios que buscan base *(ajustado por el usuario el 2026-12-09, C-06)* |
 | Medios de pago | Se acepta **cualquier medio de pago**; en la web pública se muestra solo de forma informativa |
 | Precios | **NO se muestran en la web pública** |
 | Logo | **No existe aún.** Usar el provisional: wordmark "NEXUM" en serif + ícono de nodos conectados en triángulo |

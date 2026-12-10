@@ -29,12 +29,12 @@ export const universidades: { sigla: string; nombre?: string }[] = [
   { sigla: 'PUCP' },
 ];
 
-/** C-06 */
+/** C-06 (ajustado el 2026-12-09): de 1.º a 5.º de secundaria, quienes ya terminaron el colegio y universitarios. */
 export const perfiles: { titulo: string; icono: string }[] = [
-  { titulo: 'Escolares de 4.º y 5.º de secundaria', icono: 'school' },
-  { titulo: 'Egresados', icono: 'trending_up' },
-  { titulo: 'Alumnos con vacíos en matemáticas', icono: 'construction' },
-  { titulo: 'Alumnos que quieren adelantarse', icono: 'rocket_launch' },
+  { titulo: 'Escolares de 1.º a 5.º de secundaria', icono: 'school' },
+  { titulo: 'Si ya terminaste el colegio y buscas una base antes de la pre', icono: 'trending_up' },
+  { titulo: 'Universitarios que quieren reforzar antes de sus ciclos', icono: 'construction' },
+  { titulo: 'Alumnos con vacíos o que quieren adelantarse', icono: 'rocket_launch' },
 ];
 
 export const nosotros: { mision: Dato<string>; vision: Dato<string>; porQue: { titulo: string; texto: string }[] } = {
@@ -235,7 +235,7 @@ export const preguntasFrecuentes: Dato<{ pregunta: string; respuesta: string }[]
   {
     pregunta: '¿Para quién es el ciclo?',
     respuesta:
-      'Para escolares de 4.º y 5.º de secundaria, egresados, alumnos con vacíos en matemáticas y alumnos que quieren adelantarse antes de entrar a un ciclo preuniversitario (UNI, San Marcos, PUCP, Callao y otras).',
+      'Para escolares de 1.º a 5.º de secundaria, para quienes ya terminaron el colegio y buscan una base antes de la pre, y para universitarios que quieren reforzar matemáticas antes de sus ciclos. Cada tema se trabaja por niveles (básico, intermedio y avanzado), así que avanzas según tu grado, tengas vacíos o quieras adelantarte.',
   },
   {
     pregunta: '¿Cómo me matriculo?',

@@ -1,3 +1,4 @@
+import type { Grado } from '../schemas/matricula';
 import { contrasenaTemporal } from './utiles';
 import { fs } from './datos';
 
@@ -10,7 +11,7 @@ export interface Solicitud {
     dni: string;
     fechaNacimiento: Date;
     colegio: string;
-    grado: '4sec' | '5sec' | 'egresado';
+    grado: Grado;
     correo?: string;
   };
   apoderado: { nombre: string; parentesco: string; dni: string; celular: string; correo: string };

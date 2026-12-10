@@ -1,3 +1,4 @@
+import type { Grado } from '../../schemas/matricula';
 import { useState } from 'react';
 import { guardarEnLote, listar } from '../../admin/datos';
 import { enviarCorreoContrasena } from '../../admin/matriculas';
@@ -19,7 +20,7 @@ export interface Alumno {
   dni: string;
   fechaNacimiento: Date;
   colegio: string;
-  grado: '4sec' | '5sec' | 'egresado';
+  grado: Grado;
   correo?: string;
   universidadObjetivo: string;
   turno: string;

@@ -108,7 +108,7 @@ service cloud.firestore {
             'turno', 'apoderado', 'estado', 'uid', 'cicloId', 'solicitudId', 'creadoEn'], ['correo'])
         && str(d.nombres, 1, 80) && str(d.apellidos, 1, 80) && dni(d.dni)
         && d.fechaNacimiento is timestamp && str(d.colegio, 1, 120)
-        && d.grado in ['4sec', '5sec', 'egresado'] && str(d.universidadObjetivo, 1, 20) && str(d.turno, 1, 40)
+        && d.grado in ['1sec', '2sec', '3sec', '4sec', '5sec', 'egresado', 'universitario'] && str(d.universidadObjetivo, 1, 20) && str(d.turno, 1, 40)
         && apoderadoValido(d.apoderado)
         && d.estado in ['activo', 'retirado'] && d.uid == uid
         && str(d.cicloId, 1, 60) && str(d.solicitudId, 1, 60) && d.creadoEn is timestamp
@@ -319,7 +319,7 @@ service cloud.firestore {
         && opcional(a, 'correo', correo(a.correo))
         && str(a.nombres, 1, 80) && str(a.apellidos, 1, 80) && dni(a.dni)
         && a.fechaNacimiento is timestamp && a.fechaNacimiento < request.time
-        && str(a.colegio, 1, 120) && a.grado in ['4sec', '5sec', 'egresado'];
+        && str(a.colegio, 1, 120) && a.grado in ['1sec', '2sec', '3sec', '4sec', '5sec', 'egresado', 'universitario'];
     }
 
     function apoderadoValido(a) {

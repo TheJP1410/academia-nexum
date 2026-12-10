@@ -3,9 +3,13 @@ import type { OpcionSelect } from '../components/ui/Select';
 /** Etiquetas de las opciones de los formularios (los valores están en src/schemas/). */
 
 export const opcionesGrado: OpcionSelect[] = [
+  { valor: '1sec', etiqueta: '1.º de secundaria' },
+  { valor: '2sec', etiqueta: '2.º de secundaria' },
+  { valor: '3sec', etiqueta: '3.º de secundaria' },
   { valor: '4sec', etiqueta: '4.º de secundaria' },
   { valor: '5sec', etiqueta: '5.º de secundaria' },
-  { valor: 'egresado', etiqueta: 'Egresado' },
+  { valor: 'egresado', etiqueta: 'Ya terminé el colegio' },
+  { valor: 'universitario', etiqueta: 'Estudiante universitario' },
 ];
 
 export const opcionesParentesco: OpcionSelect[] = [

@@ -63,7 +63,7 @@ Convenciones:
 | `dni` | string `^\d{8}$` | Dato sensible |
 | `fechaNacimiento` | Timestamp | |
 | `colegio` | string ≤ 120 | |
-| `grado` | `'4sec' \| '5sec' \| 'egresado'` | |
+| `grado` | `'1sec' \| '2sec' \| '3sec' \| '4sec' \| '5sec' \| 'egresado' \| 'universitario'` | |
 | `universidadObjetivo` | string (código) | Lista en `src/content` (T-10, Q-17) |
 | `turno` | string (id de turno del ciclo) | Q-06 |
 | `apoderado` | map `{nombre, parentesco, dni, celular, correo}` | `celular ^9\d{8}$` |

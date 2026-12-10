@@ -14,7 +14,7 @@ Estados posibles: **Confirmada** (la tomó el usuario o está en "Datos confirma
 | C-03 | 2026-12-08 | Ciclo actual: **Verano NEXUM 2027** | Documento maestro |
 | C-04 | 2026-12-08 | Cursos: Álgebra, Aritmética, Geometría, Trigonometría | Documento maestro |
 | C-05 | 2026-12-08 | Objetivo: dar base a quienes entrarán a un ciclo preuniversitario (UNI, San Marcos, PUCP, Callao, etc.) | Documento maestro |
-| C-06 | 2026-12-08 | Público: escolares de 4.º y 5.º de secundaria, egresados, alumnos con vacíos o que quieren adelantarse (ajustable) | Documento maestro |
+| C-06 | 2026-12-08 | Público: escolares de 4.º y 5.º de secundaria, egresados, alumnos con vacíos o que quieren adelantarse (ajustable). **Ajuste del usuario (2026-12-09):** de 1.º a 5.º de secundaria, quienes ya terminaron el colegio y universitarios que buscan base. El campo Grado tiene 7 opciones (`1sec` a `5sec`, `egresado` = "Ya terminé el colegio", `universitario`) | Documento maestro; ajuste del usuario en el chat |
 | C-07 | 2026-12-08 | Se acepta cualquier medio de pago; en la web pública solo se muestra de forma informativa | Documento maestro |
 | C-08 | 2026-12-08 | **No se muestran precios** en la web pública | Documento maestro |
 | C-09 | 2026-12-08 | Logo provisional: wordmark "NEXUM" en serif + ícono de nodos conectados en triángulo | Documento maestro |

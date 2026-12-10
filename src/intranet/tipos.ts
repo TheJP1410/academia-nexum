@@ -1,3 +1,4 @@
+import type { Grado } from '../schemas/matricula';
 /** Documentos que lee la intranet del alumno (docs/03_modelo_de_datos.md). Las fechas ya vienen como Date. */
 export type CursoSlug = 'algebra' | 'aritmetica' | 'geometria' | 'trigonometria';
 
@@ -132,7 +133,7 @@ export interface FichaAlumno {
   nombres: string;
   apellidos: string;
   colegio: string;
-  grado: '4sec' | '5sec' | 'egresado';
+  grado: Grado;
   universidadObjetivo: string;
   apoderado: { nombre: string; parentesco: string; celular: string; correo: string };
 }
