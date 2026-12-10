@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
+import { olvidarSesion, recordarSesion } from '../auth/sesionRecordada';
 import { AdminLayout } from './AdminLayout';
 import { AlumnoLayout } from './AlumnoLayout';
 import { PublicLayout } from './PublicLayout';
@@ -15,6 +16,16 @@ describe('PublicLayout', () => {
   it('Matricúlate lleva a /matricula e Intranet a /login', () => {
     renderEn(<PublicLayout>contenido</PublicLayout>, '/');
     expect(screen.getAllByRole('link', { name: 'Matricúlate' })[0]).toHaveAttribute('href', '/matricula');
+    expect(screen.getAllByRole('link', { name: 'Intranet' })[0]).toHaveAttribute('href', '/login');
+  });
+
+  it('con una sesión abierta en el navegador, el botón lleva a la zona del rol', async () => {
+    recordarSesion('alumno');
+    renderEn(<PublicLayout>contenido</PublicLayout>, '/');
+    expect(screen.getAllByRole('link', { name: 'Mi intranet' })[0]).toHaveAttribute('href', '/intranet');
+    act(() => recordarSesion('admin'));
+    expect(screen.getAllByRole('link', { name: 'Panel admin' })[0]).toHaveAttribute('href', '/admin');
+    act(() => olvidarSesion());
     expect(screen.getAllByRole('link', { name: 'Intranet' })[0]).toHaveAttribute('href', '/login');
   });
 

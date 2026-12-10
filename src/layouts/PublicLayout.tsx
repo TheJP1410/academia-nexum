@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
+import { accesoSegunSesion, useSesionRecordada } from '../auth/sesionRecordada';
 import { ButtonLink } from '../components/ui/Button';
 import { Icon } from '../components/ui/Icon';
 import { Logo } from '../components/ui/Logo';
@@ -16,6 +17,7 @@ function Header() {
   // El menú queda abierto solo en la ubicación donde se abrió: al navegar se cierra solo.
   const [abiertoEn, setAbiertoEn] = useState<string | null>(null);
   const abierto = abiertoEn === location.key;
+  const acceso = accesoSegunSesion(useSesionRecordada());
 
   useEffect(() => {
     if (!abierto) return;
@@ -41,8 +43,8 @@ function Header() {
 
         <div className="flex items-center gap-gutter-sm">
           <div className="hidden items-center gap-gutter-sm md:flex">
-            <ButtonLink to="/login" variante="secondary" tamano="sm">
-              Intranet
+            <ButtonLink to={acceso.a} variante="secondary" tamano="sm">
+              {acceso.etiqueta}
             </ButtonLink>
             <ButtonLink to="/matricula" tamano="sm">
               Matricúlate
@@ -73,8 +75,8 @@ function Header() {
             </Link>
           ))}
           <div className="flex flex-wrap gap-gutter-sm border-t border-outline-dark pt-3 md:hidden">
-            <ButtonLink to="/login" variante="secondary" className="flex-1">
-              Intranet
+            <ButtonLink to={acceso.a} variante="secondary" className="flex-1">
+              {acceso.etiqueta}
             </ButtonLink>
             <ButtonLink to="/matricula" className="flex-1">
               Matricúlate
