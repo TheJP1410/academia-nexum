@@ -222,11 +222,7 @@ export default function LandingPage() {
                 <p className="text-body-sm text-muted-light">
                   <Texto valor={c.descripcion} />
                 </p>
-                {c.numeroTemas !== null && (
-                  <p className="text-label-md">
-                    Temas: <Texto valor={c.numeroTemas} />
-                  </p>
-                )}
+                <p className="text-label-md">{c.numeroTemas} temas en 8 semanas</p>
                 <ButtonLink to={`/cursos/${c.slug}`} variante="outline" iconoFinal="arrow_forward" className="mt-auto">
                   Ver sílabo<span className="sr-only"> de {c.nombre}</span>
                 </ButtonLink>

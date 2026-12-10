@@ -1,8 +1,20 @@
 import type { Dato } from './pendiente';
+import { silabos } from './silabos';
+
+/** Niveles de profundidad de los sílabos: básico (1.° a 5.°), intermedio (3.° a 5.°), avanzado (4.° y 5.°). */
+export type NivelTema = 'basico' | 'intermedio' | 'avanzado';
+
+export interface ContenidoSemana {
+  titulo: string;
+  nivel: NivelTema;
+  detalle: string;
+}
 
 export interface SemanaSilabo {
   semana: number;
+  /** Unidad o módulo de la semana. */
   tema: string;
+  contenidos: ContenidoSemana[];
 }
 
 export interface Curso {
@@ -12,20 +24,32 @@ export interface Curso {
   icono: string;
   /** Redactada por Claude Code a pedido del usuario (Q-16, 2026-12-09). */
   descripcion: Dato<string>;
-  /** Número de temas (Q-07). null: aún no se publica el temario ("Próximamente"). */
-  numeroTemas: Dato<number> | null;
+  /** Número de temas del sílabo (Q-07): suma de los contenidos de las 8 semanas. */
+  numeroTemas: number;
   silabo: {
     /** Redactado por Claude Code a pedido del usuario (2026-12-09). */
     objetivo: Dato<string>;
-    /** Temario por semana (Q-07). null: el usuario lo enviará después; se muestra "Próximamente". */
-    semanas: Dato<SemanaSilabo[]> | null;
+    /** Sumilla del PDF del sílabo (Q-07). */
+    sumilla: string;
+    /** Temario por semana, del PDF del sílabo (Q-07). */
+    semanas: SemanaSilabo[];
+    /** Nota al pie del temario, si el PDF la trae. */
+    nota?: string;
     /** Enlace de Google Drive al PDF del sílabo, si existe. */
     pdf: Dato<string> | null;
   };
 }
 
-function curso(slug: string, nombre: string, icono: string, descripcion: string, objetivo: string): Curso {
-  return { slug, nombre, icono, descripcion, numeroTemas: null, silabo: { objetivo, semanas: null, pdf: null } };
+function curso(
+  slug: keyof typeof silabos,
+  nombre: string,
+  icono: string,
+  descripcion: string,
+  objetivo: string,
+): Curso {
+  const { sumilla, semanas, nota } = silabos[slug];
+  const numeroTemas = semanas.reduce((total, s) => total + s.contenidos.length, 0);
+  return { slug, nombre, icono, descripcion, numeroTemas, silabo: { objetivo, sumilla, semanas, nota, pdf: null } };
 }
 
 /** Los 4 cursos del ciclo (C-04), en el orden de la semana (Q-06). */

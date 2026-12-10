@@ -13,7 +13,7 @@ Al resolver uno: anotar la respuesta en `DECISIONES.md`, reemplazar el marcador 
 | PD-04 | Nombre o razón social, RUC, domicilio, correo de reclamos | Q-04 | Libro de Reclamaciones, privacidad, términos, footer | ✅ Responsable: Jean Paul Tomas Beltran Mendoza (persona natural, sin RUC); domicilio: atención 100% virtual; correo nexum.academia.10@gmail.com (Q-04). Revisión legal: M14 |
 | PD-05 | Fecha de inicio, fin y fecha de la cuenta regresiva | Q-05 | Hero, cronograma, `ciclos` | ✅ Del 4 de enero al 20 de febrero de 2027 (8 semanas; Q-05) |
 | PD-06 | Turnos, horarios y distribución de cursos por día | Q-06 | `#horarios`, matrícula (paso 3), cronograma | ✅ L a V de 9:00 a. m. a 2:00 p. m. (receso 11:20–11:40). L–J teoría de un curso por día, V práctica (1 h 10 min por curso), S simulacro (Q-06) |
-| PD-07 | Sílabo real: objetivos, semanas y temas de cada curso; número de temas | Q-07 | `/cursos/:slug`, tarjetas de cursos | 🔶 Descripción y objetivo redactados (T-40). El temario semana por semana y el número de temas: "Próximamente" hasta que el usuario los envíe |
+| PD-07 | Sílabo real: objetivos, semanas y temas de cada curso; número de temas | Q-07 | `/cursos/:slug`, tarjetas de cursos | ✅ Temario y número de temas cargados de los PDF del usuario (2026-12-09). Descripción y objetivo redactados (T-40) |
 | PD-08 | Docentes: nombre, curso, formación, foto, autorización | Q-08 | `#docentes`, intranet, `docentes` | ✅ 4 docentes con autorización (Q-08); sin fotos |
 | PD-09 | Correo, teléfono y horario de atención | Q-09 | `#contacto`, footer, privacidad, matrícula (éxito) | ✅ Correo nexum.academia.10@gmail.com (Q-09) |
 | PD-10 | ¿Certificado o constancia? | Q-10 | FAQ, cronograma (clausura) | ✅ No hay certificado (Q-10) |
