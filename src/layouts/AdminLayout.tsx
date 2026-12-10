@@ -5,10 +5,11 @@ import { PanelLayout } from './PanelLayout';
 interface Props {
   perfil?: ReactNode;
   alCerrarSesion?: () => void;
+  avisos?: Partial<Record<string, number>>;
   children: ReactNode;
 }
 
-export function AdminLayout({ perfil, alCerrarSesion, children }: Props) {
+export function AdminLayout({ perfil, alCerrarSesion, avisos, children }: Props) {
   return (
     <PanelLayout
       subtitulo="Panel Administrador"
@@ -16,6 +17,7 @@ export function AdminLayout({ perfil, alCerrarSesion, children }: Props) {
       enlaces={navAdmin}
       perfil={perfil}
       alCerrarSesion={alCerrarSesion}
+      avisos={avisos}
     >
       {children}
     </PanelLayout>

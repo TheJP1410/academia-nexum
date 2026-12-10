@@ -16,14 +16,25 @@ interface Props {
   perfil?: ReactNode;
   /** Acción de "Cerrar sesión" (se conecta en la Fase 5). */
   alCerrarSesion?: () => void;
+  /** Contador rojo de pendientes por enlace (clave: ruta del enlace). 0 o ausente: sin contador (T-44). */
+  avisos?: Partial<Record<string, number>>;
   children: ReactNode;
+}
+
+function Contador({ cantidad }: { cantidad: number }) {
+  return (
+    <span className="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1.5 font-label text-label-sm text-on-error">
+      {cantidad > 99 ? '99+' : cantidad}
+      <span className="sr-only">{cantidad === 1 ? ' pendiente' : ' pendientes'}</span>
+    </span>
+  );
 }
 
 /**
  * Layout de la intranet y del admin: sidebar fijo en escritorio (≥1024 px)
  * y cajón deslizable con fondo en móvil.
  */
-export function PanelLayout({ subtitulo, tituloMenu, enlaces, perfil, alCerrarSesion, children }: Props) {
+export function PanelLayout({ subtitulo, tituloMenu, enlaces, perfil, alCerrarSesion, avisos = {}, children }: Props) {
   const location = useLocation();
   const idSidebar = useId();
   const botonAbrir = useRef<HTMLButtonElement>(null);
@@ -31,6 +42,7 @@ export function PanelLayout({ subtitulo, tituloMenu, enlaces, perfil, alCerrarSe
   // Abierto solo en la ubicación donde se abrió: al navegar se cierra solo.
   const [abiertoEn, setAbiertoEn] = useState<string | null>(null);
   const abierto = abiertoEn === location.key;
+  const hayAvisos = Object.values(avisos).some((n) => (n ?? 0) > 0);
 
   function cerrar() {
     setAbiertoEn(null);
@@ -63,12 +75,15 @@ export function PanelLayout({ subtitulo, tituloMenu, enlaces, perfil, alCerrarSe
           ref={botonAbrir}
           type="button"
           onClick={() => setAbiertoEn(location.key)}
-          aria-label="Abrir menú"
+          aria-label={hayAvisos ? 'Abrir menú (hay pendientes)' : 'Abrir menú'}
           aria-expanded={abierto}
           aria-controls={idSidebar}
-          className="inline-flex size-11 items-center justify-center rounded-sm bg-emerald-glass text-on-emerald-deep"
+          className="relative inline-flex size-11 items-center justify-center rounded-sm bg-emerald-glass text-on-emerald-deep"
         >
           <Icon nombre="menu" />
+          {hayAvisos && (
+            <span aria-hidden="true" className="absolute top-1.5 right-1.5 size-2.5 rounded-full bg-error" />
+          )}
         </button>
       </header>
 
@@ -126,6 +141,7 @@ export function PanelLayout({ subtitulo, tituloMenu, enlaces, perfil, alCerrarSe
               >
                 <Icon nombre={e.icono} className="text-title-md" />
                 <span>{e.etiqueta}</span>
+                {(avisos[e.a] ?? 0) > 0 && <Contador cantidad={avisos[e.a] ?? 0} />}
               </NavLink>
             ))}
           </nav>

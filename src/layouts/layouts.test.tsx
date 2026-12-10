@@ -84,4 +84,17 @@ describe('PanelLayout (intranet y admin)', () => {
     const menu = screen.getByRole('navigation', { name: 'Menú de administración' });
     expect(menu.querySelectorAll('a')).toHaveLength(19);
   });
+
+  it('muestra el contador rojo de mensajes pendientes, y nada si es 0', () => {
+    renderEn(<AdminLayout avisos={{ '/admin/mensajes': 3 }}>contenido</AdminLayout>, '/admin');
+    const enlace = document.querySelector('a[href="/admin/mensajes"]');
+    expect(enlace).toHaveTextContent(/Mensajes3 pendientes$/);
+    expect(screen.getByRole('button', { name: 'Abrir menú (hay pendientes)' })).toBeInTheDocument();
+  });
+
+  it('sin pendientes no hay contador', () => {
+    renderEn(<AdminLayout avisos={{ '/admin/mensajes': 0 }}>contenido</AdminLayout>, '/admin');
+    expect(document.querySelector('a[href="/admin/mensajes"]')).toHaveTextContent(/Mensajes$/);
+    expect(screen.getByRole('button', { name: 'Abrir menú' })).toBeInTheDocument();
+  });
 });

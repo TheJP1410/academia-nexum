@@ -1,4 +1,5 @@
-import { lazy, Suspense, type ReactNode } from 'react';
+import { lazy, Suspense, type ComponentProps, type ReactNode } from 'react';
+import { useNoAtendidos } from '../../admin/useNoAtendidos';
 import { ZonaPrivada } from '../../auth/ZonaPrivada';
 import { Spinner } from '../../components/ui/Spinner';
 import { AdminLayout } from '../../layouts/AdminLayout';
@@ -47,10 +48,16 @@ const paginas: Record<string, ReactNode> = {
   configuracion: <ConfiguracionPage />,
 };
 
+/** Layout del admin con el contador de mensajes de contacto sin atender (T-44). Solo se monta con rol admin. */
+function AdminLayoutConAvisos(props: ComponentProps<typeof AdminLayout>) {
+  const mensajes = useNoAtendidos('mensajesContacto');
+  return <AdminLayout {...props} avisos={{ '/admin/mensajes': mensajes }} />;
+}
+
 /** Zona /admin/*: solo administradores (Fase 5); pantallas de la Fase 7. */
 export default function AdminZone() {
   return (
-    <ZonaPrivada rol="admin" Layout={AdminLayout}>
+    <ZonaPrivada rol="admin" Layout={AdminLayoutConAvisos}>
       <ZonaRutas
         rutas={rutasAdmin}
         paginas={Object.fromEntries(Object.entries(paginas).map(([k, v]) => [k, <Diferida key={k}>{v}</Diferida>]))}
