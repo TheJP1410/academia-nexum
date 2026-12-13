@@ -126,15 +126,16 @@ export interface Docente {
   formacion: string;
   /** Párrafos de presentación, en primera persona. */
   presentacion: string[];
-  /** Frase final de la tarjeta. */
-  cierre: string;
+  /** Lista opcional de razones para llevar clases con el docente. */
+  porQue?: { titulo: string; puntos: { titulo: string; texto: string }[] };
+  /** Frase final opcional. */
+  cierre?: string;
 }
 
 /**
  * Q-08 (respondida el 2026-12-09): los 4 docentes autorizaron publicar nombre, curso y formación. Sin fotos.
- * Presentaciones (2026-12-09): las de Percy y Aldair las entregó el usuario; en la de Aldair la línea que decía
- * "Trigonometría" se adaptó a Geometría. Las de Jean Paul y Jose Luis las redactó Claude Code a pedido del usuario,
- * con el mismo modelo (T-42).
+ * Presentaciones (T-42, actualizada el 2026-12-13): Aldair, Jose Luis y Percy, texto entregado por el usuario.
+ * La de Jean Paul la redactó Claude Code a pedido del usuario, tomando como guía las otras tres.
  */
 export const docentes: Dato<Docente[]> = [
   {
@@ -142,9 +143,28 @@ export const docentes: Dato<Docente[]> = [
     curso: 'Álgebra',
     formacion: 'Estudiante de Ingeniería de Software en la UNI',
     presentacion: [
-      '¡Hola! Soy estudiante de Ingeniería de Software en la UNI (sí, sobreviví al examen de admisión y ahora quiero ayudarte a ti a sobrevivir a las matemáticas).',
-      'Sé que el Álgebra puede parecer un idioma extraterrestre lleno de letras, exponentes y polinomios que no terminan nunca, pero mi misión es demostrarte que en realidad es súper fácil si te la explican en tu mismo idioma.',
+      '¡Hola! Soy Jean Paul Beltran, estudiante de Ingeniería de Software en la Universidad Nacional de Ingeniería (UNI), y este verano seré tu profesor de Álgebra.',
+      'Sé que el Álgebra puede parecer un montón de letras, exponentes y polinomios que no terminan nunca, pero en realidad es el idioma en el que está escrita casi toda la matemática: cuando lo dominas, Aritmética, Geometría y Trigonometría se vuelven mucho más fáciles.',
     ],
+    porQue: {
+      titulo: '¿Por qué estudiar conmigo?',
+      puntos: [
+        {
+          titulo: 'Entender antes que memorizar',
+          texto:
+            'Vemos de dónde sale cada propiedad y cada fórmula, para que sepas usarla también en problemas que nunca has visto.',
+        },
+        {
+          titulo: 'Paso a paso',
+          texto: 'Empezamos desde lo básico y subimos de nivel hasta problemas con el estilo del examen de admisión.',
+        },
+        {
+          titulo: 'Cero roche',
+          texto:
+            'Pregunta todo lo que necesites; si no queda claro, lo explicamos de otra forma las veces que haga falta.',
+        },
+      ],
+    },
     cierre: '¡Matricúlate y hagamos que Álgebra sea el curso en el que más te luces!',
   },
   {
@@ -152,20 +172,37 @@ export const docentes: Dato<Docente[]> = [
     curso: 'Aritmética',
     formacion: 'Estudiante de Ingeniería de Software en la UNI',
     presentacion: [
-      '¡Hola! Soy estudiante de Ingeniería de Software en la UNI (sí, sobreviví al examen de admisión y ahora quiero ayudarte a ti a sobrevivir a las matemáticas).',
-      'Sé que la Aritmética puede parecer un idioma extraterrestre lleno de fracciones, porcentajes y problemas que no sabes por dónde empezar, pero mi misión es demostrarte que en realidad es súper fácil si te la explican en tu mismo idioma.',
+      '¡Hola! Soy José Luis, estudiante de Ingeniería de Software, fanático de la tecnología y apasionado por las matemáticas. Tengo experiencia como profesor particular y me encanta ayudar a otros a entender los números de forma sencilla.',
+      'Sé que la Aritmética puede enredarte con tantas fracciones, porcentajes y problemas de planteo, pero con una buena explicación todo hace clic.',
     ],
-    cierre: '¡Matricúlate y hagamos que Aritmética sea el curso en el que más te luces!',
+    porQue: {
+      titulo: '¿Por qué estudiar conmigo?',
+      puntos: [
+        {
+          titulo: 'Lógica, no memoria',
+          texto: 'Desarmamos cada problema paso a paso para que entiendas el porqué y aprendas los mejores atajos.',
+        },
+        {
+          titulo: 'Cero roche',
+          texto:
+            'Pregunta todo lo que necesites; si no queda claro, lo explicamos de otra forma las veces que haga falta.',
+        },
+        {
+          titulo: 'A tu nivel',
+          texto: 'Te ayudo a salvar el curso en secundaria o a construir una base sólida para tu examen de admisión.',
+        },
+      ],
+    },
+    cierre: '¡Anímate a dar el siguiente paso y hagamos que Aritmética sea el curso en el que más te luces!',
   },
   {
     nombre: 'Aldair Samir Piñas Camarena',
     curso: 'Geometría',
     formacion: 'Estudiante de Ingeniería de Software en la UNI',
     presentacion: [
-      '¡Hola! Soy estudiante de Ingeniería de Software en la UNI (sí, sobreviví al examen de admisión y ahora quiero ayudarte a ti a sobrevivir a las matemáticas).',
-      'Sé que la Geometría puede parecer un idioma extraterrestre lleno de ángulos, triángulos y teoremas interminables, pero mi misión es demostrarte que en realidad es súper fácil si te la explican en tu mismo idioma.',
+      '¡Hola! Soy Aldair Piñas Camarena, estudiante de Ingeniería de Software en la Universidad Nacional de Ingeniería (UNI), y este verano seré tu profesor de Geometría. Además de apasionarme las matemáticas y el mundo de la tecnología, soy un gran amante de la música, algo que me ha enseñado que detrás de cada estructura compleja siempre hay lógica, ritmo y creatividad.',
+      'En mis clases vamos a romper con la idea de que la geometría es solo memorizar una lista interminable de propiedades. Mi objetivo es que aprendas a razonar cada figura, a perderle el miedo a los problemas difíciles descubriendo cuándo y cómo realizar trazos auxiliares con ingenio, y a disfrutar el proceso de resolver un ejercicio desde cero. Este curso será tu mejor puente para dar el salto del colegio hacia el nivel de preparación preuniversitaria con confianza y una base sólida. ¡Nos vemos en clase!',
     ],
-    cierre: '¡Matricúlate y hagamos que Geometría sea el curso en el que más te luces!',
   },
   {
     nombre: 'Percy Saul Mendoza Oscanoa',
@@ -175,25 +212,26 @@ export const docentes: Dato<Docente[]> = [
       '¡Hola! Soy estudiante de Ingeniería de Software en la UNI (sí, sobreviví al examen de admisión y ahora quiero ayudarte a ti a sobrevivir a las matemáticas).',
       'Sé que la Trigonometría puede parecer un idioma extraterrestre lleno de senos, cosenos y fórmulas interminables, pero mi misión es demostrarte que en realidad es súper fácil si te la explican en tu mismo idioma.',
     ],
+    porQue: {
+      titulo: '¿Por qué llevar clases conmigo?',
+      puntos: [
+        {
+          titulo: 'Hackeamos las fórmulas',
+          texto:
+            'En la UNI aprendí los trucos más rápidos para resolver ejercicios sin complicarnos la vida. Aquí no vas a memorizar como robot; vas a entender de dónde sale todo.',
+        },
+        {
+          titulo: 'Cero roche para preguntar',
+          texto: 'Si no entiendes algo, lo explicamos de otra forma las veces que haga falta.',
+        },
+        {
+          titulo: 'A tu ritmo',
+          texto:
+            'Ya sea que quieras salvar el bimestre, subir tus notas o ir calentando motores para la universidad, armamos el plan según lo que tú necesites.',
+        },
+      ],
+    },
     cierre: '¡Matricúlate y hagamos que Trigonometría sea el curso en el que más te luces!',
-  },
-];
-
-/** "¿Por qué llevar clases conmigo?": los 3 puntos que comparten las presentaciones de los docentes. */
-export const porQueConDocente: { titulo: string; texto: string }[] = [
-  {
-    titulo: 'Hackeamos las fórmulas',
-    texto:
-      'En la UNI aprendí los trucos más rápidos para resolver ejercicios sin complicarnos la vida. Aquí no vas a memorizar como robot; vas a entender de dónde sale todo.',
-  },
-  {
-    titulo: 'Cero roche para preguntar',
-    texto: 'Si no entiendes algo, lo explicamos de otra forma las veces que haga falta.',
-  },
-  {
-    titulo: 'A tu ritmo',
-    texto:
-      'Ya sea que quieras salvar el bimestre, subir tus notas o ir calentando motores para la universidad, armamos el plan según lo que tú necesites.',
   },
 ];
 

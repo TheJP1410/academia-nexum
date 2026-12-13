@@ -18,7 +18,6 @@ import {
   nosotros,
   pagos,
   perfiles,
-  porQueConDocente,
   preguntasFrecuentes,
   universidades,
 } from '../../content/landing';
@@ -292,16 +291,20 @@ export default function LandingPage() {
                       {p}
                     </p>
                   ))}
-                  <p className="font-label text-label-md">¿Por qué llevar clases conmigo?</p>
-                  <ol className="flex list-decimal flex-col gap-2 pl-5 text-body-sm">
-                    {porQueConDocente.map((r) => (
-                      <li key={r.titulo}>
-                        <strong className="font-semibold">{r.titulo}:</strong>{' '}
-                        <span className="text-muted-light">{r.texto}</span>
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="mt-auto pt-gutter-sm font-semibold text-primary">{d.cierre}</p>
+                  {d.porQue && (
+                    <>
+                      <p className="font-label text-label-md">{d.porQue.titulo}</p>
+                      <ol className="flex list-decimal flex-col gap-2 pl-5 text-body-sm">
+                        {d.porQue.puntos.map((r) => (
+                          <li key={r.titulo}>
+                            <strong className="font-semibold">{r.titulo}:</strong>{' '}
+                            <span className="text-muted-light">{r.texto}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </>
+                  )}
+                  {d.cierre && <p className="mt-auto pt-gutter-sm font-semibold text-primary">{d.cierre}</p>}
                 </Card>
               </li>
             ))}
