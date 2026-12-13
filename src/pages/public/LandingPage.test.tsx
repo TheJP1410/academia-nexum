@@ -64,7 +64,6 @@ describe('LandingPage', () => {
     const texto = container.textContent ?? '';
     for (const prohibido of [
       /precio/i,
-      /beca/i,
       /descuento/i,
       /testimonio/i,
       /clase de prueba/i,
@@ -74,6 +73,12 @@ describe('LandingPage', () => {
       expect(texto).not.toMatch(prohibido);
     }
     expect(container.querySelector('img[src*="googleusercontent"]')).toBeNull();
+    // Excepción a C-14 (T-46): el concurso de becas y el Instagram sí van.
+    expect(screen.getByRole('heading', { level: 2, name: 'Concurso de becas' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Inscríbete gratis/ })).toHaveAttribute(
+      'href',
+      'https://forms.gle/f9SHyxqTyP4TRXEJ8',
+    );
     // C-14 prohíbe el botón flotante de WhatsApp (mencionar que el número tiene WhatsApp sí está permitido, Q-09).
     expect(container.querySelector('a[href*="wa.me"], a[href*="whatsapp.com"]')).toBeNull();
   });

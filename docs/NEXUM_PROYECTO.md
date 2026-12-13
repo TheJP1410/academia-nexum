@@ -57,7 +57,7 @@ Si algo requiere que el usuario actúe (consola de Firebase, iniciar sesión, in
 Inicio (hero + CTA + cuenta regresiva) · Sobre nosotros (misión, visión, por qué NEXUM) · Plana docente · Metodología · Cursos (4 tarjetas + sílabo de cada uno) · Modalidad virtual y horarios · Universidades objetivo (solo nombres, sin logos) · Medios de pago (informativo, sin precios) · Material académico (vista previa; el contenido real está en la intranet) · Noticias y comunicados · Preguntas frecuentes · Contacto · Libro de Reclamaciones · Política de privacidad · Términos y condiciones · Cronograma · Matrícula (formulario) · Intranet de alumnos · Intranet de admin.
 
 ### Secciones que NO van
-Precios · mapa/sede · descuentos o becas · clase de prueba gratis / examen diagnóstico · testimonios · botón flotante de WhatsApp · redes sociales.
+Precios · mapa/sede · descuentos o becas · clase de prueba gratis / examen diagnóstico · testimonios · botón flotante de WhatsApp · redes sociales. *Excepción aprobada por el usuario el 2026-12-13 (T-46): el concurso de becas de la edición inauguración y el enlace a Instagram sí se muestran.*
 
 ---
 

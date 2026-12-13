@@ -1,4 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { CuentaRegresiva } from '../../components/CuentaRegresiva';
 import { HorarioSemanal } from '../../components/HorarioSemanal';
 import { FondoFormulas, RedDeNodos } from '../../components/decor/Fondos';
@@ -8,6 +9,8 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { Icon } from '../../components/ui/Icon';
 import { Spinner } from '../../components/ui/Spinner';
 import { PendienteTag, Texto } from '../../components/ui/PendienteTag';
+import flyerBecas from '../../assets/becas/flyer-concurso-becas.webp';
+import { concursoBecas } from '../../content/becas';
 import { cursos } from '../../content/cursos';
 import {
   docentes,
@@ -137,6 +140,14 @@ export default function LandingPage() {
                 Ver cursos
               </ButtonLink>
             </div>
+            <Link
+              to="/#becas"
+              className="inline-flex items-center gap-2 rounded-lg border border-gold/60 bg-emerald-glass px-4 py-2 text-on-emerald-glass transition-colors duration-state-change hover:border-gold"
+            >
+              <Icon nombre="emoji_events" className="text-gold" />
+              <span className="text-body-sm">{concursoBecas.avisoHero}</span>
+              <Icon nombre="arrow_forward" className="text-[18px] text-gold" />
+            </Link>
           </div>
           <div className="flex justify-center lg:col-span-5">
             <PizarraHero />
@@ -172,6 +183,75 @@ export default function LandingPage() {
           </ul>
         </div>
       </section>
+
+      <Seccion id="becas" titulo={concursoBecas.titulo} bajada={concursoBecas.bajada} fondo="oscuro">
+        <div className="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+          <div className="flex flex-col gap-gutter-lg">
+            <p className="font-label text-label-md tracking-wider text-gold uppercase">{concursoBecas.etiqueta}</p>
+            <ul className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+              {concursoBecas.premios.map((p) => (
+                <li key={p.puesto}>
+                  <Card variante="glass" className="flex h-full items-center gap-gutter-md">
+                    <Icon nombre="emoji_events" className="text-[32px] text-gold" />
+                    <div>
+                      <p className="font-label text-label-md text-muted-dark">{p.puesto}</p>
+                      <p className="font-headline text-headline-sm">{p.premio}</p>
+                    </div>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+            <dl className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+              {concursoBecas.datos.map((d) => (
+                <div key={d.etiqueta}>
+                  <dt className="flex items-center gap-gutter-sm font-label text-label-md text-muted-dark">
+                    <Icon nombre={d.icono} className="text-gold" />
+                    {d.etiqueta}
+                  </dt>
+                  <dd className="pl-8">{d.valor}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="flex flex-col gap-gutter-sm">
+              <p>{concursoBecas.temario}</p>
+              <ul className="flex flex-wrap gap-gutter-sm">
+                {cursos.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      to={`/cursos/${c.slug}`}
+                      className="inline-flex min-h-11 items-center rounded-full border border-outline-dark px-4 font-label text-label-md transition-colors duration-state-change hover:border-gold hover:text-gold"
+                    >
+                      Sílabo de {c.nombre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col items-start gap-gutter-sm">
+              <a
+                href={concursoBecas.formulario}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-6 font-label text-label-lg text-on-gold transition-colors duration-state-change hover:bg-gold/90"
+              >
+                {concursoBecas.textoFormulario}
+                <Icon nombre="open_in_new" className="text-[20px]" />
+                <span className="sr-only"> (se abre en otra pestaña)</span>
+              </a>
+              <p className="text-body-sm text-muted-dark">{concursoBecas.aviso}</p>
+            </div>
+          </div>
+          <img
+            src={flyerBecas}
+            alt={concursoBecas.flyerAlt}
+            width={640}
+            height={803}
+            loading="lazy"
+            decoding="async"
+            className="mx-auto h-auto w-full max-w-sm rounded-lg border border-gold/50 shadow-lg"
+          />
+        </div>
+      </Seccion>
 
       <Seccion id="dirigido" titulo="¿A quién va dirigido el ciclo?">
         <ul className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
@@ -375,6 +455,23 @@ export default function LandingPage() {
                   </dd>
                 </div>
               ))}
+              <div>
+                <dt className="flex items-center gap-gutter-sm font-label text-label-md text-muted-dark">
+                  <Icon nombre="photo_camera" className="text-gold" />
+                  Instagram
+                </dt>
+                <dd className="pl-8">
+                  <a
+                    href={contacto.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-gold"
+                  >
+                    {contacto.instagram.usuario}
+                    <span className="sr-only"> (se abre en otra pestaña)</span>
+                  </a>
+                </dd>
+              </div>
             </dl>
           </Card>
           <Card>

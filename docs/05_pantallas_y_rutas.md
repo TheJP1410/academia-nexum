@@ -20,7 +20,7 @@ Toda pantalla con datos tiene estados de **carga**, **vacío** y **error**.
 
 ### Secciones de la landing (anclas)
 `#inicio` · `#dirigido` · `#nosotros` · `#cursos` · `#metodologia` · `#horarios` · `#docentes` · `#universidades` · `#material` · `#pagos` · `#noticias` · `#preguntas` · `#contacto`.
-No van: precios, mapa/sede, descuentos/becas, clase de prueba/diagnóstico, testimonios, botón flotante de WhatsApp, redes sociales (C-14).
+No van: precios, mapa/sede, descuentos/becas, clase de prueba/diagnóstico, testimonios, botón flotante de WhatsApp, redes sociales (C-14). Excepción (T-46): sección `#becas` del concurso de becas e Instagram en Contacto y en el pie.
 
 ## 2. Intranet del alumno (`AlumnoLayout`, rol `alumno` activo)
 

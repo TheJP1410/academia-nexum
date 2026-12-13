@@ -11,12 +11,20 @@ import { eventosCronograma, fechasCiclo, sitio } from '../../content/sitio';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { fechaLarga } from '../../utils/cuentaRegresiva';
 
-const TONO = { clase: 'success', practica: 'success', examen: 'neutral', simulacro: 'gold', otro: 'neutral' } as const;
+const TONO = {
+  clase: 'success',
+  practica: 'success',
+  examen: 'neutral',
+  simulacro: 'gold',
+  concurso: 'gold',
+  otro: 'neutral',
+} as const;
 const ETIQUETA = {
   clase: 'Clases',
   practica: 'Práctica',
   examen: 'Examen',
   simulacro: 'Simulacro',
+  concurso: 'Concurso de becas',
   otro: 'Otro',
 } as const;
 

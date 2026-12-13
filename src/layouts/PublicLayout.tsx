@@ -4,6 +4,7 @@ import { accesoSegunSesion, useSesionRecordada } from '../auth/sesionRecordada';
 import { ButtonLink } from '../components/ui/Button';
 import { Icon } from '../components/ui/Icon';
 import { Logo } from '../components/ui/Logo';
+import { contacto } from '../content/sitio';
 import { footerDescripcion, footerEnlaces, footerLegal, navPublica } from '../content/navegacion';
 import { cn } from '../utils/cn';
 import { SaltarAlContenido } from './SaltarAlContenido';
@@ -99,6 +100,16 @@ function Footer() {
               <Logo tamano="sm" />
             </Link>
             <p className="max-w-sm text-body-sm text-muted-dark">{footerDescripcion}</p>
+            <a
+              href={contacto.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 self-start text-body-sm text-muted-dark hover:text-gold"
+            >
+              <Icon nombre="photo_camera" className="text-[20px] text-gold" />
+              Síguenos en Instagram: {contacto.instagram.usuario}
+              <span className="sr-only"> (se abre en otra pestaña)</span>
+            </a>
           </div>
           <div className="flex flex-col gap-gutter-sm md:col-span-3">
             <h2 className="font-label text-label-md tracking-wider text-gold uppercase">Enlaces rápidos</h2>

@@ -27,8 +27,15 @@ export const fechasCiclo: { inicio: Dato<string>; fin: Dato<string> } = {
 };
 
 /** Contacto (Q-09). */
-export const contacto: { correo: Dato<string>; telefono: Dato<string>; horario: Dato<string> } = {
+export const contacto: {
+  correo: Dato<string>;
+  telefono: Dato<string>;
+  horario: Dato<string>;
+  instagram: { usuario: string; url: string };
+} = {
   correo: 'nexum.academia.10@gmail.com',
+  /** Dato del usuario (2026-12-13). */
+  instagram: { usuario: '@nexum.academia.10', url: 'https://www.instagram.com/nexum.academia.10/' },
   telefono: '999 286 799 / 995 850 422 (también WhatsApp)',
   horario: 'Lunes a sábado, de 8:00 a. m. a 8:00 p. m.',
 };
@@ -52,10 +59,15 @@ export const datosLegales: {
   correoReclamos: 'nexum.academia.10@gmail.com',
 };
 
-export type TipoEvento = 'clase' | 'practica' | 'examen' | 'simulacro' | 'otro';
+export type TipoEvento = 'clase' | 'practica' | 'examen' | 'simulacro' | 'concurso' | 'otro';
 
 /** Eventos del cronograma (Q-05, Q-06). Fechas en ISO ("2027-01-09"). Los sábados son de simulacro. */
 export const eventosCronograma: Dato<{ fecha: string; titulo: string; tipo: TipoEvento }[]> = [
+  {
+    fecha: '2026-12-27',
+    titulo: 'Examen del concurso de becas (gratis, de 10:00 a. m. a 12:00 p. m.)',
+    tipo: 'concurso',
+  },
   { fecha: '2027-01-04', titulo: 'Inicio de clases', tipo: 'clase' },
   { fecha: '2027-01-09', titulo: '1.er examen semanal', tipo: 'examen' },
   { fecha: '2027-01-16', titulo: '2.º examen semanal', tipo: 'examen' },
