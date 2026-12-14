@@ -70,6 +70,18 @@ Sidebar: Dashboard · Matrículas · Alumnos · Docentes · Cursos y sílabos ·
 | `/admin/reportes` | Reportes | Rango de fechas, exportar CSV | `nexum_admin_reportes` | Exporta CSV (el botón PDF del prototipo se omite salvo que se pida) |
 | `/admin/configuracion` | Ajustes | Ciclo activo, fechas, turnos, contacto, medios de pago | A diseñar | — |
 
+## 3b. Panel docente (`DocenteLayout`, rol `docente`, o `admin` con `cursoSlug`; T-47)
+Todas las pantallas se limitan al curso del docente (`users/{uid}.cursoSlug`); son las mismas del admin con el curso fijo.
+| Ruta | Pantalla | Acciones | Notas |
+|---|---|---|---|
+| `/docente` | Inicio | Accesos a clases, material, notas y asistencia; ver el sílabo | Sin curso asignado: aviso, no se abre nada |
+| `/docente/clases` | Clases grabadas y en vivo de su curso | Agregar, editar, borrar | — |
+| `/docente/material` | Material de su curso | Agregar, editar, borrar | Enlaces de Drive (T-02) |
+| `/docente/notas` | Notas de su curso | Tabla editable | Sin DNI ni importación; las notas de simulacros no se editan |
+| `/docente/asistencia` | Asistencia de su curso | Marcar por fecha | Un registro por alumno, día y curso |
+
+El menú del admin que dicta un curso muestra "Mi panel docente"; el panel docente de un admin muestra "Panel admin". En `/admin/docentes` hay dos pestañas: **Accesos al panel** (dar acceso, editar rol y curso, reenviar correo, actualizar `listaClase`) y **Datos para el sitio**.
+
 ## 4. Solo desarrollo
 | Ruta | Propósito |
 |---|---|

@@ -24,6 +24,7 @@ Cuando Claude Code llegue a una tarea de esta lista, se detendrá y dará los pa
 | M18 | Cargar las cuentas de pago en Firestore (`configuracion/privada`) | 6 | ⏳ | Más fácil desde el panel: **Admin → Configuración → Datos de pago** (una vez desplegada la Fase 7). También desde la consola (pasos abajo). Los números no se guardan en el código ni en el repositorio (T-33) |
 | M20 | Revisar el uso de Firestore en la primera semana de clases (consola → Firestore Database → Uso) y avisar si las lecturas diarias pasan de 35 000 | 9 | ⏳ | Presupuesto en `03_modelo_de_datos.md`. En el plan gratuito no hay cobro: al llegar al límite, Firestore deja de responder hasta el día siguiente |
 | M21 | Probar el sitio publicado con datos reales y, después, activar App Check (enforcement) | 9 | ⏳ | Pasos abajo, en "M21 · Primera prueba en el sitio publicado" |
+| M22 | Dar acceso a los docentes desde **Admin → Docentes → Accesos al panel** (T-47) | 9 | ⏳ | Pasos abajo, en "M22 · Accesos de los docentes". No se toca la consola de Firebase |
 | M19 | Abrir en Excel un archivo exportado por el panel y confirmar que se ve bien | 7 | ✅ | Hecha el 2026-12-09: el .xlsx se ve bien (DNI con ceros, anchos, negrita, fechas, fórmula como texto). Los triángulos verdes del DNI son el aviso normal de Excel por "número guardado como texto" |
 
 ## Pasos detallados
@@ -103,3 +104,18 @@ La clave se creó como **reCAPTCHA Enterprise** (M8), así que se edita en Googl
    - `etiqueta`: `Yape` · `valor`: `999 286 799`.
 6. Clic en **Guardar**.
 7. Solo los alumnos activos y el admin pueden leer este documento (reglas desplegadas el 2026-12-09).
+
+### M22 · Accesos de los docentes (T-47)
+
+No hace falta entrar a la consola de Firebase: todo se hace desde el panel publicado.
+
+1. Entra a https://academianexum.web.app/login con tu cuenta de admin.
+2. Ve a **Docentes → Accesos al panel**. Tu cuenta ya aparece como "Administrador".
+3. Pulsa el lápiz de tu fila, elige **Curso que dicta: Álgebra** y guarda. En el menú aparecerá **Mi panel docente**.
+4. Pulsa **Dar acceso** para cada profesor: nombre, correo (el que te dio cada uno) y curso.
+   - Percy Mendoza: curso Trigonometría y marca **También es administrador**.
+   - Aldair Piñas: curso Geometría (sin marcar administrador).
+   - Jose Luis Canchanya: curso Aritmética (sin marcar administrador).
+5. A cada uno le llega un correo de Firebase para crear su contraseña (si no lo ve, que revise spam; puedes reenviarlo con el ícono del sobre).
+6. Pulsa **Actualizar lista de alumnos** una vez, para que los docentes vean a los alumnos aprobados antes de este cambio.
+7. Cuando cada profesor entre por **Intranet**, irá directo a su panel. Percy verá además **Panel admin** en el menú.

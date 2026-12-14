@@ -88,6 +88,14 @@ Leyenda: ✅ permitido · ❌ denegado · ⚠️ permitido con condiciones (ver 
 - `read`: `(isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin()`.
 - Las consultas del alumno **deben** incluir `where('alumnoId', '==', uid)`; si no, Firestore rechaza la consulta completa.
 - `write`: `isAdmin()`; `notas.nota` entre 0 y 20.
+- Docente (T-47): lee y escribe `notas` y `asistencias` solo de su curso (`isDocenteDe(cursoSlug)`); no toca notas con `simulacroId`; su asistencia siempre lleva `cursoSlug`. No lee `pagos`.
+
+### Docente (T-47)
+- `isDocente()`: `rol` `docente` o `admin`, `activo == true` y `cursoSlug` no vacío. `isDocenteDe(slug)`: además `cursoSlug == slug`.
+- `clases`, `clasesEnVivo`, `materiales`: lee, crea, edita y borra solo documentos de su curso (lo que había y lo que queda). Las consultas deben filtrar `cursoSlug`.
+- `listaClase`: lee (solo nombre, grado y si está activo). No lee `alumnos`, `solicitudesMatricula`, `pagos` ni nada más del admin.
+- `users`: solo su propio documento, sin poder cambiarlo.
+- Borrados del admin: `delete` va aparte de `create, update`, porque en un borrado no hay datos nuevos que validar.
 
 ### `comunicados`
 - `read`: `isAdmin() || (isAlumno() && resource.data.visibleDesde <= request.time)` (T-29: hay un solo turno, Q-06, y no hay comunicados solo para apoderados, Q-19).

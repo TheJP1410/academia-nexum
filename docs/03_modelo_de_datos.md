@@ -14,22 +14,23 @@ Convenciones:
 |---|---|---|---|
 | `users` | el propio usuario, admin | admin | admin |
 | `alumnos` | el propio alumno, admin | admin | admin |
+| `listaClase` | docente, admin | admin | admin |
 | `solicitudesMatricula` | admin | **cualquiera** (validado) | admin |
 | `configuracion` | público | admin | admin |
 | `ciclos` | público | admin | admin |
 | `cursos` | público | admin | admin |
 | `docentes` | público (si `publicado`), admin | admin | admin |
 | `eventosCronograma` | público | admin | admin |
-| `clases` | alumno, admin | admin | admin |
-| `clasesEnVivo` | alumno, admin | admin | admin |
-| `materiales` | alumno, admin | admin | admin |
+| `clases` | alumno, docente (su curso), admin | docente (su curso), admin | docente (su curso), admin |
+| `clasesEnVivo` | alumno, docente (su curso), admin | docente (su curso), admin | docente (su curso), admin |
+| `materiales` | alumno, docente (su curso), admin | docente (su curso), admin | docente (su curso), admin |
 | `bancoPreguntas` | alumno, admin | admin | admin |
 | `simulacros` | alumno (si `publicado`), admin | admin | admin |
 | `simulacrosClaves` | admin | admin | admin |
 | `solucionarios` | alumno (si resultados publicados), admin | admin | admin |
 | `intentos` | el propio alumno, admin | el propio alumno (una vez) | admin |
-| `notas` | el propio alumno, admin | admin | admin |
-| `asistencias` | el propio alumno, admin | admin | admin |
+| `notas` | el propio alumno, docente (su curso), admin | docente (su curso, sin `simulacroId`), admin | docente (su curso, sin `simulacroId`), admin |
+| `asistencias` | el propio alumno, docente (su curso), admin | docente (con su `cursoSlug`), admin | docente (con su `cursoSlug`), admin |
 | `pagos` | el propio alumno, admin | admin | admin |
 | `comunicados` | alumno (destinatario y ya visible), admin | admin | admin |
 | `noticias` | público (si `publicada`), admin | admin | admin |
@@ -45,7 +46,8 @@ Convenciones:
 ### `users/{uid}`
 | Campo | Tipo | Notas |
 |---|---|---|
-| `rol` | `'alumno' \| 'admin'` | Inmutable para el propio usuario |
+| `rol` | `'alumno' \| 'admin' \| 'docente'` | Inmutable para el propio usuario. `docente` desde T-47 |
+| `cursoSlug` | string? | Curso que dicta (T-47). Obligatorio si `rol == 'docente'`; opcional en un admin que también es docente; nunca en un alumno |
 | `nombre` | string ≤ 120 | |
 | `email` | string ≤ 254 | |
 | `alumnoId` | string? | Igual al `uid` (DECISIONES T-01) |
@@ -55,6 +57,18 @@ Convenciones:
 ```json
 { "rol": "alumno", "nombre": "Alumno Demo Uno", "email": "demo1@ejemplo.test", "alumnoId": "<uid>", "activo": true, "creadoEn": "<ts>" }
 ```
+
+**Docente** en las tablas significa `rol` `docente` o `admin`, `activo == true` y con `cursoSlug`; "su curso" = documentos con ese `cursoSlug` (las consultas deben filtrar por él).
+
+### `listaClase/{uid}` (T-47)
+Copia mínima de la ficha para el panel docente: así un docente pone notas y asistencia sin leer `alumnos` (DNI, apoderado).
+| Campo | Tipo | Notas |
+|---|---|---|
+| `nombres`, `apellidos` | string ≤ 80 | |
+| `grado` | igual que en `alumnos` | |
+| `activo` | bool | `estado == 'activo'` de la ficha |
+
+La escribe el admin al aprobar una matrícula, al editar o dar de baja a un alumno, y con "Actualizar lista de alumnos" (Admin → Docentes).
 
 ### `alumnos/{uid}`
 | Campo | Tipo | Notas |

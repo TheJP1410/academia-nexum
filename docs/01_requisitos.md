@@ -10,7 +10,7 @@
 | **Alumno** | Matriculado y aprobado por el admin; cuenta con `rol: 'alumno'` y `activo: true` | `/intranet/*` |
 | **Admin** | Coordinación de NEXUM; cuenta con `rol: 'admin'` | `/admin/*` |
 | **Apoderado** | Padre, madre o tutor. Hoy solo es un dato dentro de la matrícula. Si Q-11 decide que tiene acceso propio, se agregará como actor | `PENDIENTE("Q-11 acceso del apoderado")` |
-| **Docente** | Solo aparece como dato público (nombre, curso, formación). No inicia sesión en esta versión | Ninguno |
+| **Docente** | Aparece como dato público (nombre, curso, formación). Desde T-47 inicia sesión en `/docente`: clases, material, notas y asistencia **solo de su curso**. De los alumnos ve solo nombre y grado. Un admin puede ser también docente de un curso | Cuenta creada por el admin en Admin → Docentes → Accesos al panel |
 
 ## 2. Requisitos funcionales
 
