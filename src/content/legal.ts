@@ -33,7 +33,7 @@ const proveedor: Parrafo[] = [
 
 export const politicaPrivacidad: DocumentoLegal = {
   titulo: 'Política de privacidad',
-  version: '2026-12-09',
+  version: '2026-12-13',
   secciones: [
     {
       titulo: 'Responsable del tratamiento',
@@ -90,7 +90,7 @@ export const politicaPrivacidad: DocumentoLegal = {
       titulo: 'Dónde se guardan los datos y quién los ve',
       parrafos: [
         [
-          'Los datos se guardan en Cloud Firestore (Google Firebase), en servidores de la región southamerica-west1 (Santiago de Chile). El acceso está restringido por reglas de seguridad: cada alumno ve solo su información y solo el personal administrador de la academia ve los datos de matrícula y de todos los alumnos.',
+          'Los datos se guardan en Cloud Firestore (Google Firebase), en servidores de la región southamerica-west1 (Santiago de Chile). El acceso está restringido por reglas de seguridad: cada alumno ve solo su información y solo el personal administrador de la academia ve los datos de matrícula y de todos los alumnos. Cada docente ve únicamente el nombre y el grado de los alumnos, para registrar las notas y la asistencia de su curso; no ve el DNI, el colegio, los datos del apoderado ni los pagos.',
         ],
         [
           'Para dar el servicio usamos herramientas de Google: Firebase (sitio web, cuentas y base de datos), Google Meet (clases en vivo), YouTube con videos no listados (clases grabadas) y Google Drive (separatas). Google trata los datos como proveedor de estos servicios, según sus propias políticas. Esto implica que los datos pueden alojarse fuera del Perú.',
