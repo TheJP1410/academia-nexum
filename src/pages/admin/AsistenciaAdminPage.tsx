@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { AvisoSinCiclo } from '../../admin/comunes';
+import { useCursoFijo } from '../../admin/cursoFijo';
 import { nombreAlumno, useAlumnos, useCicloActivo } from '../../admin/ganchos';
-import { guardarEnLote, listarDonde, mensajeError } from '../../admin/datos';
+import { guardarEnLote, listarDondeTodos, mensajeError } from '../../admin/datos';
 import { aInputFecha, deInputFecha } from '../../admin/utiles';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -9,6 +10,7 @@ import { Table } from '../../components/ui/Table';
 import { textosIntranet } from '../../content/intranet';
 import { ConDatos } from '../../intranet/ConDatos';
 import { Pagina } from '../../intranet/comunes';
+import { nombreCurso } from '../../intranet/formato';
 import type { EstadoAsistencia } from '../../intranet/tipos';
 import { useDatos } from '../../intranet/useDatos';
 import { cn } from '../../utils/cn';
@@ -16,18 +18,30 @@ import { cn } from '../../utils/cn';
 const ESTADOS: EstadoAsistencia[] = ['presente', 'tardanza', 'falta'];
 const etiquetas = textosIntranet.asistencia.estados;
 
-/** Asistencia por fecha (un turno, Q-06). Un documento por alumno y día: id "{uid}_{AAAA-MM-DD}". */
+/**
+ * Asistencia por fecha (un turno, Q-06). Admin: un documento por alumno y día, id "{uid}_{AAAA-MM-DD}".
+ * Docente (T-47): uno por alumno, día y curso, id "{uid}_{AAAA-MM-DD}_{curso}", siempre con cursoSlug.
+ */
 export default function AsistenciaAdminPage() {
   const { ciclo, listo } = useCicloActivo();
   const alumnos = useAlumnos();
+  const cursoFijo = useCursoFijo();
   const [dia, setDia] = useState(aInputFecha(new Date()));
   const [marcas, setMarcas] = useState<Record<string, EstadoAsistencia>>({});
   const [m, setM] = useState<{ ok: boolean; texto: string } | null>(null);
   const [ocupado, setOcupado] = useState(false);
   const fechaDia = deInputFecha(dia);
 
-  const existentes = useDatos(fechaDia ? `admin:asistencia:${dia}` : null, () =>
-    listarDonde<{ alumnoId: string; estado: EstadoAsistencia }>('asistencias', 'fecha', fechaDia),
+  const existentes = useDatos(fechaDia ? `admin:asistencia:${dia}:${cursoFijo ?? 'general'}` : null, () =>
+    listarDondeTodos<{ alumnoId: string; estado: EstadoAsistencia; cursoSlug?: string }>(
+      'asistencias',
+      cursoFijo
+        ? [
+            ['fecha', fechaDia],
+            ['cursoSlug', cursoFijo],
+          ]
+        : [['fecha', fechaDia]],
+    ).then((l) => (cursoFijo ? l : l.filter((a) => !a.cursoSlug))),
   );
   const guardadas: Record<string, EstadoAsistencia> =
     existentes.estado === 'listo' ? Object.fromEntries(existentes.datos.map((a) => [a.alumnoId, a.estado])) : {};
@@ -39,8 +53,14 @@ export default function AsistenciaAdminPage() {
     const ops = alumnos.datos
       .filter((a) => estado(a.id))
       .map((a) => ({
-        ruta: `asistencias/${a.id}_${dia}`,
-        datos: { alumnoId: a.id, cicloId: ciclo, fecha: fechaDia, estado: estado(a.id)! },
+        ruta: cursoFijo ? `asistencias/${a.id}_${dia}_${cursoFijo}` : `asistencias/${a.id}_${dia}`,
+        datos: {
+          alumnoId: a.id,
+          cicloId: ciclo,
+          fecha: fechaDia,
+          estado: estado(a.id)!,
+          ...(cursoFijo ? { cursoSlug: cursoFijo } : {}),
+        },
       }));
     setOcupado(true);
     try {
@@ -56,7 +76,10 @@ export default function AsistenciaAdminPage() {
   }
 
   return (
-    <Pagina titulo="Asistencia" intro="Marca la asistencia del día. Los alumnos la ven en su calendario.">
+    <Pagina
+      titulo={cursoFijo ? `Asistencia de ${nombreCurso(cursoFijo)}` : 'Asistencia'}
+      intro="Marca la asistencia del día. Los alumnos la ven en su calendario."
+    >
       <AvisoSinCiclo ciclo={ciclo} listo={listo} />
       <div className="mb-gutter-md flex flex-wrap items-end justify-between gap-gutter-md">
         <div className="w-full sm:w-48">

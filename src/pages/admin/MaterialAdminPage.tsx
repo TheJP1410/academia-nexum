@@ -1,4 +1,5 @@
 import { AvisoSinCiclo } from '../../admin/comunes';
+import { useCursoFijo } from '../../admin/cursoFijo';
 import { opcionesCurso, useCicloActivo } from '../../admin/ganchos';
 import { Crud } from '../../admin/Crud';
 import { esEnlaceDrive } from '../../admin/utiles';
@@ -11,9 +12,12 @@ const tipos = textosIntranet.material.tipos;
 /** Material en Google Drive (T-02: sin subida de archivos). */
 export default function MaterialAdminPage() {
   const { ciclo, listo } = useCicloActivo();
+  // Panel docente (T-47): solo su curso; el curso no se elige.
+  const cursoFijo = useCursoFijo();
   return (
     <Crud<Omit<Material, 'id'> & { cicloId: string }>
-      titulo="Material"
+      titulo={cursoFijo ? `Material de ${nombreCurso(cursoFijo)}` : 'Material'}
+      filtro={cursoFijo ? { campo: 'cursoSlug', valor: cursoFijo } : undefined}
       intro={
         <>
           <AvisoSinCiclo ciclo={ciclo} listo={listo} />
@@ -23,7 +27,17 @@ export default function MaterialAdminPage() {
       coleccion="materiales"
       etiquetaNuevo="Agregar material"
       campos={[
-        { clave: 'cursoSlug', etiqueta: 'Curso', tipo: 'select', opciones: opcionesCurso, obligatorio: true },
+        ...(cursoFijo
+          ? []
+          : [
+              {
+                clave: 'cursoSlug',
+                etiqueta: 'Curso',
+                tipo: 'select' as const,
+                opciones: opcionesCurso,
+                obligatorio: true,
+              },
+            ]),
         { clave: 'semana', etiqueta: 'Semana', tipo: 'numero', obligatorio: true },
         {
           clave: 'tipo',
@@ -36,7 +50,14 @@ export default function MaterialAdminPage() {
         { clave: 'driveUrl', etiqueta: 'Enlace de Google Drive', obligatorio: true, ancho: true },
         { clave: 'descripcion', etiqueta: 'Descripción (opcional)', ancho: true },
       ]}
-      nuevo={() => ({ cursoSlug: '', semana: '1', tipo: 'separata', titulo: '', driveUrl: '', descripcion: '' })}
+      nuevo={() => ({
+        cursoSlug: cursoFijo ?? '',
+        semana: '1',
+        tipo: 'separata',
+        titulo: '',
+        driveUrl: '',
+        descripcion: '',
+      })}
       deDocumento={(d) => ({
         cursoSlug: d.cursoSlug,
         semana: String(d.semana),
@@ -54,7 +75,7 @@ export default function MaterialAdminPage() {
         if (!cicloId) return 'Configura primero el ciclo activo.';
         return {
           cicloId,
-          cursoSlug: v.cursoSlug,
+          cursoSlug: cursoFijo ?? v.cursoSlug,
           semana,
           tipo: v.tipo,
           titulo: String(v.titulo).trim(),
@@ -64,7 +85,9 @@ export default function MaterialAdminPage() {
       }}
       ordenar={(a, b) => a.cursoSlug.localeCompare(b.cursoSlug) || a.semana - b.semana}
       columnas={[
-        { clave: 'curso', encabezado: 'Curso', celda: (d) => nombreCurso(d.cursoSlug) },
+        ...(cursoFijo
+          ? []
+          : [{ clave: 'curso', encabezado: 'Curso', celda: (d: Material) => nombreCurso(d.cursoSlug) }]),
         { clave: 'sem', encabezado: 'Semana', numerica: true, celda: (d) => d.semana },
         { clave: 'tipo', encabezado: 'Tipo', celda: (d) => tipos[d.tipo] },
         { clave: 'titulo', encabezado: 'Título', celda: (d) => d.titulo },

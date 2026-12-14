@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AvisoSinCiclo } from '../../admin/comunes';
+import { useCursoFijo } from '../../admin/cursoFijo';
 import { nombreAlumno, opcionesCurso, useAlumnos, useCicloActivo } from '../../admin/ganchos';
 import { guardarEnLote, listarDonde, mensajeError } from '../../admin/datos';
 import { aInputFecha, deInputFecha, idNota, leerNota, leerTabla } from '../../admin/utiles';
@@ -12,6 +13,7 @@ import { Table } from '../../components/ui/Table';
 import { Textarea } from '../../components/ui/Textarea';
 import { ConDatos } from '../../intranet/ConDatos';
 import { Pagina } from '../../intranet/comunes';
+import { nombreCurso } from '../../intranet/formato';
 import type { Nota } from '../../intranet/tipos';
 import { useDatos } from '../../intranet/useDatos';
 
@@ -29,7 +31,10 @@ interface FilaImport {
 export default function NotasAdminPage() {
   const { ciclo, listo } = useCicloActivo();
   const alumnos = useAlumnos();
-  const [curso, setCurso] = useState('algebra');
+  // Panel docente (T-47): su curso fijo, sin DNI ni importación, y sin tocar las notas de simulacros.
+  const cursoFijo = useCursoFijo();
+  const [cursoElegido, setCurso] = useState('algebra');
+  const curso = cursoFijo ?? cursoElegido;
   const [evaluacion, setEvaluacion] = useState('');
   const [fechaEval, setFechaEval] = useState('');
   const [elegida, setElegida] = useState<string | null>(null);
@@ -92,6 +97,7 @@ export default function NotasAdminPage() {
       const v = valor(a.id).trim();
       // Si ya hay una nota de esa evaluación (aunque tenga otro id), se reemplaza la misma.
       const previa = existentes.datos.find((n) => n.alumnoId === a.id);
+      if (cursoFijo && previa?.simulacroId) continue;
       const ruta = `notas/${previa?.id ?? idNota(a.id, curso, elegida)}`;
       if (v) {
         ops.push({
@@ -124,7 +130,14 @@ export default function NotasAdminPage() {
   }
 
   return (
-    <Pagina titulo="Notas" intro="Elige curso y evaluación; escribe las notas (0 a 20) o impórtalas.">
+    <Pagina
+      titulo={cursoFijo ? `Notas de ${nombreCurso(cursoFijo)}` : 'Notas'}
+      intro={
+        cursoFijo
+          ? 'Escribe el nombre de la evaluación y pon las notas (0 a 20).'
+          : 'Elige curso y evaluación; escribe las notas (0 a 20) o impórtalas.'
+      }
+    >
       <AvisoSinCiclo ciclo={ciclo} listo={listo} />
       <Card className="mb-gutter-lg">
         <form
@@ -139,14 +152,16 @@ export default function NotasAdminPage() {
             }
           }}
         >
-          <div className="w-full sm:w-56">
-            <Select
-              etiqueta="Curso"
-              opciones={opcionesCurso}
-              value={curso}
-              onChange={(e) => (setCurso(e.target.value), setElegida(null))}
-            />
-          </div>
+          {!cursoFijo && (
+            <div className="w-full sm:w-56">
+              <Select
+                etiqueta="Curso"
+                opciones={opcionesCurso}
+                value={curso}
+                onChange={(e) => (setCurso(e.target.value), setElegida(null))}
+              />
+            </div>
+          )}
           <div className="w-full sm:w-64">
             <Input
               etiqueta="Evaluación"
@@ -177,13 +192,15 @@ export default function NotasAdminPage() {
                       />
                     </div>
                     <div className="flex gap-gutter-sm">
-                      <Button
-                        variante="outline"
-                        icono="upload"
-                        onClick={() => (setImportar(true), setVista(null), setTextoImport(''))}
-                      >
-                        Importar
-                      </Button>
+                      {!cursoFijo && (
+                        <Button
+                          variante="outline"
+                          icono="upload"
+                          onClick={() => (setImportar(true), setVista(null), setTextoImport(''))}
+                        >
+                          Importar
+                        </Button>
+                      )}
                       <Button icono="save" cargando={ocupado} onClick={() => void guardarNotas()}>
                         Guardar notas
                       </Button>
@@ -203,12 +220,16 @@ export default function NotasAdminPage() {
                     claveFila={(a) => a.id}
                     columnas={[
                       { clave: 'alumno', encabezado: 'Alumno', celda: (a) => nombreAlumno(a) },
-                      { clave: 'dni', encabezado: 'DNI', celda: (a) => a.dni },
+                      ...(cursoFijo ? [] : [{ clave: 'dni', encabezado: 'DNI', celda: (a: { dni: string }) => a.dni }]),
                       {
                         clave: 'nota',
                         encabezado: 'Nota',
                         celda: (a) => {
                           const v = valor(a.id);
+                          const deSimulacro =
+                            cursoFijo !== null &&
+                            existentes.estado === 'listo' &&
+                            existentes.datos.some((n) => n.alumnoId === a.id && n.simulacroId);
                           const malo = v.trim() !== '' && leerNota(v) === null;
                           return (
                             <input
@@ -216,6 +237,8 @@ export default function NotasAdminPage() {
                               inputMode="decimal"
                               className={`w-20 rounded-md border px-2 py-1 text-right ${malo ? 'border-error' : 'border-outline-light'}`}
                               value={v}
+                              disabled={deSimulacro}
+                              title={deSimulacro ? 'Nota de un simulacro: la cambia el administrador.' : undefined}
                               onChange={(e) => setValores({ ...valores, [a.id]: e.target.value })}
                             />
                           );

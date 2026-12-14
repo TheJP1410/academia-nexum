@@ -9,7 +9,7 @@ import { Textarea } from '../components/ui/Textarea';
 import { ConDatos } from '../intranet/ConDatos';
 import { Pagina, TextoConFormulas } from '../intranet/comunes';
 import { useDatos } from '../intranet/useDatos';
-import { borrar, guardar, listar, mensajeError, type ConId } from './datos';
+import { borrar, guardar, listar, listarDonde, mensajeError, type ConId } from './datos';
 
 export type Valores = Record<string, string | boolean>;
 
@@ -43,11 +43,17 @@ interface Props<T> {
   vacio?: string;
   /** Dentro de otra página (pestañas): título h2 en vez de una página completa. */
   incrustado?: boolean;
+  /** Solo los documentos con campo == valor (panel docente: su curso). Las reglas exigen este filtro. */
+  filtro?: { campo: string; valor: string };
 }
 
 /** Lista + formulario modal + borrado con confirmación. Las reglas validan cada escritura. */
 export function Crud<T>(p: Props<T>) {
-  const consulta = useDatos(`admin:${p.coleccion}`, () => listar<T>(p.coleccion));
+  const { filtro } = p;
+  const consulta = useDatos(
+    filtro ? `admin:${p.coleccion}:${filtro.campo}=${filtro.valor}` : `admin:${p.coleccion}`,
+    () => (filtro ? listarDonde<T>(p.coleccion, filtro.campo, filtro.valor) : listar<T>(p.coleccion)),
+  );
   const [edicion, setEdicion] = useState<{ id: string | null; valores: Valores; previo?: ConId<T> } | null>(null);
   const [aBorrar, setABorrar] = useState<ConId<T> | null>(null);
   const [error, setError] = useState<string | null>(null);

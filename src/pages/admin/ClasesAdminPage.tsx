@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AvisoSinCiclo } from '../../admin/comunes';
+import { useCursoFijo } from '../../admin/cursoFijo';
 import { opcionesCurso, useCicloActivo } from '../../admin/ganchos';
 import { Crud } from '../../admin/Crud';
 import {
@@ -20,6 +21,15 @@ import type { Clase, ClaseEnVivo } from '../../intranet/tipos';
 export default function ClasesAdminPage() {
   const [pestana, setPestana] = useState('grabadas');
   const { ciclo, listo } = useCicloActivo();
+  // Panel docente (T-47): solo su curso; el curso no se elige.
+  const cursoFijo = useCursoFijo();
+  const filtro = cursoFijo ? { campo: 'cursoSlug', valor: cursoFijo } : undefined;
+  const campoCurso = cursoFijo
+    ? []
+    : [{ clave: 'cursoSlug', etiqueta: 'Curso', tipo: 'select' as const, opciones: opcionesCurso, obligatorio: true }];
+  const columnaCurso = cursoFijo
+    ? []
+    : [{ clave: 'curso', encabezado: 'Curso', celda: (d: { cursoSlug: string }) => nombreCurso(d.cursoSlug) }];
 
   const grabadas = (
     <Crud<Omit<Clase, 'id'>>
@@ -28,8 +38,9 @@ export default function ClasesAdminPage() {
       coleccion="clases"
       incrustado
       etiquetaNuevo="Agregar clase grabada"
+      filtro={filtro}
       campos={[
-        { clave: 'cursoSlug', etiqueta: 'Curso', tipo: 'select', opciones: opcionesCurso, obligatorio: true },
+        ...campoCurso,
         { clave: 'semana', etiqueta: 'Semana', tipo: 'numero', obligatorio: true },
         { clave: 'titulo', etiqueta: 'Título', obligatorio: true, ancho: true },
         {
@@ -43,7 +54,7 @@ export default function ClasesAdminPage() {
         { clave: 'duracion', etiqueta: 'Duración (opcional)', ayuda: 'Ej.: 1 h 30 min' },
       ]}
       nuevo={() => ({
-        cursoSlug: '',
+        cursoSlug: cursoFijo ?? '',
         semana: '1',
         titulo: '',
         enlace: '',
@@ -69,7 +80,7 @@ export default function ClasesAdminPage() {
         if (!cicloId) return 'Configura primero el ciclo activo.';
         return {
           cicloId,
-          cursoSlug: v.cursoSlug,
+          cursoSlug: cursoFijo ?? v.cursoSlug,
           semana,
           titulo: String(v.titulo).trim(),
           fecha: f,
@@ -79,7 +90,7 @@ export default function ClasesAdminPage() {
       }}
       ordenar={(a, b) => b.fecha.getTime() - a.fecha.getTime()}
       columnas={[
-        { clave: 'curso', encabezado: 'Curso', celda: (d) => nombreCurso(d.cursoSlug) },
+        ...columnaCurso,
         { clave: 'sem', encabezado: 'Semana', numerica: true, celda: (d) => d.semana },
         { clave: 'titulo', encabezado: 'Título', celda: (d) => d.titulo },
         { clave: 'fecha', encabezado: 'Fecha', celda: (d) => fecha(d.fecha) },
@@ -108,8 +119,9 @@ export default function ClasesAdminPage() {
       coleccion="clasesEnVivo"
       incrustado
       etiquetaNuevo="Programar clase en vivo"
+      filtro={filtro}
       campos={[
-        { clave: 'cursoSlug', etiqueta: 'Curso', tipo: 'select', opciones: opcionesCurso, obligatorio: true },
+        ...campoCurso,
         { clave: 'fechaHora', etiqueta: 'Fecha y hora (Lima)', tipo: 'fechaHora', obligatorio: true },
         {
           clave: 'enlace',
@@ -120,7 +132,7 @@ export default function ClasesAdminPage() {
         },
         { clave: 'titulo', etiqueta: 'Título (opcional)', ancho: true },
       ]}
-      nuevo={() => ({ cursoSlug: '', fechaHora: '', enlace: '', titulo: '' })}
+      nuevo={() => ({ cursoSlug: cursoFijo ?? '', fechaHora: '', enlace: '', titulo: '' })}
       deDocumento={(d) => ({
         cursoSlug: d.cursoSlug,
         fechaHora: aInputFechaHora(d.fechaHora),
@@ -135,7 +147,7 @@ export default function ClasesAdminPage() {
         if (!cicloId) return 'Configura primero el ciclo activo.';
         return {
           cicloId,
-          cursoSlug: v.cursoSlug,
+          cursoSlug: cursoFijo ?? v.cursoSlug,
           turno: previo?.turno ?? TURNO_MATRICULA,
           fechaHora: f,
           enlace: String(v.enlace).trim(),
@@ -144,7 +156,7 @@ export default function ClasesAdminPage() {
       }}
       ordenar={(a, b) => b.fechaHora.getTime() - a.fechaHora.getTime()}
       columnas={[
-        { clave: 'curso', encabezado: 'Curso', celda: (d) => nombreCurso(d.cursoSlug) },
+        ...columnaCurso,
         { clave: 'fecha', encabezado: 'Fecha y hora', celda: (d) => fechaHoraCorta(d.fechaHora) },
         { clave: 'titulo', encabezado: 'Título', celda: (d) => d.titulo ?? '—' },
         { clave: 'enlace', encabezado: 'Meet', celda: (d) => d.enlace.replace('https://', '') },
@@ -153,7 +165,7 @@ export default function ClasesAdminPage() {
   );
 
   return (
-    <Pagina titulo="Clases">
+    <Pagina titulo={cursoFijo ? `Clases de ${nombreCurso(cursoFijo)}` : 'Clases'}>
       <AvisoSinCiclo ciclo={ciclo} listo={listo} />
       <Tabs
         titulo="Tipo de clase"

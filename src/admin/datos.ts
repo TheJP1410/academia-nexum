@@ -23,6 +23,14 @@ export async function listarDonde<T>(coleccion: string, campo: string, valor: un
   return snap.docs.map((d) => ({ id: d.id, ...(convertir(d.data()) as T) }));
 }
 
+/** Consulta con varias igualdades (p. ej. fecha y curso). */
+export async function listarDondeTodos<T>(coleccion: string, filtros: [string, unknown][]): Promise<ConId<T>[]> {
+  const f = await fs();
+  const q = f.query(f.collection(f.db, coleccion), ...filtros.map(([c, v]) => f.where(c, '==', v)));
+  const snap = await f.getDocs(q);
+  return snap.docs.map((d) => ({ id: d.id, ...(convertir(d.data()) as T) }));
+}
+
 export async function leer<T>(ruta: string): Promise<T | null> {
   const f = await fs();
   const snap = await f.getDoc(f.doc(f.db, ruta));
