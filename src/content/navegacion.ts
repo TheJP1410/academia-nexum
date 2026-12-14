@@ -57,6 +57,23 @@ export const navAlumno: EnlacePanel[] = [
   { etiqueta: 'Mi perfil', a: '/intranet/perfil', icono: 'person' },
 ];
 
+export const navDocente: EnlacePanel[] = [
+  { etiqueta: 'Inicio', a: '/docente', icono: 'home', exacto: true },
+  { etiqueta: 'Clases', a: '/docente/clases', icono: 'video_library' },
+  { etiqueta: 'Material', a: '/docente/material', icono: 'folder_open' },
+  { etiqueta: 'Notas', a: '/docente/notas', icono: 'grading' },
+  { etiqueta: 'Asistencia', a: '/docente/asistencia', icono: 'fact_check' },
+];
+
+/** Enlaces para cambiar de panel cuando un admin también es docente (T-47). */
+export const enlacePanelDocente: EnlacePanel = { etiqueta: 'Mi panel docente', a: '/docente', icono: 'co_present' };
+export const enlacePanelAdmin: EnlacePanel = {
+  etiqueta: 'Panel admin',
+  a: '/admin',
+  icono: 'admin_panel_settings',
+  exacto: true,
+};
+
 export const navAdmin: EnlacePanel[] = [
   { etiqueta: 'Dashboard', a: '/admin', icono: 'dashboard', exacto: true },
   { etiqueta: 'Matrículas', a: '/admin/matriculas', icono: 'how_to_reg' },

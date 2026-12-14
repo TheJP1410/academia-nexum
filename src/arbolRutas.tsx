@@ -6,6 +6,7 @@ import { AuthProvider } from './auth/AuthProvider';
 const PublicZone = lazy(() => import('./pages/public/PublicZone'));
 const AlumnoZone = lazy(() => import('./pages/alumno/AlumnoZone'));
 const AdminZone = lazy(() => import('./pages/admin/AdminZone'));
+const DocenteZone = lazy(() => import('./pages/docente/DocenteZone'));
 
 function Cargando() {
   return (
@@ -58,6 +59,14 @@ export const arbolRutas: RouteObject[] = [
             element: (
               <Zona>
                 <AdminZone />
+              </Zona>
+            ),
+          },
+          {
+            path: '/docente/*',
+            element: (
+              <Zona>
+                <DocenteZone />
               </Zona>
             ),
           },

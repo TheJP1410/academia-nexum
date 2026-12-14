@@ -16,6 +16,7 @@ export interface RutaInfo {
 export const ZONA_PUBLICA = '/';
 export const ZONA_ALUMNO = '/intranet';
 export const ZONA_ADMIN = '/admin';
+export const ZONA_DOCENTE = '/docente';
 
 export const rutasPublicas: RutaInfo[] = [
   { path: '', titulo: 'Inicio', fase: 3 },
@@ -72,6 +73,15 @@ export const rutasAdmin: RutaInfo[] = [
   { path: 'mensajes', titulo: 'Mensajes de contacto', fase: 7 },
   { path: 'reportes', titulo: 'Reportes', fase: 7 },
   { path: 'configuracion', titulo: 'Configuración', fase: 7 },
+];
+
+/** Panel docente (T-47): cada docente trabaja solo con su curso. */
+export const rutasDocente: RutaInfo[] = [
+  { path: '', titulo: 'Inicio', fase: 8 },
+  { path: 'clases', titulo: 'Clases de mi curso', fase: 8 },
+  { path: 'material', titulo: 'Material de mi curso', fase: 8 },
+  { path: 'notas', titulo: 'Notas de mi curso', fase: 8 },
+  { path: 'asistencia', titulo: 'Asistencia de mi curso', fase: 8 },
 ];
 
 /** Une la zona con la ruta relativa: ('/intranet', 'notas') → '/intranet/notas'. */
