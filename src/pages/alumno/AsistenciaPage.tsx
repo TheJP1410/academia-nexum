@@ -21,7 +21,14 @@ const COLORES: Record<EstadoAsistencia, string> = {
 
 /** Calendario mensual (lunes a domingo) con el estado de cada día. */
 function Calendario({ lista }: { lista: Asistencia[] }) {
-  const porDia = new Map(lista.map((a) => [diaLima(a.fecha), a.estado]));
+  // Un día puede tener varias marcas (una por curso, T-47): se muestra la más seria.
+  const peso: Record<EstadoAsistencia, number> = { presente: 0, tardanza: 1, falta: 2 };
+  const porDia = new Map<string, EstadoAsistencia>();
+  for (const a of lista) {
+    const dia = diaLima(a.fecha);
+    const previo = porDia.get(dia);
+    if (!previo || peso[a.estado] > peso[previo]) porDia.set(dia, a.estado);
+  }
   const ultimo = lista.at(-1)?.fecha ?? new Date();
   const [ref, setRef] = useState(() => {
     const [a, m] = diaLima(ultimo).split('-').map(Number);
