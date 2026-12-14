@@ -12,7 +12,7 @@ import type { Rol } from './tipos';
  * Protección de una zona por rol. Es solo experiencia de usuario: la barrera real son
  * las reglas de Firestore (docs/04_reglas_de_seguridad.md).
  */
-export function RutaProtegida({ rol, children }: { rol: Rol; children: ReactNode }) {
+export function RutaProtegida({ rol, children }: { rol: Rol | Rol[]; children: ReactNode }) {
   const { sesion, cerrarSesion } = useAuth();
   const { pathname, search } = useLocation();
 
@@ -73,7 +73,8 @@ export function RutaProtegida({ rol, children }: { rol: Rol; children: ReactNode
     );
   }
 
-  if (sesion.perfil.rol !== rol) return <Navigate to={inicioSegunRol(sesion.perfil.rol)} replace />;
+  const permitidos = Array.isArray(rol) ? rol : [rol];
+  if (!permitidos.includes(sesion.perfil.rol)) return <Navigate to={inicioSegunRol(sesion.perfil.rol)} replace />;
 
   return children;
 }

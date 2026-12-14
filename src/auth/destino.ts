@@ -1,8 +1,8 @@
-import { ZONA_ADMIN, ZONA_ALUMNO } from '../rutas';
+import { ZONA_ADMIN, ZONA_ALUMNO, ZONA_DOCENTE } from '../rutas';
 import type { Rol } from './tipos';
 
 export function inicioSegunRol(rol: Rol): string {
-  return rol === 'admin' ? ZONA_ADMIN : ZONA_ALUMNO;
+  return rol === 'admin' ? ZONA_ADMIN : rol === 'docente' ? ZONA_DOCENTE : ZONA_ALUMNO;
 }
 
 /**

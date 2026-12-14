@@ -14,7 +14,7 @@ const EVENTO = 'nexum:sesion';
 function leer(): Rol | null {
   try {
     const v = window.localStorage.getItem(CLAVE);
-    return v === 'alumno' || v === 'admin' ? v : null;
+    return v === 'alumno' || v === 'admin' || v === 'docente' ? v : null;
   } catch {
     return null;
   }
@@ -55,6 +55,7 @@ export function useSesionRecordada(): Rol | null {
 
 export function accesoSegunSesion(rol: Rol | null): { a: string; etiqueta: string } {
   if (rol === 'admin') return { a: inicioSegunRol(rol), etiqueta: 'Panel admin' };
+  if (rol === 'docente') return { a: inicioSegunRol(rol), etiqueta: 'Panel docente' };
   if (rol === 'alumno') return { a: inicioSegunRol(rol), etiqueta: 'Mi intranet' };
   return { a: '/login', etiqueta: 'Intranet' };
 }

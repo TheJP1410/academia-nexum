@@ -5,6 +5,13 @@ describe('destino después del login', () => {
   it('cada rol va a su zona', () => {
     expect(inicioSegunRol('alumno')).toBe('/intranet');
     expect(inicioSegunRol('admin')).toBe('/admin');
+    expect(inicioSegunRol('docente')).toBe('/docente');
+  });
+
+  it('un docente nunca es enviado a /admin ni a /intranet', () => {
+    expect(destinoTrasLogin('docente', '/docente/notas')).toBe('/docente/notas');
+    expect(destinoTrasLogin('docente', '/admin/alumnos')).toBe('/docente');
+    expect(destinoTrasLogin('docente', '/intranet')).toBe('/docente');
   });
 
   it('respeta la ruta pedida dentro de la zona del rol', () => {

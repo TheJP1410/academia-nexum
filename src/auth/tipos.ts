@@ -1,5 +1,5 @@
 /** Perfil de acceso (docs/03_modelo_de_datos.md, users/{uid}). */
-export type Rol = 'alumno' | 'admin';
+export type Rol = 'alumno' | 'admin' | 'docente';
 
 export interface Perfil {
   uid: string;
@@ -7,6 +7,8 @@ export interface Perfil {
   nombre: string;
   email: string;
   activo: boolean;
+  /** Curso que dicta (docente, o admin que también es docente; T-47). */
+  cursoSlug?: string;
 }
 
 export type Sesion =

@@ -50,7 +50,14 @@ async function leerPerfil(f: Cargado, uid: string): Promise<Perfil | null> {
   const snap = await f.getDoc(f.doc(f.db, 'users', uid));
   if (!snap.exists()) return null;
   const d = snap.data();
-  return { uid, rol: d.rol, nombre: d.nombre, email: d.email, activo: d.activo === true };
+  return {
+    uid,
+    rol: d.rol,
+    nombre: d.nombre,
+    email: d.email,
+    activo: d.activo === true,
+    ...(typeof d.cursoSlug === 'string' && d.cursoSlug ? { cursoSlug: d.cursoSlug } : {}),
+  };
 }
 
 /** Escucha la sesión y entrega el estado con el perfil ya leído. Devuelve la función para dejar de escuchar. */

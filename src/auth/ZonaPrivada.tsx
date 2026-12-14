@@ -17,7 +17,7 @@ export function ZonaPrivada({
   Layout,
   children,
 }: {
-  rol: Rol;
+  rol: Rol | Rol[];
   Layout: (p: PropsLayout) => ReactNode;
   children: ReactNode;
 }) {
