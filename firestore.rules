@@ -28,6 +28,22 @@ service cloud.firestore {
       return perfilExiste() && perfil().rol == 'alumno' && perfil().activo == true;
     }
 
+    // Docente (T-47): rol "docente", o admin que también dicta un curso. cursoSlug en users/{uid} es su curso.
+    function isDocente() {
+      return perfilExiste() && perfil().rol in ['docente', 'admin'] && perfil().activo == true
+        && perfil().get('cursoSlug', '') != '';
+    }
+
+    function isDocenteDe(slug) {
+      return isDocente() && perfil().cursoSlug == slug;
+    }
+
+    // Escritura del docente en un documento de su curso: lo que había y lo que queda son de su curso.
+    function docenteEscribe() {
+      return (resource == null || isDocenteDe(resource.data.cursoSlug))
+        && (request.resource == null || isDocenteDe(request.resource.data.cursoSlug));
+    }
+
     function esDueno(uid) {
       return signedIn() && request.auth.uid == uid;
     }
@@ -78,8 +94,10 @@ service cloud.firestore {
 
     // Perfil de acceso. Solo el admin escribe: así nadie cambia su propio rol ni su estado (S-07).
     function usuarioValido(d, uid) {
-      return campos(d, ['rol', 'nombre', 'email', 'activo', 'creadoEn'], ['alumnoId'])
-        && d.rol in ['alumno', 'admin']
+      return campos(d, ['rol', 'nombre', 'email', 'activo', 'creadoEn'], ['alumnoId', 'cursoSlug'])
+        && d.rol in ['alumno', 'admin', 'docente']
+        && (d.rol != 'docente' || 'cursoSlug' in d)
+        && (!('cursoSlug' in d) || (d.rol != 'alumno' && curso(d.cursoSlug)))
         && str(d.nombre, 1, 120)
         && correo(d.email)
         && d.activo is bool
@@ -122,6 +140,17 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Lista de clase (T-47): solo nombre y grado, para que los docentes pongan notas y asistencia
+    // sin ver DNI, colegio ni datos del apoderado. La escribe el admin al aprobar o editar alumnos.
+    match /listaClase/{uid} {
+      allow read: if isAdmin() || isDocente();
+      allow create, update: if isAdmin() && campos(datos(), ['nombres', 'apellidos', 'grado', 'activo'], [])
+        && str(datos().nombres, 1, 80) && str(datos().apellidos, 1, 80)
+        && datos().grado in ['1sec', '2sec', '3sec', '4sec', '5sec', 'egresado', 'universitario']
+        && datos().activo is bool;
+      allow delete: if isAdmin();
+    }
+
     // Configuración. configuracion/privada (cuentas de pago, Q-03, T-33): solo alumnos activos y admin.
     match /configuracion/{doc} {
       allow read: if doc != 'privada' || isAlumno() || isAdmin();
@@ -133,7 +162,8 @@ service cloud.firestore {
 
     match /ciclos/{id} {
       allow read: if true;
-      allow write: if isAdmin() && campos(datos(), ['nombre', 'fechaInicio', 'fechaFin', 'activo'], ['turnos'])
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() && campos(datos(), ['nombre', 'fechaInicio', 'fechaFin', 'activo'], ['turnos'])
         && str(datos().nombre, 1, 80) && datos().fechaInicio is timestamp && datos().fechaFin is timestamp
         && datos().fechaFin > datos().fechaInicio && datos().activo is bool;
     }
@@ -149,7 +179,8 @@ service cloud.firestore {
 
     match /eventosCronograma/{id} {
       allow read: if true;
-      allow write: if isAdmin() && campos(datos(), ['cicloId', 'fecha', 'tipo', 'titulo'], ['cursoSlug', 'turno', 'descripcion'])
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() && campos(datos(), ['cicloId', 'fecha', 'tipo', 'titulo'], ['cursoSlug', 'turno', 'descripcion'])
         && datos().fecha is timestamp && datos().tipo in ['clase', 'simulacro', 'asesoria', 'hito']
         && str(datos().titulo, 1, 140)
         && opcional(datos(), 'cursoSlug', curso(datos().cursoSlug))
@@ -159,7 +190,8 @@ service cloud.firestore {
     // Docentes: se publican solo con autorización (Q-08).
     match /docentes/{id} {
       allow read: if isAdmin() || (resource.data.publicado == true && resource.data.autorizacionPublicacion == true);
-      allow write: if isAdmin()
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
         && campos(datos(), ['nombre', 'cursoSlug', 'formacion', 'publicado', 'autorizacionPublicacion'], ['fotoUrl'])
         && str(datos().nombre, 1, 120) && curso(datos().cursoSlug) && str(datos().formacion, 0, 1000)
         && datos().publicado is bool && datos().autorizacionPublicacion is bool
@@ -169,15 +201,17 @@ service cloud.firestore {
 
     match /noticias/{id} {
       allow read: if isAdmin() || resource.data.publicada == true;
-      allow write: if isAdmin() && campos(datos(), ['titulo', 'resumen', 'contenido', 'fecha', 'publicada'], [])
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() && campos(datos(), ['titulo', 'resumen', 'contenido', 'fecha', 'publicada'], [])
         && str(datos().titulo, 1, 140) && str(datos().resumen, 1, 300) && str(datos().contenido, 1, 10000)
         && datos().fecha is timestamp && datos().publicada is bool;
     }
 
     // Contenido de la intranet: alumnos activos (S-14) y admin.
     match /clases/{id} {
-      allow read: if isAlumno() || isAdmin();
-      allow write: if isAdmin()
+      allow read: if isAlumno() || isAdmin() || isDocenteDe(resource.data.cursoSlug);
+      allow delete: if isAdmin() || docenteEscribe();
+      allow create, update: if (isAdmin() || docenteEscribe())
         && campos(datos(), ['cicloId', 'cursoSlug', 'semana', 'titulo', 'fecha', 'youtubeId'], ['turno', 'docenteId', 'duracion'])
         && curso(datos().cursoSlug) && entero(datos().semana, 1, 30) && str(datos().titulo, 1, 140)
         && datos().fecha is timestamp && datos().youtubeId.matches('^[A-Za-z0-9_-]{11}$')
@@ -185,16 +219,18 @@ service cloud.firestore {
     }
 
     match /clasesEnVivo/{id} {
-      allow read: if isAlumno() || isAdmin();
-      allow write: if isAdmin() && campos(datos(), ['cicloId', 'cursoSlug', 'turno', 'fechaHora', 'enlace'], ['titulo'])
+      allow read: if isAlumno() || isAdmin() || isDocenteDe(resource.data.cursoSlug);
+      allow delete: if isAdmin() || docenteEscribe();
+      allow create, update: if (isAdmin() || docenteEscribe()) && campos(datos(), ['cicloId', 'cursoSlug', 'turno', 'fechaHora', 'enlace'], ['titulo'])
         && curso(datos().cursoSlug) && datos().fechaHora is timestamp
         && datos().enlace.matches('^https://meet[.]google[.]com/[a-z0-9-]+$')
         && opcional(datos(), 'titulo', str(datos().titulo, 0, 140));
     }
 
     match /materiales/{id} {
-      allow read: if isAlumno() || isAdmin();
-      allow write: if isAdmin()
+      allow read: if isAlumno() || isAdmin() || isDocenteDe(resource.data.cursoSlug);
+      allow delete: if isAdmin() || docenteEscribe();
+      allow create, update: if (isAdmin() || docenteEscribe())
         && campos(datos(), ['cicloId', 'cursoSlug', 'semana', 'tipo', 'titulo', 'driveUrl'], ['descripcion'])
         && curso(datos().cursoSlug) && entero(datos().semana, 1, 30)
         && datos().tipo in ['separata', 'banco', 'solucionario', 'formulario', 'otro']
@@ -204,7 +240,8 @@ service cloud.firestore {
 
     match /bancoPreguntas/{id} {
       allow read: if isAlumno() || isAdmin();
-      allow write: if isAdmin()
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
         && campos(datos(), ['cursoSlug', 'tema', 'dificultad', 'enunciado', 'alternativas', 'respuesta', 'solucion'], [])
         && curso(datos().cursoSlug) && str(datos().tema, 1, 80)
         && datos().dificultad in ['basica', 'intermedia', 'avanzada'] && str(datos().enunciado, 1, 3000)
@@ -222,7 +259,8 @@ service cloud.firestore {
     // Las preguntas van SIN respuesta: la clave está en simulacrosClaves.
     match /simulacros/{id} {
       allow read: if isAdmin() || (isAlumno() && resource.data.publicado == true);
-      allow write: if isAdmin()
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
         && campos(datos(), ['cicloId', 'titulo', 'fecha', 'disponibleDesde', 'disponibleHasta', 'duracionMin',
               'publicado', 'resultadosPublicados', 'preguntas'], [])
         && str(datos().titulo, 1, 140) && datos().fecha is timestamp
@@ -234,7 +272,8 @@ service cloud.firestore {
     // Claves: nunca el alumno (S-08).
     match /simulacrosClaves/{id} {
       allow read: if isAdmin();
-      allow write: if isAdmin() && campos(datos(), ['respuestas', 'soluciones'], [])
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() && campos(datos(), ['respuestas', 'soluciones'], [])
         && datos().respuestas is list && datos().soluciones is list;
     }
 
@@ -244,7 +283,8 @@ service cloud.firestore {
         || (isAlumno()
           && get(/databases/$(database)/documents/simulacros/$(simId)).data.resultadosPublicados == true);
       allow list: if isAdmin();
-      allow write: if isAdmin() && campos(datos(), ['respuestas', 'soluciones', 'publicadoEn'], [])
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() && campos(datos(), ['respuestas', 'soluciones', 'publicadoEn'], [])
         && datos().respuestas is list && datos().soluciones is list;
     }
 
@@ -277,22 +317,31 @@ service cloud.firestore {
 
     // Registros personales: las consultas del alumno deben filtrar alumnoId == su uid (S-06, S-12).
     match /notas/{id} {
-      allow read: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin();
-      allow write: if isAdmin()
+      allow read: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin()
+        || isDocenteDe(resource.data.cursoSlug);
+      // El docente no toca las notas que vienen de un simulacro (las pone la corrección del admin).
+      allow delete: if isAdmin() || (docenteEscribe() && !('simulacroId' in resource.data));
+      allow create, update: if (isAdmin()
+          || (docenteEscribe() && !('simulacroId' in datos()) && (resource == null || !('simulacroId' in resource.data))))
         && campos(datos(), ['alumnoId', 'cicloId', 'cursoSlug', 'evaluacion', 'nota', 'fecha'], ['simulacroId'])
         && str(datos().alumnoId, 1, 128) && curso(datos().cursoSlug) && str(datos().evaluacion, 1, 60)
         && datos().nota is number && datos().nota >= 0 && datos().nota <= 20 && datos().fecha is timestamp;
     }
     match /asistencias/{id} {
-      allow read: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin();
-      allow write: if isAdmin() && campos(datos(), ['alumnoId', 'cicloId', 'fecha', 'estado'], ['cursoSlug'])
+      allow read: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin()
+        || isDocenteDe(resource.data.get('cursoSlug', ''));
+      // La asistencia del docente siempre lleva su curso.
+      allow delete: if isAdmin() || ('cursoSlug' in resource.data && docenteEscribe());
+      allow create, update: if (isAdmin() || ('cursoSlug' in datos() && (resource == null || 'cursoSlug' in resource.data) && docenteEscribe()))
+        && campos(datos(), ['alumnoId', 'cicloId', 'fecha', 'estado'], ['cursoSlug'])
         && str(datos().alumnoId, 1, 128) && datos().fecha is timestamp
         && datos().estado in ['presente', 'falta', 'tardanza']
         && opcional(datos(), 'cursoSlug', curso(datos().cursoSlug));
     }
     match /pagos/{id} {
       allow read: if (isAlumno() && resource.data.alumnoId == request.auth.uid) || isAdmin();
-      allow write: if isAdmin()
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
         && campos(datos(), ['alumnoId', 'cicloId', 'concepto', 'monto', 'vence', 'estado'],
               ['medio', 'operacion', 'validadoPor', 'validadoEn'])
         && str(datos().alumnoId, 1, 128) && str(datos().concepto, 1, 120)
@@ -305,7 +354,8 @@ service cloud.firestore {
     // La consulta del alumno debe filtrar visibleDesde <= una hora ya pasada.
     match /comunicados/{id} {
       allow read: if isAdmin() || (isAlumno() && resource.data.visibleDesde <= request.time);
-      allow write: if isAdmin()
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
         && campos(datos(), ['titulo', 'contenido', 'destinatarios', 'publicadoEn', 'visibleDesde'], [])
         && str(datos().titulo, 1, 140) && str(datos().contenido, 1, 5000) && datos().destinatarios == 'todos'
         && datos().publicadoEn is timestamp && datos().visibleDesde is timestamp;
