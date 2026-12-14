@@ -5,7 +5,7 @@
  *   npm run emulators   (en otra terminal)
  *   npm run seed
  *
- * BORRA todo lo que haya en los emuladores y crea 1 admin, 3 alumnos (uno inactivo) y el contenido
+ * BORRA todo lo que haya en los emuladores y crea 1 admin, 1 docente (T-47), 3 alumnos (uno inactivo) y el contenido
  * de la intranet (scripts/datos-demo.mjs), con datos claramente ficticios (docs/07_plan_de_pruebas.md §3). Las contraseñas demo
  * están abajo y solo sirven en el emulador.
  */
@@ -17,6 +17,14 @@ export const CONTRASENA_DEMO = 'demo-nexum-2026';
 
 export const USUARIOS_DEMO = [
   { uid: 'demo-admin', rol: 'admin', nombre: 'Admin Demo', email: 'admin.demo@ejemplo.test', activo: true },
+  {
+    uid: 'demo-docente',
+    rol: 'docente',
+    nombre: 'Docente Demo',
+    email: 'docente.demo@ejemplo.test',
+    activo: true,
+    cursoSlug: 'algebra',
+  },
   { uid: 'demo-alumno-1', rol: 'alumno', nombre: 'Alumno Demo Uno', email: 'demo1@ejemplo.test', activo: true },
   { uid: 'demo-alumno-2', rol: 'alumno', nombre: 'Alumno Demo Dos', email: 'demo2@ejemplo.test', activo: true },
   {
@@ -54,6 +62,7 @@ export function documentoUsuario(u, creadoEn) {
     creadoEn: { timestampValue: creadoEn },
   };
   if (u.rol === 'alumno') fields.alumnoId = { stringValue: u.uid };
+  if (u.cursoSlug) fields.cursoSlug = { stringValue: u.cursoSlug };
   return { fields };
 }
 
@@ -98,7 +107,7 @@ async function main() {
       method: 'PATCH',
       body: JSON.stringify(documentoUsuario(u, creadoEn)),
     });
-    console.log(`  ✓ ${u.rol.padEnd(6)} ${u.email}${u.activo ? '' : '  (inactivo)'}`);
+    console.log(`  ✓ ${u.rol.padEnd(7)} ${u.email}${u.activo ? '' : '  (inactivo)'}`);
   }
 
   const alumnos = USUARIOS_DEMO.filter((u) => u.rol === 'alumno');
@@ -106,7 +115,17 @@ async function main() {
     new Date(),
     alumnos.map((u) => u.uid),
   );
-  alumnos.forEach((u, n) => (docs[`alumnos/${u.uid}`] = fichaAlumno(u, n, new Date(creadoEn))));
+  alumnos.forEach((u, n) => {
+    const ficha = fichaAlumno(u, n, new Date(creadoEn));
+    docs[`alumnos/${u.uid}`] = ficha;
+    // Lo que ve el docente (T-47).
+    docs[`listaClase/${u.uid}`] = {
+      nombres: ficha.nombres,
+      apellidos: ficha.apellidos,
+      grado: ficha.grado,
+      activo: ficha.estado === 'activo',
+    };
+  });
   for (const [ruta, datos] of Object.entries(docs)) {
     await pedir(`${fs}/v1/projects/${proyecto}/databases/(default)/documents/${ruta}`, {
       method: 'PATCH',

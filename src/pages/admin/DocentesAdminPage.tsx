@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import { SiNo } from '../../admin/comunes';
 import { opcionesCurso } from '../../admin/ganchos';
 import { Crud } from '../../admin/Crud';
+import { Tabs } from '../../components/ui/Tabs';
+import { Pagina } from '../../intranet/comunes';
 import { nombreCurso } from '../../intranet/formato';
+import { AccesosDocentes } from './AccesosDocentes';
 
 interface Docente {
   nombre: string;
@@ -12,11 +16,29 @@ interface Docente {
   autorizacionPublicacion: boolean;
 }
 
-/** Docentes. Solo se publican en el sitio con su autorización (Q-08). */
+/** Docentes: accesos al panel docente (T-47) y datos para el sitio (solo con su autorización, Q-08). */
 export default function DocentesAdminPage() {
+  const [pestana, setPestana] = useState('accesos');
+  return (
+    <Pagina titulo="Docentes">
+      <Tabs
+        titulo="Docentes"
+        activa={pestana}
+        alCambiar={setPestana}
+        pestanas={[
+          { id: 'accesos', etiqueta: 'Accesos al panel', contenido: <AccesosDocentes /> },
+          { id: 'sitio', etiqueta: 'Datos para el sitio', contenido: <DatosSitio /> },
+        ]}
+      />
+    </Pagina>
+  );
+}
+
+function DatosSitio() {
   return (
     <Crud<Docente>
-      titulo="Docentes"
+      incrustado
+      titulo="Datos para el sitio"
       intro="Para mostrar un docente en el sitio público necesitas su autorización (marca ambas casillas)."
       coleccion="docentes"
       etiquetaNuevo="Agregar docente"

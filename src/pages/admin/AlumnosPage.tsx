@@ -1,6 +1,7 @@
 import type { Grado } from '../../schemas/matricula';
 import { useState } from 'react';
 import { guardarEnLote, listar } from '../../admin/datos';
+import { filaListaClase } from '../../admin/docentes';
 import { enviarCorreoContrasena } from '../../admin/matriculas';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -64,6 +65,7 @@ export default function AlumnosPage() {
       await guardarEnLote([
         { ruta: `users/${u.id}`, tipo: 'update', datos: { activo } },
         { ruta: `alumnos/${a.id}`, tipo: 'update', datos: { estado: activo ? 'activo' : 'retirado' } },
+        { ruta: `listaClase/${a.id}`, datos: filaListaClase({ ...a, estado: activo ? 'activo' : 'retirado' }) },
       ]);
       setMensaje({
         ok: true,
@@ -90,6 +92,8 @@ export default function AlumnosPage() {
           tipo: 'update',
           datos: { nombres, apellidos, dni, colegio, grado, universidadObjetivo, apoderado },
         },
+        // Lo que ven los docentes (T-47): nombre y grado.
+        { ruta: `listaClase/${a.id}`, datos: filaListaClase(a) },
       ];
       if (u) ops.push({ ruta: `users/${u.id}`, tipo: 'update', datos: { nombre: `${nombres} ${apellidos}` } });
       await guardarEnLote(ops);

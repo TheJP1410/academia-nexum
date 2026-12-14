@@ -27,13 +27,16 @@ describe('seed: solo emulador', () => {
 describe('seed: datos demo', () => {
   it('1 admin y 3 alumnos, uno inactivo, con correos @ejemplo.test', () => {
     expect(USUARIOS_DEMO.filter((u) => u.rol === 'admin')).toHaveLength(1);
+    expect(USUARIOS_DEMO.filter((u) => u.rol === 'docente' && u.cursoSlug)).toHaveLength(1);
     expect(USUARIOS_DEMO.filter((u) => u.rol === 'alumno')).toHaveLength(3);
     expect(USUARIOS_DEMO.filter((u) => !u.activo)).toHaveLength(1);
     expect(USUARIOS_DEMO.every((u) => u.email.endsWith('@ejemplo.test') && /Demo/.test(u.nombre))).toBe(true);
   });
 
   it('el documento users sigue el modelo (alumnoId = uid solo en alumnos)', () => {
-    const [admin, alumno] = USUARIOS_DEMO;
+    const admin = USUARIOS_DEMO.find((u) => u.rol === 'admin');
+    const alumno = USUARIOS_DEMO.find((u) => u.rol === 'alumno');
+    const docente = USUARIOS_DEMO.find((u) => u.rol === 'docente');
     expect(Object.keys(documentoUsuario(admin, 'x').fields).sort()).toEqual([
       'activo',
       'creadoEn',
@@ -42,6 +45,8 @@ describe('seed: datos demo', () => {
       'rol',
     ]);
     expect(documentoUsuario(alumno, 'x').fields.alumnoId).toEqual({ stringValue: alumno.uid });
+    expect(documentoUsuario(docente, 'x').fields.cursoSlug).toEqual({ stringValue: 'algebra' });
+    expect(documentoUsuario(docente, 'x').fields.alumnoId).toBeUndefined();
   });
 });
 

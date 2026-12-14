@@ -35,18 +35,18 @@ export class ErrorAlta extends Error {
   }
 }
 
+type Firestore = Awaited<ReturnType<typeof fs>>;
+type Lote = ReturnType<Firestore['writeBatch']>;
+
 /**
- * CU-05: crea la cuenta con una instancia secundaria de Firebase (la sesión del admin no cambia),
- * guarda users/{uid} + alumnos/{uid} + la revisión de la solicitud en un lote y envía el correo
- * para que el alumno cree su contraseña. Si el lote falla, la cuenta recién creada se elimina.
+ * Crea una cuenta con una instancia secundaria de Firebase (la sesión del admin no cambia), escribe los
+ * documentos que arma `llenarLote` en un solo lote y envía el correo para que la persona cree su contraseña.
+ * Si el lote falla, la cuenta recién creada se elimina. Lo usan la matrícula (CU-05) y los accesos docentes (T-47).
  */
-export async function aprobarMatricula(
-  s: Solicitud,
+export async function crearCuenta(
   correo: string,
-  cicloId: string,
-  adminUid: string,
+  llenarLote: (lote: Lote, f: Firestore, uid: string) => void,
 ): Promise<string> {
-  if (!cicloId) throw new ErrorAlta('sinCiclo');
   const [{ firebaseConfig, auth, usaEmuladores }, fApp, fAuth, f] = await Promise.all([
     import('../lib/firebase'),
     import('firebase/app'),
@@ -69,6 +69,32 @@ export async function aprobarMatricula(
     }
     const uid = cred.user.uid;
     const lote = f.writeBatch(f.db);
+    llenarLote(lote, f, uid);
+    try {
+      await lote.commit();
+    } catch {
+      await fAuth.deleteUser(cred.user).catch(() => undefined);
+      throw new ErrorAlta('guardar');
+    }
+    // El correo de restablecimiento sirve como "crea tu contraseña" (en el emulador aparece en la UI de Auth).
+    auth.languageCode = 'es';
+    await fAuth.sendPasswordResetEmail(auth, correo.trim()).catch(() => undefined);
+    return uid;
+  } finally {
+    await fAuth.signOut(auth2).catch(() => undefined);
+    await fApp.deleteApp(secundaria).catch(() => undefined);
+  }
+}
+
+/** CU-05: users/{uid} + alumnos/{uid} + listaClase/{uid} (T-47) + la revisión de la solicitud, en un lote. */
+export async function aprobarMatricula(
+  s: Solicitud,
+  correo: string,
+  cicloId: string,
+  adminUid: string,
+): Promise<string> {
+  if (!cicloId) throw new ErrorAlta('sinCiclo');
+  return crearCuenta(correo, (lote, f, uid) => {
     lote.set(f.doc(f.db, 'users', uid), {
       rol: 'alumno',
       nombre: `${s.alumno.nombres} ${s.alumno.apellidos}`,
@@ -94,25 +120,18 @@ export async function aprobarMatricula(
       solicitudId: s.id,
       creadoEn: f.serverTimestamp(),
     });
+    lote.set(f.doc(f.db, 'listaClase', uid), {
+      nombres: s.alumno.nombres,
+      apellidos: s.alumno.apellidos,
+      grado: s.alumno.grado,
+      activo: true,
+    });
     lote.update(f.doc(f.db, 'solicitudesMatricula', s.id), {
       estado: 'aprobada',
       revisadoPor: adminUid,
       revisadoEn: f.serverTimestamp(),
     });
-    try {
-      await lote.commit();
-    } catch {
-      await fAuth.deleteUser(cred.user).catch(() => undefined);
-      throw new ErrorAlta('guardar');
-    }
-    // El correo de restablecimiento sirve como "crea tu contraseña" (en el emulador aparece en la UI de Auth).
-    auth.languageCode = 'es';
-    await fAuth.sendPasswordResetEmail(auth, correo.trim()).catch(() => undefined);
-    return uid;
-  } finally {
-    await fAuth.signOut(auth2).catch(() => undefined);
-    await fApp.deleteApp(secundaria).catch(() => undefined);
-  }
+  });
 }
 
 export async function rechazarMatricula(id: string, motivo: string, adminUid: string): Promise<void> {
